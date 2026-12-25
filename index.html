@@ -463,6 +463,25 @@ textarea.input{min-height:86px;resize:vertical}
   .quick-grid{grid-template-columns:minmax(0,1fr)}
   .subject-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* ── Illumi 무료 풀이·논술 목차 배너 ───────────────────────── */
+.illumi-band{padding:26px 0 0}
+.illumi-banner{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:18px;text-decoration:none;color:#fff;background:linear-gradient(120deg,#0f1f42 0%,#14244a 55%,#1d3566 100%);box-shadow:0 12px 28px rgba(20,36,74,.16),inset 0 0 0 1px rgba(224,187,108,.22);position:relative;overflow:hidden;transition:transform .18s,box-shadow .18s}
+.illumi-banner::before{content:"";position:absolute;right:-40px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(184,138,40,.32),transparent 68%);pointer-events:none}
+.illumi-banner:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(20,36,74,.22),inset 0 0 0 1px rgba(224,187,108,.38)}
+.ib-mark{flex:none;display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 12px;border-radius:10px;background:linear-gradient(180deg,#d3a644,#b88a28);color:#101c36;font-weight:800;font-size:.72rem;letter-spacing:.12em}
+.ib-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ib-copy strong{font-size:1rem;font-weight:800;letter-spacing:-0.03em;color:#fff;line-height:1.35}
+.ib-copy small{font-size:.78rem;color:#b9c6dd;font-weight:600;line-height:1.5}
+.ib-cta{flex:none;display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border-radius:11px;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(224,187,108,.5);color:#e6c171;font-weight:800;font-size:.83rem;letter-spacing:-0.02em;white-space:nowrap}
+.illumi-banner:hover .ib-cta{background:rgba(255,255,255,.15)}
+@media(max-width:760px){
+  .illumi-band{padding:20px 0 0}
+  .illumi-banner{flex-wrap:wrap;gap:10px 12px;padding:16px 16px}
+  .ib-copy{flex-basis:calc(100% - 90px)}
+  .ib-copy small{display:none}
+  .ib-cta{width:100%;justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -480,6 +499,7 @@ textarea.input{min-height:86px;resize:vertical}
       <a href="#simulator">진단 시연</a>
       <a href="#process">진단 프로세스</a>
       <a href="#plans">이용 플랜</a>
+      <a href="illumi.html">무료 풀이 목차</a>
       <a href="#apply">신청·문의</a>
     </nav>
     <a class="nav-cta" href="tel:010-2506-9391">상담 010-2506-9391</a>
@@ -537,6 +557,20 @@ textarea.input{min-height:86px;resize:vertical}
           <button type="button" class="quick-btn" data-quick="essay"><span class="q-mark">논</span><span><strong>논술</strong><small>대학별 기준표</small></span></button>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ══════════ ILLUMI 무료 풀이·논술 목차 배너 ══════════ -->
+  <section class="illumi-band" aria-label="일루미대입 무료 풀이·논술 목차">
+    <div class="container">
+      <a class="illumi-banner" href="illumi.html">
+        <span class="ib-mark" aria-hidden="true">ILLUMI</span>
+        <span class="ib-copy">
+          <strong>무료 수능 문항 풀이 · 2028 대학별 논술 비교</strong>
+          <small>수학 15·21·22번, 영어 33·34번, 국어 12번, 연세대·가천대 논술 — 번호·대학·키워드로 0.1초 검색</small>
+        </span>
+        <span class="ib-cta">일루미대입 무료 풀이·논술 목차 →</span>
+      </a>
     </div>
   </section>
 
@@ -776,6 +810,7 @@ textarea.input{min-height:86px;resize:vertical}
         <li><a href="#process">진단 프로세스</a></li>
         <li><a href="#plans">이용 플랜</a></li>
         <li><a href="#apply">신청·문의</a></li>
+        <li><a href="illumi.html">일루미대입 무료 풀이·논술 목차</a></li>
       </ul>
     </div>
   </div>
