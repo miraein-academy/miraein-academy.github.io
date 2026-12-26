@@ -1277,6 +1277,7 @@
     var has = draft.fixed.some(function (f) { return f.title === '학교'; });
     if (!has) draft.fixed.push({ id: 'fx' + Date.now(), title: '학교', days: ['mon', 'tue', 'wed', 'thu', 'fri'], start: '08:30', end: '16:30' });
     renderFixedList();
+    updateSchedSummary();
     showToast('고등학생 프리셋 — 학교(월~금 08:30~16:30)는 🔒 고정, 그 외 빈 시간에만 학습 카드를 배치합니다.');
   }
 
