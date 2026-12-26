@@ -1,27 +1,27 @@
-/* 미래인 321 학습법 주간 계획표 — 샘플 교재·인강 카탈로그
+/* 미래인 321 학습법 주간 계획표 — 샘플 교재·인강 카탈로그 (v2.2 · 2028 수능 기준)
  * 원칙: 교재·강좌의 "메타정보"(과목·출판사/플랫폼·교재명·난도·단원 수·추천 등급대)만 담는다.
  *       본문·문제·해설 등 저작물 내용은 담지 않는다. 수강료·강사 개인정보도 담지 않는다.
  *       ★ 난도·단원 수·추천 등급대는 참고용 "예시값"이며 실제 교재와 다를 수 있다.
+ * 2028 수능 기준: 국어(공통: 독서·문학) · 수학(공통: 대수·미적분Ⅰ·확률과 통계) · 영어 · 통합사회(필수) · 통합과학(필수)
  */
 window.MIRAEIN_CATALOG = {
-  notice: '출판사·교재명·난도·단원 수·추천 등급대만 담은 참고용 샘플 카탈로그입니다. 난도·단원 수·추천 등급대는 예시값이며 실제 교재와 다를 수 있어요. 교재·인강은 직접 입력해도 됩니다.',
+  notice: '출판사·교재명·난도·단원 수·추천 등급대만 담은 참고용 샘플 카탈로그입니다(2028 수능 기준). 난도·단원 수·추천 등급대는 예시값이며 실제 교재와 다를 수 있어요. 교재·인강은 직접 입력해도 됩니다.',
   books: [
-    // ── 국어 ──
+    // ── 국어 (공통: 독서·문학) ──
     { subject: '국어', title: '마더텅 수능기출문제집 국어 독서', publisher: '마더텅', level: '중', units: 8, unitName: '대단원', gradeBand: '3~5등급', tags: ['기출', '독서'] },
     { subject: '국어', title: 'EBS 수능특강 국어영역 독서', publisher: 'EBS', level: '중', units: 10, unitName: '대단원', gradeBand: '2~4등급', tags: ['연계', '독서'] },
     { subject: '국어', title: '자이스토리 국어 기본', publisher: '수경출판사', level: '중하', units: 12, unitName: '대단원', gradeBand: '4~6등급', tags: ['기본', '독서·문학'] },
     { subject: '국어', title: 'EBS 수능특강 문학', publisher: 'EBS', level: '중', units: 10, unitName: '대단원', gradeBand: '2~4등급', tags: ['연계', '문학'] },
     { subject: '국어', title: '마더텅 수능기출문제집 국어 문학', publisher: '마더텅', level: '중', units: 8, unitName: '대단원', gradeBand: '3~5등급', tags: ['기출', '문학'] },
-    { subject: '국어', title: 'EBS 수능특강 언어와 매체', publisher: 'EBS', level: '상', units: 6, unitName: '대단원', gradeBand: '2~4등급', tags: ['연계', '언매'] },
-    // ── 수학 ──
-    { subject: '수학', title: '쎈 수학 수1·수2', publisher: '좋은책신사고', level: '중', units: 14, unitName: '대단원', gradeBand: '3~5등급', tags: ['유형', '기본'] },
-    { subject: '수학', title: '개념원리 수학 수1·수2', publisher: '개념원리', level: '중하', units: 10, unitName: '대단원', gradeBand: '4~6등급', tags: ['개념', '기본'] },
-    { subject: '수학', title: '마더텅 수능기출문제집 수학Ⅰ·수학Ⅱ', publisher: '마더텅', level: '중', units: 6, unitName: '대단원', gradeBand: '2~5등급', tags: ['기출'] },
-    { subject: '수학', title: '자이스토리 수학 수1·수2', publisher: '수경출판사', level: '중상', units: 12, unitName: '대단원', gradeBand: '2~4등급', tags: ['기출', '유형'] },
-    { subject: '수학', title: 'EBS 수능특강 수학Ⅰ·수학Ⅱ', publisher: 'EBS', level: '중', units: 8, unitName: '대단원', gradeBand: '2~4등급', tags: ['연계'] },
-    { subject: '수학', title: '개념원리 RPM 수학 수1·수2', publisher: '개념원리', level: '중하', units: 12, unitName: '대단원', gradeBand: '4~6등급', tags: ['유제', '반복'] },
-    { subject: '수학', title: '일품 수학 수1·수2', publisher: '좋은책신사고', level: '상', units: 8, unitName: '대단원', gradeBand: '1~3등급', tags: ['고난도'] },
-    { subject: '수학', title: '수학의 바이블 수학Ⅰ·수학Ⅱ', publisher: '이투스북', level: '중하', units: 12, unitName: '대단원', gradeBand: '4~6등급', tags: ['개념'] },
+    // ── 수학 (공통: 대수·미적분Ⅰ·확률과 통계) ──
+    { subject: '수학', title: '마더텅 수능기출 수학 대수', publisher: '마더텅', level: '중', units: 8, unitName: '대단원', gradeBand: '2~5등급', tags: ['기출', '대수'] },
+    { subject: '수학', title: '쎈 수학 대수', publisher: '좋은책신사고', level: '중', units: 10, unitName: '대단원', gradeBand: '3~5등급', tags: ['유형', '기본'] },
+    { subject: '수학', title: '개념원리 수학 대수', publisher: '개념원리', level: '중하', units: 8, unitName: '대단원', gradeBand: '4~6등급', tags: ['개념', '기본'] },
+    { subject: '수학', title: '자이스토리 수학 미적분Ⅰ', publisher: '수경출판사', level: '중상', units: 12, unitName: '대단원', gradeBand: '2~4등급', tags: ['기출', '유형'] },
+    { subject: '수학', title: 'EBS 수능특강 수학 미적분Ⅰ', publisher: 'EBS', level: '중', units: 8, unitName: '대단원', gradeBand: '2~4등급', tags: ['연계'] },
+    { subject: '수학', title: '수학의 바이블 수학 미적분Ⅰ', publisher: '이투스북', level: '중하', units: 12, unitName: '대단원', gradeBand: '4~6등급', tags: ['개념'] },
+    { subject: '수학', title: '개념원리 RPM 수학 확률과 통계', publisher: '개념원리', level: '중하', units: 10, unitName: '대단원', gradeBand: '4~6등급', tags: ['유제', '반복'] },
+    { subject: '수학', title: '일품 수학 확률과 통계', publisher: '좋은책신사고', level: '상', units: 8, unitName: '대단원', gradeBand: '1~3등급', tags: ['고난도'] },
     // ── 영어 ──
     { subject: '영어', title: '마더텅 수능기출문제집 영어 독해', publisher: '마더텅', level: '중', units: 10, unitName: '대단원', gradeBand: '3~5등급', tags: ['기출', '독해'] },
     { subject: '영어', title: '자이스토리 영어 독해 기본', publisher: '수경출판사', level: '중하', units: 10, unitName: '대단원', gradeBand: '4~6등급', tags: ['기본', '독해'] },
@@ -29,22 +29,25 @@ window.MIRAEIN_CATALOG = {
     { subject: '영어', title: 'EBS 올림포스 영어 독해의 기본', publisher: 'EBS', level: '중하', units: 10, unitName: '대단원', gradeBand: '3~5등급', tags: ['기본', '독해'] },
     { subject: '영어', title: '워드마스터 수능 2000', publisher: '이투스북', level: '중', units: 50, unitName: 'Day', gradeBand: '전 등급', tags: ['어휘'] },
     { subject: '영어', title: '능률 VOCA 어원편', publisher: 'NE능률', level: '중', units: 40, unitName: 'Day', gradeBand: '전 등급', tags: ['어휘'] },
-    // ── 탐구 ──
-    { subject: '탐구', title: '마더텅 수능기출문제집 생활과 윤리', publisher: '마더텅', level: '중', units: 10, unitName: '대단원', gradeBand: '2~4등급', tags: ['기출'] },
-    { subject: '탐구', title: 'EBS 수능특강 사회·문화', publisher: 'EBS', level: '중', units: 8, unitName: '대단원', gradeBand: '2~4등급', tags: ['연계'] },
-    { subject: '탐구', title: 'EBS 수능특강 생명과학Ⅰ', publisher: 'EBS', level: '중', units: 8, unitName: '대단원', gradeBand: '2~4등급', tags: ['연계'] },
-    { subject: '탐구', title: '자이스토리 사회·문화', publisher: '수경출판사', level: '중', units: 10, unitName: '대단원', gradeBand: '3~5등급', tags: ['기출', '유형'] }
+    // ── 통합사회 (필수) ──
+    { subject: '통합사회', title: '자이스토리 통합사회', publisher: '수경출판사', level: '중', units: 10, unitName: '대단원', gradeBand: '3~5등급', tags: ['기출', '유형'] },
+    { subject: '통합사회', title: '마더텅 수능기출문제집 통합사회', publisher: '마더텅', level: '중', units: 10, unitName: '대단원', gradeBand: '2~4등급', tags: ['기출'] },
+    { subject: '통합사회', title: 'EBS 수능특강 통합사회', publisher: 'EBS', level: '중', units: 8, unitName: '대단원', gradeBand: '2~4등급', tags: ['연계'] },
+    // ── 통합과학 (필수) ──
+    { subject: '통합과학', title: '마더텅 통합과학 기출', publisher: '마더텅', level: '중', units: 10, unitName: '대단원', gradeBand: '2~4등급', tags: ['기출'] },
+    { subject: '통합과학', title: '자이스토리 통합과학', publisher: '수경출판사', level: '중', units: 10, unitName: '대단원', gradeBand: '3~5등급', tags: ['기출', '유형'] },
+    { subject: '통합과학', title: 'EBS 수능특강 통합과학', publisher: 'EBS', level: '중', units: 8, unitName: '대단원', gradeBand: '2~4등급', tags: ['연계'] }
   ],
   lectures: [
     { subject: '국어', title: '메가스터디 · 국어 독서 기본 개념 (예시)', publisher: '메가스터디', level: '중', units: 24, unitName: '강', gradeBand: '3~5등급', tags: ['개념'] },
     { subject: '국어', title: 'EBSi · 수능특강 독서 연계 강좌 (예시)', publisher: 'EBSi', level: '중', units: 10, unitName: '강', gradeBand: '2~4등급', tags: ['연계'] },
     { subject: '국어', title: '대성마이맥 · 국어 문학 기본 (예시)', publisher: '대성마이맥', level: '중', units: 20, unitName: '강', gradeBand: '3~5등급', tags: ['문학'] },
-    { subject: '수학', title: '메가스터디 · 수학 수Ⅱ 개념 (예시)', publisher: '메가스터디', level: '중', units: 30, unitName: '강', gradeBand: '3~5등급', tags: ['개념'] },
-    { subject: '수학', title: '대성마이맥 · 수학 수Ⅰ 유형 (예시)', publisher: '대성마이맥', level: '중상', units: 24, unitName: '강', gradeBand: '2~4등급', tags: ['유형'] },
+    { subject: '수학', title: '메가스터디 · 수학 대수 개념 (예시)', publisher: '메가스터디', level: '중', units: 30, unitName: '강', gradeBand: '3~5등급', tags: ['개념'] },
+    { subject: '수학', title: '대성마이맥 · 수학 미적분Ⅰ 유형 (예시)', publisher: '대성마이맥', level: '중상', units: 24, unitName: '강', gradeBand: '2~4등급', tags: ['유형'] },
     { subject: '수학', title: 'EBSi · 수능특강 수학 (예시)', publisher: 'EBSi', level: '중', units: 20, unitName: '강', gradeBand: '2~4등급', tags: ['연계'] },
     { subject: '영어', title: '메가스터디 · 영어 구문 독해 기본 (예시)', publisher: '메가스터디', level: '중', units: 24, unitName: '강', gradeBand: '3~5등급', tags: ['구문'] },
     { subject: '영어', title: '이투스 · 영어 어휘·구문 (예시)', publisher: '이투스', level: '중', units: 20, unitName: '강', gradeBand: '3~5등급', tags: ['어휘'] },
-    { subject: '탐구', title: 'EBSi · 수능특강 사회·문화 (예시)', publisher: 'EBSi', level: '중', units: 16, unitName: '강', gradeBand: '2~4등급', tags: ['연계'] },
-    { subject: '탐구', title: 'EBSi · 수능특강 생명과학Ⅰ (예시)', publisher: 'EBSi', level: '중', units: 16, unitName: '강', gradeBand: '2~4등급', tags: ['연계'] }
+    { subject: '통합사회', title: 'EBSi · 수능특강 통합사회 (예시)', publisher: 'EBSi', level: '중', units: 16, unitName: '강', gradeBand: '2~4등급', tags: ['연계'] },
+    { subject: '통합과학', title: 'EBSi · 수능특강 통합과학 (예시)', publisher: 'EBSi', level: '중', units: 16, unitName: '강', gradeBand: '2~4등급', tags: ['연계'] }
   ]
 };
