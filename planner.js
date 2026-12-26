@@ -1686,7 +1686,7 @@
       if (curSel) curSel.setAttribute('aria-label', disp + ' 현재 등급');
       if (tgtSel) tgtSel.setAttribute('aria-label', disp + ' 목표 등급');
       if (gi) gi.setAttribute('aria-label', disp + ' 주간 목표 분량');
-      var gp = document.querySelector('.subj-card[data-sj="' + id + '"] .grade-pair');
+      var gp = document.querySelector('.grade-pair[data-sj="' + id + '"]');
       if (gp) gp.setAttribute('aria-label', disp + ' 현재 등급 → 목표 등급');
       setText('anm-' + id, r.name);
       if (opts.resetAreas) {
@@ -1898,6 +1898,30 @@
     }
   }
 
+  /* ── v2.3 1단계 — 학년 프리셋(고1·고2·N수생) · 배치 방식 2버튼 ── */
+  function presetKeyOf(grade, mode) {
+    if ((grade === '고등학교 1학년' || grade === '고등학교 2학년') && mode === 'daily') return grade === '고등학교 1학년' ? 'g1' : 'g2';
+    if (String(grade || '').indexOf('N수') === 0 && mode === 'multi') return 'nsu';
+    return '';
+  }
+  function syncGradeUI() {
+    var gradeEl = $('f-grade');
+    var grade = gradeEl ? gradeEl.value : '';
+    var mode = getChecked('mode') || 'multi';
+    var key = presetKeyOf(grade, mode);
+    var btns = document.querySelectorAll('.grade-preset .preset-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-preset') === key;
+      btns[i].classList.toggle('on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var el = $('gradePicked');
+    if (!el) return;
+    var ml = mode === 'daily' ? '요일별 집중형' : '매일 멀티과목형';
+    if (key) el.innerHTML = '<b>' + esc(grade) + '</b> · ' + ml + ' 시간표로 맞춰졌어요';
+    else if (grade) el.innerHTML = '<b>' + esc(grade) + '</b> · ' + ml;
+    else el.textContent = '지금은 매일 멀티과목형 · 08:30~22:00 기본값이에요.';
+  }
   function presetStd() {
     setRadio('mode', 'multi');
     DAYS.forEach(function (d) {
@@ -1907,6 +1931,7 @@
     });
     $('f-after22').checked = false;
     toggleAfter22();
+    syncGradeUI();
     showToast('미래인 표준 일과(08:30~22:00)로 채웠습니다 — 점심 12:00~13:00 · 저녁 18:00~19:00은 비워 둡니다.');
   }
   function presetHs() {
@@ -1923,7 +1948,29 @@
     if (!has) draft.fixed.push({ id: 'fx' + Date.now(), title: '학교', days: ['mon', 'tue', 'wed', 'thu', 'fri'], start: '08:30', end: '16:30' });
     renderFixedList();
     updateSchedSummary();
+    syncGradeUI();
     showToast('고등학생 프리셋 — 학교(월~금 08:30~16:30)는 🔒 고정, 그 외 빈 시간에만 학습 카드를 배치합니다.');
+  }
+  function presetNsu() {
+    setRadio('mode', 'multi');
+    DAYS.forEach(function (d) {
+      $('sch-' + d.key + '-s').value = STD_START;
+      $('sch-' + d.key + '-e').value = STD_END;
+      $('sch-' + d.key + '-off').checked = false;
+    });
+    $('f-after22').checked = false;
+    toggleAfter22();
+    /* 고1·고2 프리셋이 자동으로 넣은 ‘학교 08:30~16:30’ 고정만 걸러 낸다 */
+    draft.fixed = draft.fixed.filter(function (f) { return !(f.title === '학교' && f.start === '08:30' && f.end === '16:30'); });
+    renderFixedList();
+    updateSchedSummary();
+    syncGradeUI();
+    showToast('N수생 프리셋 — 매일 멀티과목형(08:30~22:00)으로 채웠습니다.');
+  }
+  function applyGradePreset(key) {
+    if (key === 'g1') { setVal('f-grade', '고등학교 1학년'); presetHs(); }
+    else if (key === 'g2') { setVal('f-grade', '고등학교 2학년'); presetHs(); }
+    else { setVal('f-grade', 'N수 (재수)'); presetNsu(); }
   }
 
   function renderRx() {
@@ -1987,6 +2034,7 @@
     draft.lectures = (p.lectures || []).map(function (x) { return Object.assign({}, x); });
     renderChips('books'); renderChips('lectures'); renderRx();
     updateSchedSummary();
+    syncGradeUI();
   }
 
   function collectProfile() {
@@ -2001,7 +2049,7 @@
     var areas = {};
     AREA_KEYS.forEach(function (k) { areas[k] = (draft.areas[k] || []).slice(); });
     return {
-      name: $('f-name').value.trim(),
+      name: $('f-name').value.trim() || '학생',
       grade: $('f-grade').value,
       track: '',
       goal: $('f-goal').value.trim(),
@@ -2068,23 +2116,44 @@
     ];
     renderChips('books'); renderChips('lectures'); renderRx();
     updateSchedSummary();
+    syncGradeUI();
     $('diagError').hidden = true;
-    showToast('2028 수능 기준 예시 학생 데이터를 채웠습니다 — 아래 “진단 저장 → 주간 계획표 만들기”를 누르세요.');
+    showToast('2028 수능 기준 예시 학생 데이터를 채웠습니다 — 아래 “내 321 계획표 만들기”를 누르세요.');
   }
 
   function hasAnyStudyTime(sch) {
     return DAYS.some(function (d) { var v = sch[d.key]; return v && !v.off && toMin(v.end) > toMin(v.start); });
   }
 
+  function weekHasProgress(w) {
+    if (!w || !w.days) return false;
+    return w.days.some(function (d) {
+      return (d.blocks || []).some(function (b) { return b.kind !== 'fixed' && b.kind !== 'break' && (b.done || (b.state && b.state >= 1)); });
+    });
+  }
+
   function onDiagSubmit(ev) {
     ev.preventDefault();
     var err = $('diagError');
     var nameEl = $('f-name');
-    if (!nameEl.value.trim()) { err.textContent = '이름 또는 닉네임을 입력해 주세요.'; err.hidden = false; nameEl.classList.add('invalid'); nameEl.focus(); return; }
     nameEl.classList.remove('invalid');
-    if (!getChecked('stype')) { err.textContent = '학습 성향 4유형 중 가장 가까운 것 하나를 골라 주세요.'; err.hidden = false; return; }
-    if (!getChecked('mode')) { err.textContent = '공부 배치 방식(① 요일별 과목 집중형 / ② 매일 시간대별 멀티과목형)을 골라 주세요.'; err.hidden = false; return; }
-    if (!hasAnyStudyTime(collectSchedule())) { err.textContent = '요일별 공부 시간이 하루도 없습니다 — ‘요일별 공부 시간 미세 조정’에서 시간을 넣거나 프리셋을 눌러 주세요.'; err.hidden = false; return; }
+    /* v2.3 — 첫 화면은 딱 3단계: 학년·배치 방식(1) → 등급(2) → 계획표 만들기(3).
+       이름·성향·세부 설정은 모두 선택값이라 비워 두어도 계획표가 만들어진다. */
+    if (!getChecked('mode')) {
+      err.textContent = '공부 배치 방식(요일별 집중형 / 매일 멀티과목형)을 골라 주세요.';
+      err.hidden = false;
+      try { err.scrollIntoView({ block: 'center' }); } catch (e) {}
+      return;
+    }
+    if (!hasAnyStudyTime(collectSchedule())) {
+      err.textContent = '요일별 공부 시간이 하루도 없습니다 — 아래 ‘세부 설정’의 공부 시간에서 시간을 넣거나 고1·고2·N수생 프리셋을 눌러 주세요.';
+      err.hidden = false;
+      var det = $('detAll');
+      if (det && det.tagName === 'DETAILS') det.open = true;
+      var sec = $('detSchedule');
+      if (sec) { try { sec.scrollIntoView({ block: 'center' }); } catch (e) {} }
+      return;
+    }
     err.hidden = true;
     var p = collectProfile();
     var first = !state.week;
@@ -2099,11 +2168,24 @@
       renderAll();
       activateTab(2);
       showToast('1주차 미래인 321 학습법 계획표가 만들어졌습니다 — 칸을 눌러 완료·1·2·3번을 표시해 보세요.');
+    } else if (!weekHasProgress(state.week)) {
+      /* 아직 체크한 칸이 없으면 바뀐 등급·시간으로 바로 다시 만든다 */
+      var w0 = state.week;
+      state.week = buildWeek(state, {
+        no: w0.no || 1, startDate: w0.startDate || upcomingMonday(new Date()),
+        weights: w0.weights || { '공략': 4, '숙달': 4, '유지': 2 }, goal: w0.goal || '기본',
+        blocked: '', calm: null, calmRoutine: false, notice: ''
+      });
+      state.lastAdjust = null;
+      saveState();
+      renderAll();
+      activateTab(2);
+      showToast('바뀐 내용으로 이번 주 계획표를 바로 다시 만들었습니다.');
     } else {
       saveState();
       renderAll();
       activateTab(2);
-      showToast('진단을 저장했습니다. 계획표를 새로 만들려면 ‘이번 주 계획 다시 만들기’를 누르세요.');
+      showToast('진단을 저장했습니다. 바뀐 등급으로 다시 배치하려면 ‘이번 주 계획 다시 만들기’를 누르세요.');
     }
   }
 
@@ -2775,6 +2857,8 @@
     renderAreaChips(); renderFixedList();
     renderChips('books'); renderChips('lectures'); renderRx();
     updateSchedSummary();
+    syncGradeUI();
+    var detAll = $('detAll'); if (detAll) detAll.open = false;
     $('diagError').hidden = true;
     renderAll();
     activateTab(1);
@@ -2800,9 +2884,18 @@
     /* 탭 1 */
     $('diagForm').addEventListener('submit', onDiagSubmit);
     $('btnExample').addEventListener('click', fillExample);
-    $('subjRows').addEventListener('input', onBookRowEdit);
-    $('subjRows').addEventListener('change', onBookRowEdit);
-    $('subjRows').addEventListener('click', onBookListClick);
+    /* v2.3 — 1단계 학년 프리셋(고1·고2·N수생) · 배치 방식 2버튼 */
+    var gpBtns = document.querySelectorAll('.grade-preset .preset-btn');
+    for (var gb = 0; gb < gpBtns.length; gb++) {
+      (function (btn) {
+        btn.addEventListener('click', function () { applyGradePreset(btn.getAttribute('data-preset')); });
+      })(gpBtns[gb]);
+    }
+    document.querySelectorAll('input[name="mode"]').forEach(function (r) { r.addEventListener('change', syncGradeUI); });
+    $('f-grade').addEventListener('change', syncGradeUI);
+    $('detSubjects').addEventListener('input', onBookRowEdit);
+    $('detSubjects').addEventListener('change', onBookRowEdit);
+    $('detSubjects').addEventListener('click', onBookListClick);
     document.querySelectorAll('input[name="stype"]').forEach(function (r) { r.addEventListener('change', renderRx); });
     $('btnPresetStd').addEventListener('click', presetStd);
     $('btnPresetHs').addEventListener('click', presetHs);
@@ -2983,6 +3076,7 @@
       setRadio('rest', '10');
       updateSchedSummary();
     }
+    syncGradeUI();
     /* v2.2 — 예전 저장 데이터(v2 / v2.1)를 2028 기준으로 자동 변환했으면 이번 주 계획표도 즉시 재생성하고 저장 */
     if (migrationInfo && migrationInfo.rebuildWeek && state.profile && state.week) {
       var w0 = state.week;
@@ -3005,7 +3099,7 @@
   }
 
   window.MiraeinPlanner = {
-    version: 'v2.2',
+    version: 'v2.3',
     snapshot: function () { return JSON.parse(JSON.stringify(state)); },
     capacity: function () { return (state.week && state.profile) ? computeCapacity(state.week, state.profile) : []; },
     weakTrace: function () { return weakTraceRows(); },

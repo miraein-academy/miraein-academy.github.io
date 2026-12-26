@@ -702,3 +702,125 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:34px;backgrou
 .cap-book-multi{white-space:normal;overflow:visible;text-overflow:clip}
 .phone .ph-prefix{margin-right:3px}
 @media(max-width:680px){.cap-book-multi{white-space:normal}}
+
+/* ══════════════════════════════════════════════════════════════
+   v2.3 — 초간단 3단계 첫 화면(10초) · 세부 설정 아코디언 하나
+   ══════════════════════════════════════════════════════════════ */
+.step-card{margin-bottom:16px}
+.step-card > legend{margin-bottom:8px}
+.step-card .hint{margin-bottom:12px}
+
+.grade-preset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.preset-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:64px;padding:10px 6px;border:0;border-radius:14px;background:#f7f9fd;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--navy);transition:background .15s,box-shadow .15s}
+.preset-btn b{font-size:1.04rem;font-weight:800;letter-spacing:-0.03em;line-height:1.25}
+.preset-btn small{font-size:.68rem;font-weight:700;color:var(--muted);line-height:1.3}
+.preset-btn:hover{background:#f1f5fc}
+.preset-btn.on{background:#fffaf0;box-shadow:inset 0 0 0 2px var(--gold),0 8px 18px rgba(184,138,40,.14)}
+.preset-btn.on b{color:#7a5a12}
+.preset-btn.on small{color:#8a6516}
+.grade-picked{margin:9px 0 14px;font-size:.78rem;font-weight:700;color:#5a657c;line-height:1.5;min-height:1.2em}
+.grade-picked b{color:var(--navy);font-weight:800}
+
+.mode-grid.pick2{gap:8px;margin-bottom:0}
+.mode-grid.pick2 .mode-card{padding:12px 10px 11px;text-align:center;border-radius:14px}
+.mode-grid.pick2 .mode-card .m-badge{position:static;display:inline-flex;margin:0 auto 5px;width:24px;height:24px;font-size:.76rem;border-radius:8px}
+.mode-grid.pick2 .mode-card strong{font-size:.9rem}
+.mode-grid.pick2 .mode-card small{font-size:.68rem;margin-top:2px;line-height:1.4}
+@media(max-width:680px){
+  .mode-grid.pick2{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+.step-cta{margin:2px 0 0;padding:0 2px}
+.step-cta-title{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:1.02rem;font-weight:800;color:var(--navy);letter-spacing:-0.03em}
+.step-cta-title .step-no{flex:none;width:24px;height:24px;border-radius:8px;background:var(--gold-soft);color:#7a5a12;display:inline-flex;align-items:center;justify-content:center;font-size:.76rem;font-weight:800}
+.btn-cta{display:flex;width:100%;min-height:58px;padding:16px 20px;border-radius:16px;font-size:1.06rem;letter-spacing:-0.03em}
+.cta-help{margin:9px 2px 0;font-size:.78rem;color:#68738b;line-height:1.55}
+.cta-help b{color:var(--navy)}
+
+.grade-board{display:grid;gap:8px}
+.grow{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f7f9fd;border-radius:14px;padding:9px 12px;box-shadow:inset 0 0 0 1px var(--line)}
+.grow .gname{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:6px;font-weight:800;font-size:.92rem;color:var(--navy);white-space:nowrap}
+.grow .gdot{width:26px;height:26px;border-radius:9px;background:var(--navy);color:#fff;font-size:.72rem;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.grow .gtag{display:inline-block;padding:1px 6px;border-radius:999px;background:#e6eefc;color:#2b4a86;font-size:.62rem;font-weight:800;line-height:1.5}
+.grow .gtag[hidden]{display:none}
+.grow .grade-pair{flex:none;display:inline-flex;align-items:center;gap:5px}
+.grow .grade-pair .input{width:84px;height:42px;flex:none;min-width:0;padding:0 22px 0 8px;font-size:.8rem;font-weight:800;background-position:right 7px center}
+.grow .gp-arrow{color:#8a94a8;font-weight:800;font-size:.82rem}
+@media(max-width:400px){
+  .grow{padding:8px 10px;gap:6px}
+  .grow .gdot{display:none}
+  .grow .gname{font-size:.86rem;gap:4px}
+  .grow .gname .gtag{font-size:.58rem;padding:1px 5px}
+  .grow .grade-pair{gap:3px}
+  .grow .grade-pair .input{width:76px;height:40px;font-size:.76rem;padding:0 18px 0 6px;background-position:right 5px center}
+}
+
+.detail-all{margin-top:18px;background:var(--surface)}
+.detail-all > summary{padding:16px 17px;font-size:.9rem}
+.det-body{padding-top:2px}
+.det-sec{padding-top:18px;margin-top:18px;border-top:1px dashed var(--line)}
+.det-sec:first-child{padding-top:0;margin-top:0;border-top:0}
+.det-title{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px;font-size:.96rem;font-weight:800;color:var(--navy);letter-spacing:-0.03em}
+.det-opt{display:inline-block;font-size:.64rem;font-weight:800;color:#7a5a12;background:var(--gold-soft);padding:2px 7px;border-radius:999px;line-height:1.5}
+.det-subblock{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.det-sub{margin:0 0 8px;font-size:.82rem;font-weight:800;color:#3d4860}
+.det-span{grid-column:1 / -1}
+.det-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+.det-foot .hint{margin:0}
+.subj-card .book-head{padding-bottom:6px}
+.subj-card .book-head .gname{width:auto;min-width:74px}
+.subj-card .book-head .goal-in{margin-left:auto}
+.subj-card .book-head .goal-in .input{width:72px;height:38px}
+
+/* 후기 배너 — 베타 기간 운영 한 줄 */
+.review-banner .rev-beta{display:inline-block;margin-top:3px;font-size:.8rem;color:#6b5a2a;font-weight:700}
+
+@media(max-width:680px){
+  .hero{padding:24px 0 22px}
+  .hero h1{margin-bottom:8px}
+  .hero-pills{margin-top:12px;gap:6px}
+  .panel-head{margin-bottom:14px}
+  .step-card{margin-bottom:14px}
+  .btn-cta{font-size:1.02rem;min-height:56px}
+  .detail-all{margin-top:16px}
+  .det-section,.det-sec{padding-top:16px;margin-top:16px}
+}
+
+/* v2.3 첫 화면 여백 — 모바일에서는 히어로를 짧게 줄여 3단계가 빨리 보이게 */
+@media(max-width:680px){
+  .hero{padding:20px 0 18px}
+  .hero .kicker{display:none}
+  .hero h1{font-size:1.46rem;line-height:1.24;margin-bottom:6px}
+  .hero-desc{font-size:.84rem;line-height:1.6}
+  .hero-pills{display:none}
+  .panel{padding:16px 0 60px}
+  .panel-head{padding-left:12px}
+  .panel-head h2{font-size:1.3rem}
+  .panel-head p{font-size:.84rem}
+}
+
+/* v2.3 모바일 세부 설정 — 기존 v2.2 규칙 순서 때문에 360px에서 깨지던 교재 줄·고정 일정 줄 보정 */
+@media(max-width:680px){
+  .bk-row{grid-template-columns:72px minmax(0,1fr) 30px;grid-template-areas:"kind title del" "vol unit unit";row-gap:5px}
+  .bk-row .bk-kind{grid-area:kind}
+  .bk-row .bk-title{grid-area:title}
+  .bk-row .bk-del{grid-area:del}
+  .bk-row .bk-vol{grid-area:vol}
+  .bk-row .bk-unit{grid-area:unit}
+  .fixed-add{grid-template-columns:minmax(0,1fr);gap:8px}
+  .fixed-add .fx-time{grid-column:1 / -1}
+  .fixed-add #fx-add{grid-column:1 / -1;height:42px}
+}
+@media(max-width:400px){
+  .sched-row{grid-template-columns:24px minmax(0,1fr) 8px minmax(0,1fr) auto;gap:4px}
+  .sched-row .input{height:36px;font-size:.72rem;padding:0 3px}
+  .sched-row .sd-day{width:24px;height:24px;font-size:.72rem}
+  .sched-row .off-chk{font-size:.66rem;gap:2px}
+  .add-row{grid-template-columns:minmax(0,1fr) auto}
+  .add-row select.input{grid-column:1;grid-row:1}
+  .add-row .btn-add{grid-column:2;grid-row:1}
+  .add-row input.input{grid-column:1 / -1;grid-row:2}
+}
+
+/* 데스크톱에서 등급 줄이 너무 넓게 벌어지지 않게 */
+.grade-board{max-width:640px}
