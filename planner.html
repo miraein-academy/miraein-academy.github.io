@@ -19,7 +19,7 @@
         <small>자기주도학습관리 · 미래인 321 학습법</small>
       </div>
     </div>
-    <a class="phone" href="tel:010-2506-9391">상담 010-2506-9391</a>
+    <a class="phone" href="tel:010-2506-9391" aria-label="상담 전화 010-2506-9391"><span class="ph-prefix">상담 </span>010-2506-9391</a>
   </div>
 </header>
 
@@ -76,7 +76,7 @@
             <option>기타</option>
           </select>
         </div>
-        <div class="field">
+        <div class="field" id="field-track">
           <label for="f-track">계열</label>
           <select class="input" id="f-track">
             <option value="">선택</option>
@@ -126,8 +126,20 @@
           <label><input type="radio" name="focus" value="25"><span>25분</span></label>
           <label><input type="radio" name="focus" value="40" checked><span>40분</span></label>
           <label><input type="radio" name="focus" value="50"><span>50분</span></label>
+          <label><input type="radio" name="focus" value="60"><span>60분</span></label>
+          <label><input type="radio" name="focus" value="80"><span>80분</span></label>
+          <label><input type="radio" name="focus" value="100"><span>100분</span></label>
+          <label><input type="radio" name="focus" value="120"><span>120분</span></label>
         </div>
-        <p class="hint" style="margin:6px 0 0">고른 시간은 ‘분량 과제’의 문항 수·지문 수 기준이 됩니다.</p>
+        <p class="hint" style="margin:6px 0 0">고른 시간은 ‘분량 과제’의 문항 수·지문 수 기준이 됩니다. (25분·40분·50분 / 60분·80분·100분·120분 — 길게 몰입하는 학생은 넉넉한 칸으로)</p>
+      </div>
+
+      <div class="field" style="margin-top:6px">
+        <span class="flabel" id="restLabel">쉬는 시간 <span class="sub">(학습 블록 사이 · 과목 전환 뒤 — 계획표에 ☕ 휴식 바로 표시, 캘린더 .ics에도 들어갑니다)</span></span>
+        <div class="seg" role="radiogroup" aria-labelledby="restLabel">
+          <label><input type="radio" name="rest" value="10" checked><span>10분</span></label>
+          <label><input type="radio" name="rest" value="15"><span>15분</span></label>
+        </div>
       </div>
 
       <details class="acc" id="detSchedule">
@@ -181,64 +193,123 @@
     <fieldset class="card">
       <legend><span class="step-no">3</span>과목 · 등급 · 주간 목표 분량</legend>
       <p class="hint">각 과목 줄에서 <b>현재 등급 → 목표 등급</b>(1~9)을 고르세요. <b>격차가 클수록 그 과목 시간 비중이 자동으로 커지고</b>, 성적대에 맞춰 적정 분량·방식이 조절됩니다(4~9등급 기초권: 첫 교재 반복·공략↑ / 3등급 중위권: 숙달·교차 전환 / 1~2등급 상위권: 유지 최소화·실전 시간 압박). 주간 목표 분량은 비워도 됩니다 — 비우면 앱이 <b>적정 분량</b>을 계산해 보여 줍니다.</p>
-      <div class="subj-rows">
-        <div class="srow">
-          <span class="gname"><span class="gdot">국</span>국어</span>
-          <span class="grade-pair" role="group" aria-label="국어 현재 등급 → 목표 등급">
-            <select class="input g-cur" id="f-kor" aria-label="국어 현재 등급"></select>
-            <span class="gp-arrow" aria-hidden="true">→</span>
-            <select class="input g-tgt" id="t-kor" aria-label="국어 목표 등급"></select>
-          </span>
-          <span class="goal-in"><input class="input" id="g-kor" type="number" min="0" max="999" inputmode="numeric" placeholder="목표량" aria-label="국어 주간 목표 분량"><em>지문</em></span>
+
+      <div class="curr-toggle" role="radiogroup" aria-label="수능 기준 선택">
+        <label class="curr-opt">
+          <input type="radio" name="curriculum" value="2028" checked>
+          <span class="curr-body"><b>2028 수능 기준 <em>고1·고2</em></b><small>국어(공통) · 수학(공통) · 영어 · 통합사회(필수) · 통합과학(필수)</small></span>
+        </label>
+        <label class="curr-opt">
+          <input type="radio" name="curriculum" value="2027">
+          <span class="curr-body"><b>2027 수능 기준 <em>N수생·현 고3</em></b><small>국어·수학 선택 과목 + 영어 + 탐구 1·2 자유 선택</small></span>
+        </label>
+      </div>
+      <p class="curr-note" id="currNote" aria-live="polite"></p>
+
+      <div class="subj-rows" id="subjRows">
+        <div class="subj-card" data-sj="kor">
+          <div class="srow">
+            <span class="gname"><span class="gdot" id="dot-kor">국</span><span class="gtext" id="nm-kor">국어</span><span class="gtag" id="tag-kor">공통</span></span>
+            <span class="grade-pair" role="group" aria-label="국어 현재 등급 → 목표 등급">
+              <select class="input g-cur" id="f-kor" aria-label="국어 현재 등급"></select>
+              <span class="gp-arrow" aria-hidden="true">→</span>
+              <select class="input g-tgt" id="t-kor" aria-label="국어 목표 등급"></select>
+            </span>
+            <span class="goal-in"><input class="input" id="g-kor" type="number" min="0" max="999" inputmode="numeric" placeholder="목표량" aria-label="국어 주간 목표 분량"><em id="unit-kor">지문</em></span>
+          </div>
+          <details class="acc book-acc">
+            <summary>교재 · 인강 목록 <span class="acc-sub" id="bsum-kor">접힘 — 펼쳐서 교재·인강별 주간 목표 분량 넣기</span></summary>
+            <div class="acc-body">
+              <div class="bk-list" id="bk-kor" data-sj="kor"></div>
+              <button type="button" class="btn-add bk-add" data-sj="kor">＋ 교재·인강 추가</button>
+            </div>
+          </details>
         </div>
-        <div class="srow">
-          <span class="gname"><span class="gdot">수</span>수학</span>
-          <span class="grade-pair" role="group" aria-label="수학 현재 등급 → 목표 등급">
-            <select class="input g-cur" id="f-math" aria-label="수학 현재 등급"></select>
-            <span class="gp-arrow" aria-hidden="true">→</span>
-            <select class="input g-tgt" id="t-math" aria-label="수학 목표 등급"></select>
-          </span>
-          <span class="goal-in"><input class="input" id="g-math" type="number" min="0" max="999" inputmode="numeric" placeholder="목표량" aria-label="수학 주간 목표 분량"><em>문항</em></span>
+        <div class="subj-card" data-sj="math">
+          <div class="srow">
+            <span class="gname"><span class="gdot" id="dot-math">수</span><span class="gtext" id="nm-math">수학</span><span class="gtag" id="tag-math">공통</span></span>
+            <span class="grade-pair" role="group" aria-label="수학 현재 등급 → 목표 등급">
+              <select class="input g-cur" id="f-math" aria-label="수학 현재 등급"></select>
+              <span class="gp-arrow" aria-hidden="true">→</span>
+              <select class="input g-tgt" id="t-math" aria-label="수학 목표 등급"></select>
+            </span>
+            <span class="goal-in"><input class="input" id="g-math" type="number" min="0" max="999" inputmode="numeric" placeholder="목표량" aria-label="수학 주간 목표 분량"><em id="unit-math">문항</em></span>
+          </div>
+          <details class="acc book-acc">
+            <summary>교재 · 인강 목록 <span class="acc-sub" id="bsum-math">접힘 — 펼쳐서 교재·인강별 주간 목표 분량 넣기</span></summary>
+            <div class="acc-body">
+              <div class="bk-list" id="bk-math" data-sj="math"></div>
+              <button type="button" class="btn-add bk-add" data-sj="math">＋ 교재·인강 추가</button>
+            </div>
+          </details>
         </div>
-        <div class="srow">
-          <span class="gname"><span class="gdot">영</span>영어</span>
-          <span class="grade-pair" role="group" aria-label="영어 현재 등급 → 목표 등급">
-            <select class="input g-cur" id="f-eng" aria-label="영어 현재 등급"></select>
-            <span class="gp-arrow" aria-hidden="true">→</span>
-            <select class="input g-tgt" id="t-eng" aria-label="영어 목표 등급"></select>
-          </span>
-          <span class="goal-in"><input class="input" id="g-eng" type="number" min="0" max="999" inputmode="numeric" placeholder="목표량" aria-label="영어 주간 목표 분량"><em>지문</em></span>
+        <div class="subj-card" data-sj="eng">
+          <div class="srow">
+            <span class="gname"><span class="gdot" id="dot-eng">영</span><span class="gtext" id="nm-eng">영어</span><span class="gtag" id="tag-eng" hidden></span></span>
+            <span class="grade-pair" role="group" aria-label="영어 현재 등급 → 목표 등급">
+              <select class="input g-cur" id="f-eng" aria-label="영어 현재 등급"></select>
+              <span class="gp-arrow" aria-hidden="true">→</span>
+              <select class="input g-tgt" id="t-eng" aria-label="영어 목표 등급"></select>
+            </span>
+            <span class="goal-in"><input class="input" id="g-eng" type="number" min="0" max="999" inputmode="numeric" placeholder="목표량" aria-label="영어 주간 목표 분량"><em id="unit-eng">지문</em></span>
+          </div>
+          <details class="acc book-acc">
+            <summary>교재 · 인강 목록 <span class="acc-sub" id="bsum-eng">접힘 — 펼쳐서 교재·인강별 주간 목표 분량 넣기</span></summary>
+            <div class="acc-body">
+              <div class="bk-list" id="bk-eng" data-sj="eng"></div>
+              <button type="button" class="btn-add bk-add" data-sj="eng">＋ 교재·인강 추가</button>
+            </div>
+          </details>
         </div>
-        <div class="srow">
-          <span class="gname"><span class="gdot">탐</span>탐구 1</span>
-          <input class="input" id="f-tam1name" type="text" maxlength="20" placeholder="과목명 (예: 생활과 윤리)" aria-label="탐구 1 과목명">
-          <span class="grade-pair" role="group" aria-label="탐구 1 현재 등급 → 목표 등급">
-            <select class="input g-cur" id="f-tam1" aria-label="탐구 1 현재 등급"></select>
-            <span class="gp-arrow" aria-hidden="true">→</span>
-            <select class="input g-tgt" id="t-tam1" aria-label="탐구 1 목표 등급"></select>
-          </span>
-          <span class="goal-in"><input class="input" id="g-tam1" type="number" min="0" max="999" inputmode="numeric" placeholder="목표량" aria-label="탐구 1 주간 목표 분량"><em>문항</em></span>
+        <div class="subj-card" data-sj="tam1">
+          <div class="srow">
+            <span class="gname"><span class="gdot" id="dot-tam1">사</span><span class="gtext" id="nm-tam1">통합사회</span><span class="gtag" id="tag-tam1">필수</span></span>
+            <input class="input tam-name" id="f-tam1name" type="text" hidden maxlength="20" placeholder="과목명 (예: 생활과 윤리)" aria-label="탐구 1 과목명">
+            <span class="grade-pair" role="group" aria-label="통합사회 현재 등급 → 목표 등급">
+              <select class="input g-cur" id="f-tam1" aria-label="통합사회 현재 등급"></select>
+              <span class="gp-arrow" aria-hidden="true">→</span>
+              <select class="input g-tgt" id="t-tam1" aria-label="통합사회 목표 등급"></select>
+            </span>
+            <span class="goal-in"><input class="input" id="g-tam1" type="number" min="0" max="999" inputmode="numeric" placeholder="목표량" aria-label="통합사회 주간 목표 분량"><em id="unit-tam1">문항</em></span>
+          </div>
+          <details class="acc book-acc">
+            <summary>교재 · 인강 목록 <span class="acc-sub" id="bsum-tam1">접힘 — 펼쳐서 교재·인강별 주간 목표 분량 넣기</span></summary>
+            <div class="acc-body">
+              <div class="bk-list" id="bk-tam1" data-sj="tam1"></div>
+              <button type="button" class="btn-add bk-add" data-sj="tam1">＋ 교재·인강 추가</button>
+            </div>
+          </details>
         </div>
-        <div class="srow">
-          <span class="gname"><span class="gdot">탐</span>탐구 2</span>
-          <input class="input" id="f-tam2name" type="text" maxlength="20" placeholder="과목명 (선택)" aria-label="탐구 2 과목명">
-          <span class="grade-pair" role="group" aria-label="탐구 2 현재 등급 → 목표 등급">
-            <select class="input g-cur" id="f-tam2" aria-label="탐구 2 현재 등급"></select>
-            <span class="gp-arrow" aria-hidden="true">→</span>
-            <select class="input g-tgt" id="t-tam2" aria-label="탐구 2 목표 등급"></select>
-          </span>
-          <span class="goal-in"><input class="input" id="g-tam2" type="number" min="0" max="999" inputmode="numeric" placeholder="목표량" aria-label="탐구 2 주간 목표 분량"><em>문항</em></span>
+        <div class="subj-card" data-sj="tam2">
+          <div class="srow">
+            <span class="gname"><span class="gdot" id="dot-tam2">과</span><span class="gtext" id="nm-tam2">통합과학</span><span class="gtag" id="tag-tam2">필수</span></span>
+            <input class="input tam-name" id="f-tam2name" type="text" hidden maxlength="20" placeholder="과목명 (예: 생활과 윤리)" aria-label="탐구 2 과목명">
+            <span class="grade-pair" role="group" aria-label="통합과학 현재 등급 → 목표 등급">
+              <select class="input g-cur" id="f-tam2" aria-label="통합과학 현재 등급"></select>
+              <span class="gp-arrow" aria-hidden="true">→</span>
+              <select class="input g-tgt" id="t-tam2" aria-label="통합과학 목표 등급"></select>
+            </span>
+            <span class="goal-in"><input class="input" id="g-tam2" type="number" min="0" max="999" inputmode="numeric" placeholder="목표량" aria-label="통합과학 주간 목표 분량"><em id="unit-tam2">문항</em></span>
+          </div>
+          <details class="acc book-acc">
+            <summary>교재 · 인강 목록 <span class="acc-sub" id="bsum-tam2">접힘 — 펼쳐서 교재·인강별 주간 목표 분량 넣기</span></summary>
+            <div class="acc-body">
+              <div class="bk-list" id="bk-tam2" data-sj="tam2"></div>
+              <button type="button" class="btn-add bk-add" data-sj="tam2">＋ 교재·인강 추가</button>
+            </div>
+          </details>
         </div>
       </div>
+      <p class="hint bk-hint">과목 카드의 <b>교재 · 인강 목록</b>을 펼쳐 교재·인강마다 <b>주간 목표 분량과 단위(문항·지문·강·쪽)</b>를 넣으면, 그 비율대로 과목 시간을 나눠 과목별로 따로 배치하고 분량 초과도 <b>합계</b>로 계산합니다.</p>
 
       <details class="acc" id="detAreas">
-        <summary>세부 영역 (선택) — 국어: 언매·화작·문학·독서 / 수학: 수1·수2·미적 / 영어: 단어·구문·독해 <span class="acc-sub">고르면 영역별로 배치·약점 추적</span></summary>
+        <summary><span id="areaSummary">세부 영역 (선택) — 국어: 독서·문학 / 수학: 대수·미적분Ⅰ·확률과 통계 / 영어: 듣기·독해·어휘 / 통합사회 / 통합과학</span> <span class="acc-sub">고르면 영역별로 배치·약점 추적</span></summary>
         <div class="acc-body" id="areaTable">
           <div class="area-row" data-key="국어"><span class="a-name">국어</span><div class="a-chips" data-key="국어"></div></div>
           <div class="area-row" data-key="수학"><span class="a-name">수학</span><div class="a-chips" data-key="수학"></div></div>
           <div class="area-row" data-key="영어"><span class="a-name">영어</span><div class="a-chips" data-key="영어"></div></div>
-          <div class="area-row" data-key="탐구1"><span class="a-name">탐구 1</span><div class="a-chips" data-key="탐구1"></div></div>
-          <div class="area-row" data-key="탐구2"><span class="a-name">탐구 2</span><div class="a-chips" data-key="탐구2"></div></div>
+          <div class="area-row" data-key="탐구1"><span class="a-name" id="anm-tam1">통합사회</span><div class="a-chips" data-key="탐구1"></div></div>
+          <div class="area-row" data-key="탐구2"><span class="a-name" id="anm-tam2">통합과학</span><div class="a-chips" data-key="탐구2"></div></div>
         </div>
       </details>
     </fieldset>
