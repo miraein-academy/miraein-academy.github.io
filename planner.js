@@ -523,13 +523,17 @@
     }
     var counters = { area: {} };
     var schedNext = makeScheduler(subj);
+    var priorityPending = !!(opts.priority && subj.length && subj[0].label === opts.priority);
     function nextArea(sj) {
       var c = counters.area[sj.id] || 0;
       var a = sj.areas.length ? sj.areas[c % sj.areas.length] : null;
       counters.area[sj.id] = c + 1;
       return a;
     }
-    function nextSubject() { return schedNext(); }
+    function nextSubject() {
+      if (priorityPending) { priorityPending = false; return subj[0]; }
+      return schedNext();
+    }
 
     if (mode === 'multi') buildMulti(); else buildDaily();
 
