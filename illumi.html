@@ -398,6 +398,13 @@ ul,ol{list-style:none;margin:0;padding:0}
           <small>희망 대학을 체크하면 해당 대학 논술 기본 필수 강의를 무료로 받아 보실 수 있습니다</small>
           <span class="chan-go">신청 폼 열기 →</span>
         </a>
+        <a class="chan" href="https://www.youtube.com/playlist?list=PLbi0SWiJSMyU" target="_blank" rel="noopener">
+          <span class="chan-ico pl" aria-hidden="true">321</span>
+          <strong>재생목록 · 미래인 321 학습법</strong>
+          <span class="chan-id">자기주도학습관리</span>
+          <small>0편 → 1편 → 2편 — 무료 베타 주간 계획표 90초 사용법</small>
+          <span class="chan-go">재생목록 열기 →</span>
+        </a>
       </div>
     </div>
   </section>
@@ -497,9 +504,10 @@ ul,ol{list-style:none;margin:0;padding:0}
     insta:{ label:'인스타 보기', cls:'vbtn-insta', icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>' },
     blog:{ label:'블로그 비교표', cls:'vbtn-blog', icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8.5L19 8v12.5H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12h7M9 15.5h7M9 8.5h3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' },
     form:{ label:'무료 신청 폼', cls:'vbtn-form', icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
-    ask:{ label:'질문 폼', cls:'vbtn-form', icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10.2H11l-4.3 3.3v-3.3H4.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' }
+    ask:{ label:'질문 폼', cls:'vbtn-form', icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10.2H11l-4.3 3.3v-3.3H4.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' },
+    planner:{ label:'주간 계획표', cls:'vbtn-blog', icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' }
   };
-  var LINK_ORDER = ['shorts','main','insta','blog','form','ask'];
+  var LINK_ORDER = ['shorts','main','insta','blog','form','ask','planner'];
 
   // 목차 미리보기용 짧은 설명 (없는 과목은 자동 생략)
   var HERO_NOTES = {
@@ -508,7 +516,8 @@ ul,ol{list-style:none;margin:0;padding:0}
     '국어':'독서 12번 + 예능형 1탄 36번',
     '인문논술':'2028 연세대 01탄 + 기본 강의 0·1강·고려대 1강',
     '약술형':'2028 가천대 01탄 · 2합 6',
-    '입시특보':'2027 부산권 정시 참고표'
+    '입시특보':'2027 부산권 정시 참고표',
+    '학습법':'미래인 321 학습법 0·1·2편 + 무료 주간 계획표'
   };
 
   function esc(s){
