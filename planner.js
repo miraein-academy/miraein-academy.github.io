@@ -329,11 +329,13 @@
      공부 내용 문구
      ══════════════════════════════════════════════════════ */
   function previewDetail(base) {
-    if (base === '국어') return '1분 훑기(제목·첫 문단·접속어에 동그라미) → 3분 질문 3개 만들기(답은 보지 않음) → 1분 질문 1개를 여백에 적고, 핵심 용어 2개 옆에 1·2·3번 표시.';
-    if (base === '수학') return '1분: 새 단원 정의 2개·공식 1개 훑기(예제 풀이 금지) → 3분: “이 공식은 언제 쓰나?” 질문 3개 → 1분: 질문 1개 적고 정의·공식 옆에 1·2·3번 표시.';
-    if (base === '영어') return '1분: 모르는 단어 3개 표시·첫 문장(주제문) 1줄 밑줄 → 3분: main idea·단어 뜻·듣기 상황 예측 질문 3개 → 1분: 질문 1개 적고 단어·구문 옆에 1·2·3번 표시.';
-    if (base === '탐구') return '1분: 단원 목차·핵심 용어 2개 훑기 → 3분: 용어 뜻·비교 개념 질문 3개 → 1분: 질문 1개 적고 용어 옆에 1·2·3번 표시.';
-    return '1분 훑기 → 3분 질문 3개 만들기(답은 보지 않음) → 1분 질문 1개 적고 1·2·3번 표시.';
+    var tip;
+    if (base === '국어') tip = '1분 훑기(제목·첫 문단·접속어에 동그라미) → 3분: 모르는 곳에 밑줄 긋고 “이거 왜 그렇지?” 질문 3개 중 한 줄만 적기(답은 보지 않음) → 1분: 핵심 용어 2개 옆에 1·2·3번 표시.';
+    else if (base === '수학') tip = '1분: 새 단원 정의 2개·공식 1개 훑기(예제 풀이 금지) → 3분: 모르는 곳에 밑줄 긋고 “이거 왜 그렇지?” 질문 3개 중 한 줄만 적기 → 1분: 정의·공식 옆에 1·2·3번 표시.';
+    else if (base === '영어') tip = '1분: 모르는 단어 3개 표시·첫 문장(주제문) 1줄 밑줄 → 3분: “이거 왜 그렇지?” 질문 3개 중 한 줄만 적기(main idea·단어 뜻·듣기 상황) → 1분: 단어·구문 옆에 1·2·3번 표시.';
+    else if (base === '탐구') tip = '1분: 단원 목차·핵심 용어 2개 훑기 → 3분: 모르는 곳에 밑줄 긋고 “이거 왜 그렇지?” 질문 3개 중 한 줄만 적기 → 1분: 용어 옆에 1·2·3번 표시.';
+    else tip = '1분 훑기 → 모르는 곳에 밑줄 긋고 “이거 왜 그렇지?” 질문 3개 중 한 줄만 적기(답은 보지 않음) → 1·2·3번 표시.';
+    return '<b>예습은 공략이 아니라 공략 준비</b>(본수업·인강 전): ' + tip + ' 밑줄 친 곳은 수업·인강에서 집중해서 공략(3번→2번)한다.';
   }
   function classDetail(type) {
     if (type === 'lecture') return '인강은 예제가 나오면 <b>일시정지 → 30초 먼저 풀기 → “왜 이 풀이지?” 한 줄</b>. 강의 후 첫 3문항 바로 풀기. 정주행은 버린다.';
@@ -593,7 +595,7 @@
           if (f0.e - f0.s >= 25) {
             mk(day, {
               phase: '공략', kind: 'preview', s: f0.s, e: f0.s + 5,
-              title: '예습 5분 — 오늘의 질문 3개', sub: '오늘 첫 과목 시작 전 — 내 머리 엑스레이, 3번 찾기',
+              title: '예습 5분 — 공략 준비(밑줄·한 줄)', sub: '본수업·인강 전 준비 — 모르는 곳 밑줄 + ‘이거 왜 그렇지?’ 한 줄',
               detail: previewDetail(subj[0].base) + ((di === 0 && ctx.blocked) ? '<br><b>지난주 막힌 단원:</b> ‘' + esc(ctx.blocked) + '’도 함께 훑어 3번 표시.' : '')
             });
             occ.push({ s: f0.s, e: f0.s + 5 });
@@ -740,7 +742,7 @@
       if (seg0.e - seg0.s >= 40) {
         mk(day, {
           phase: '공략', kind: 'preview', s: cur, e: cur + 5, subject: sj.label, area: area,
-          title: '예습 5분 · ' + labelTxt, sub: '오늘 수업 전 — 내 머리 엑스레이, 3번 찾기',
+          title: '예습 5분 — 공략 준비(밑줄·한 줄) · ' + labelTxt, sub: '오늘 수업 전 준비 — 모르는 곳 밑줄 + ‘이거 왜 그렇지?’ 한 줄',
           detail: previewDetail(sj.base) + ((di === 0 && ctx.blocked) ? '<br><b>지난주 막힌 단원:</b> ‘' + esc(ctx.blocked) + '’도 함께 훑어 3번 표시.' : '')
         });
         cur += 15;
@@ -932,7 +934,7 @@
       reasonsPlain.push('1·2·3번 표시가 없어 지난주 배분 유지');
     } else if (n3 >= n2 && n3 >= n1) {
       goal = '공략'; next = { '공략': 5, '숙달': 3, '유지': 2 }; label = '공략 강화';
-      reasonsHtml.push('3번(모르는 것)이 <b>' + n3 + '개</b>로 가장 많아 — 예습 5분과 ‘막힌 3번 다시 뚫기’ 칸을 늘려 <b>공략</b>을 강화했습니다.');
+      reasonsHtml.push('3번(모르는 것)이 <b>' + n3 + '개</b>로 가장 많아 — 예습 5분(공략 준비)과 ‘막힌 3번 다시 뚫기’ 칸을 늘려 <b>공략</b>을 강화했습니다.');
       reasonsPlain.push('3번이 ' + n3 + '개로 가장 많아 공략 강화');
       if (rv.blocked) reasonsHtml.push('가장 막힌 단원 <b>「' + esc(rv.blocked) + '」</b>을(를) 다음 주 첫 공략 칸에 넣었습니다.');
     } else if (n2 >= n1) {
@@ -1031,7 +1033,7 @@
     week.days.forEach(function (day, di) {
       day.blocks.forEach(function (b) {
         if (b.startMin == null || b.endMin == null) return;
-        var summary = b.locked ? ('🔒 고정 · ' + String(b.title).replace(/^🔒\s*/, '')) : ('[' + (b.phase || '일정') + '] ' + b.title);
+        var summary = b.locked ? ('🔒 고정 · ' + String(b.title).replace(/^🔒\s*/, '')) : ('[' + (b.kind === 'preview' ? '공략 준비' : (b.phase || '일정')) + '] ' + b.title);
         var desc = b.locked
           ? ('고정 일정 — 이 시간에는 학습 카드를 배치하지 않습니다.\n— 미래인 321 학습법 ' + week.no + '주차 · ' + DAYS[di].ko + '요일')
           : ((b.sub ? stripTags(b.sub) + '\n' : '') + stripTags(b.detail) + '\n— 미래인 321 학습법 ' + week.no + '주차 · ' + DAYS[di].ko + '요일');
@@ -1467,6 +1469,8 @@
     }
     var open = !!openBlocks[b.id];
     var phaseCls = 'pt-' + (b.phase || '버퍼');
+    var badgeTxt = b.phase || '버퍼';
+    if (b.kind === 'preview') { badgeTxt = '공략 준비'; phaseCls = 'pt-공략'; }
     var isPhase = PHASES.indexOf(b.phase) >= 0;
     var stateCls = b.state ? ('st-' + b.state) : 'st-0';
     var stateTxt = isPhase ? (b.state ? STATE_TXT[b.state] : '미표시') : (b.kind === 'buffer' ? '여유' : '계획');
@@ -1480,7 +1484,7 @@
     }
     return '<li class="block' + (b.done ? ' done' : '') + (open ? ' open' : '') + '" data-block="' + b.id + '">' +
       '<button type="button" class="block-main" data-act="toggle" data-id="' + b.id + '" aria-expanded="' + open + '">' +
-        '<span class="ptag ' + phaseCls + '">' + esc(b.phase || '버퍼') + '</span>' +
+        '<span class="ptag ' + phaseCls + '">' + esc(badgeTxt) + '</span>' +
         '<span class="b-time">' + esc(b.time) + '</span>' +
         '<span class="b-text"><span class="b-title">' + esc(b.title) + '</span><span class="b-sub">' + esc(stripTags(b.sub || '')) + '</span></span>' +
         '<span class="b-right"><span class="b-state ' + stateCls + '">' + stateTxt + '</span>' +
