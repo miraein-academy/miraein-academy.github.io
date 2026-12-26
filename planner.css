@@ -597,3 +597,11 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:34px;backgrou
 @media(max-width:680px){
   .grade-pair .input{width:76px;font-size:.76rem;padding:0 20px 0 6px}
 }
+
+/* ── 후기 · 아이디어 배너 (푸터 위) ───────────────── */
+.review-banner{width:min(1140px,100% - 32px);margin:8px auto 22px}
+.review-banner-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:18px 22px;border-radius:18px;background:linear-gradient(135deg,#fffaf0 0%,#fdf2dc 100%);box-shadow:inset 0 0 0 1.5px rgba(184,138,40,.45),0 10px 24px rgba(184,138,40,.12)}
+.review-banner p{margin:0;flex:1 1 320px;font-size:.86rem;color:#3d4860;font-weight:600;line-height:1.6}
+.review-banner p b{color:var(--navy);font-weight:800}
+.review-banner .btn{flex:none;text-decoration:none}
+@media(max-width:680px){.review-banner-inner{padding:16px 15px}.review-banner .btn{flex:1 1 100%}}
