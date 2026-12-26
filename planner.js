@@ -100,7 +100,7 @@
     return { blocked: '', calm: null, cond: '', self: defaultSelf(), crisis: '', weak: {}, achieve: {} };
   }
   function defaultState() {
-    return { v: 2, profile: null, week: null, preview: null, lastAdjust: null, evals: [] };
+    return { v: 2, profile: null, week: null, preview: null, lastAdjust: null, evals: [], reviewQueue: [] };
   }
 
   var state = loadState();
@@ -123,7 +123,7 @@
     p.mode = 'daily'; p.schedule = sch; p.after22 = defaultAfter22(); p.fixed = [];
     p.hope = p.hope || ''; p.gpa = p.gpa || ''; p.special1 = p.special1 || ''; p.special2 = p.special2 || '';
     p.startDate = p.startDate || '';
-    return { v: 2, profile: p, week: null, preview: null, lastAdjust: null, evals: s.evals || [] };
+    return { v: 2, profile: p, week: null, preview: null, lastAdjust: null, evals: s.evals || [], reviewQueue: [] };
   }
   function loadState() {
     try {
@@ -134,6 +134,8 @@
       if (s.v === 1) { s = migrateV1(s); try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch (e) { /* ignore */ } return s; }
       if (s.v !== 2) return defaultState();
       s.evals = s.evals || [];
+      /* 🔁 2번 졸업 큐 — 예전 저장 데이터에는 없으므로 항상 배열로 보정 */
+      s.reviewQueue = Array.isArray(s.reviewQueue) ? s.reviewQueue.filter(function (e) { return e && typeof e.key === 'string' && (e.state === 2 || e.state === 3); }) : [];
       if (s.profile) {
         s.profile.schedule = s.profile.schedule || defaultSchedule();
         s.profile.after22 = s.profile.after22 || defaultAfter22();
@@ -897,6 +899,130 @@
     }
     return null;
   }
+  function findBlockDay(id) {
+    if (!state.week) return null;
+    for (var i = 0; i < state.week.days.length; i++) {
+      var d = state.week.days[i];
+      for (var j = 0; j < d.blocks.length; j++) if (d.blocks[j].id === id) return d;
+    }
+    return null;
+  }
+
+  /* ══════════════════════════════════════════════════════
+     🔁 누적 5분 — 1번 될 때까지 자동 누적 (2번 졸업 큐)
+     · 학습 카드에서 2번·3번을 탭하면 state.reviewQueue에 등록/갱신
+     · 같은 항목에서 1번을 탭하면 reviewQueue에서 자동 졸업(제거)
+     · 매일 첫 학습 블록 전에 가장 오래 안 본 2·3번 최대 3개를 보여 주는 카드
+     ══════════════════════════════════════════════════════ */
+  var RQ_MAX = 3;
+  var RQ_UNIT = {
+    'class': '개념·인강', 'task': '숙달 과제', 'check': '오답·인출 점검',
+    'preview': '예습 5분(공략 준비)', 'wrap': '하루 마무리 10분', 'weekly': '주간 2번·3번 총복습'
+  };
+  function rqEscRe(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function rqCleanTitle(b) {
+    var t = String(b.title || '');
+    t = t.replace(/^(월|화|수|목|금|토|일|오전|오후|야간|집중)\s*·\s*/, '');
+    t = t.replace(/^22시 이후 추가\s*·\s*/, '');
+    if (b.subject) t = t.replace(new RegExp('\\s*·\\s*' + rqEscRe(b.subject) + '\\s*$'), '');
+    t = t.replace(/\s*\(\s*다른 과목\s*\)\s*$/, '');
+    t = t.replace(/\s*\d+분\s*$/, '');
+    return t.trim();
+  }
+  function rqUnitName(b) {
+    if (RQ_UNIT[b.kind]) return RQ_UNIT[b.kind];
+    return rqCleanTitle(b) || (b.phase ? b.phase + ' 보강' : '학습');
+  }
+  function rqKeyOf(b) {
+    var kk = RQ_UNIT[b.kind] ? b.kind : (b.kind + ':' + rqUnitName(b));
+    return [b.subject || '공통', b.area || '', kk].join('|');
+  }
+  function rqLabelOf(b) { return (b.subject || '공통') + (b.area ? ' ' + b.area : '') + ' · ' + rqUnitName(b); }
+  function rqLabelE(e) { return (e.subject || '공통') + (e.area ? ' ' + e.area : '') + ' · ' + (e.title || ''); }
+  function rqFindIndex(key) {
+    var q = state.reviewQueue || [];
+    for (var i = 0; i < q.length; i++) if (q[i].key === key) return i;
+    return -1;
+  }
+  /* 카드의 1·2·3번 탭 → 큐 등록·갱신(2·3) / 자동 졸업(1) */
+  function rqOnCardState(b, day) {
+    if (!Array.isArray(state.reviewQueue)) state.reviewQueue = [];
+    var q = state.reviewQueue, idx = rqFindIndex(rqKeyOf(b));
+    if (b.state === 1) {
+      if (idx >= 0) { q.splice(idx, 1); showToast('🎓 1번 졸업! ' + rqLabelOf(b) + ' — 누적 큐에서 뺐어요.'); }
+      return;
+    }
+    if (b.state !== 2 && b.state !== 3) return;
+    var now = new Date().toISOString();
+    var date = (day && day.date) || isoDate(new Date());
+    var item = {
+      key: rqKeyOf(b), subject: b.subject || '공통', area: b.area || '', title: rqUnitName(b),
+      phase: b.phase || '', state: b.state, lastDate: date, updatedAt: now
+    };
+    if (idx >= 0) { item.addedAt = q[idx].addedAt || now; q[idx] = item; }
+    else { item.addedAt = now; q.push(item); }
+    showToast('🔁 누적 큐에 담았어요 — ' + rqLabelOf(b) + ' ' + b.state + '번 (1번이 되면 자동 졸업)');
+  }
+  /* 가장 오래 안 본 순서(최근 표시일 오래된 순) */
+  function rqSorted() {
+    return (state.reviewQueue || []).slice().sort(function (a, b) {
+      return String(a.lastDate || '').localeCompare(String(b.lastDate || '')) ||
+        String(a.updatedAt || '').localeCompare(String(b.updatedAt || '')) ||
+        String(a.key || '').localeCompare(String(b.key || ''));
+    });
+  }
+  function rqTop() { return rqSorted().slice(0, RQ_MAX); }
+  function rqGradByKey(key) {
+    var q = state.reviewQueue || [], idx = rqFindIndex(key);
+    if (idx < 0) return null;
+    var e = q.splice(idx, 1)[0];
+    showToast('🎓 1번 졸업! ' + rqLabelE(e) + ' — 누적 큐에서 뺐어요.');
+    return e;
+  }
+  function rqAgainByKey(key) {
+    var q = state.reviewQueue || [], idx = rqFindIndex(key);
+    if (idx < 0) return null;
+    var e = q[idx], today = isoDate(new Date());
+    e.state = 2;
+    if (today > String(e.lastDate || '')) e.lastDate = today;   /* 오늘 다시 봤으니 '가장 오래 안 본' 줄에서 뒤로 */
+    e.updatedAt = new Date().toISOString();
+    showToast('아직 2번 — ' + rqLabelE(e) + ' 내일 다시 챙겨 드려요.');
+    return e;
+  }
+  function rqItemHTML(it) {
+    var st = it.state === 3 ? 3 : 2;
+    var dt = it.lastDate ? (mdLabel(it.lastDate) + ' (' + dowKo(it.lastDate) + ')') : '-';
+    return '<li class="rq-item" data-rq-key="' + esc(it.key) + '">' +
+      '<div class="rq-info">' +
+        '<span class="rq-subj">' + esc(it.subject || '공통') + (it.area ? ' <em>' + esc(it.area) + '</em>' : '') + '</span>' +
+        '<span class="rq-unit">' + esc(it.title || '') + '</span>' +
+        '<span class="rq-meta"><span class="st-dot st-' + st + '">' + st + '</span>' + st + '번 · 최근 ' + esc(dt) + '</span>' +
+      '</div>' +
+      '<div class="rq-btns">' +
+        '<button type="button" class="rq-btn rq-grad" data-act="rq-grad" data-key="' + esc(it.key) + '">1번 졸업!</button>' +
+        '<button type="button" class="rq-btn rq-again" data-act="rq-again" data-key="' + esc(it.key) + '">아직 2번</button>' +
+      '</div>' +
+    '</li>';
+  }
+  /* 매일 첫 학습 블록 전에 딱 1장 — 🔁 누적 5분 카드 */
+  function rqCardHTML(day) {
+    var top = rqTop(), total = (state.reviewQueue || []).length;
+    var body;
+    if (!top.length) {
+      body = '<p class="rq-empty">아직 쌓인 2·3번이 없어요 — 공부 후 2번·3번을 누르면 내일 자동으로 챙겨 드려요!</p>';
+    } else {
+      body = '<ul class="rq-list">' + top.map(rqItemHTML).join('') + '</ul>' +
+        (total > top.length ? '<p class="rq-foot">쌓인 2·3번 ' + total + '개 중 가장 오래 안 본 ' + top.length + '개만 보여요.</p>' : '');
+    }
+    return '<li class="rq-card" data-rq-day="' + esc(day.key) + '">' +
+      '<div class="rq-head">' +
+        '<strong class="rq-title">🔁 누적 5분 — 1번 될 때까지 자동 복습</strong>' +
+        '<span class="rq-time">매일 첫 칸</span>' +
+      '</div>' +
+      '<p class="rq-guide">노트 없이 머릿속으로 떠올려 보세요! 이제 바로 나오면 <b>1번</b> 탭해서 졸업! <span class="rq-guide-sub">노트 정리는 선택, 머릿속 5분 떠올리기가 기본!</span></p>' +
+      body +
+    '</li>';
+  }
   function computeCapacity(week, p) {
     var subs = getSubjects(p);
     var alloc = {}, taskMin = {}, totalMin = 0;
@@ -1505,6 +1631,12 @@
     var todayIso = isoDate(new Date());
     var isToday = day.date === todayIso;
     var cls = 'day-card' + (isToday ? ' today' : '') + (day.key === 'sun' ? ' sunday' : '') + (day.off ? ' off' : '');
+    /* 🔁 누적 5분 카드 — 매일 첫 학습 블록(고정 일정 제외) 바로 앞에 딱 1장, 학습 칸이 없는 날은 생략 */
+    var rqDone = false;
+    var blocksInner = day.blocks.map(function (b) {
+      if (!rqDone && b.kind !== 'fixed') { rqDone = true; return rqCardHTML(day) + blockHTML(b); }
+      return blockHTML(b);
+    }).join('');
     return '<article class="' + cls + '" data-day="' + day.key + '">' +
       '<header class="day-head"><h3><span class="dow' + (day.key === 'sun' ? ' sun' : '') + '">' + day.ko + '</span>' +
       '<span class="day-date">' + mdLabel(day.date) + ' ' + day.ko + '요일</span>' +
@@ -1513,7 +1645,7 @@
       (day.fixedN ? '<span class="day-fixed-tag">🔒 고정 ' + day.fixedN + '</span>' : '') +
       '</h3>' +
       '<span class="day-stat' + (st.total && st.done === st.total ? ' full' : '') + '">' + (st.total ? (st.done + '/' + st.total + ' 완료') : '학습 없음') + '</span></header>' +
-      '<ul class="blocks">' + (day.blocks.length ? day.blocks.map(blockHTML).join('') : '<li class="day-off">이 날은 배치된 학습 칸이 없습니다.</li>') + '</ul></article>';
+      '<ul class="blocks">' + (day.blocks.length ? blocksInner : '<li class="day-off">이 날은 배치된 학습 칸이 없습니다.</li>') + '</ul></article>';
   }
 
   function headStripHTML(p) {
@@ -2174,6 +2306,15 @@
       var el = e.target.closest('[data-act]');
       if (!el) return;
       var act = el.getAttribute('data-act'), id = el.getAttribute('data-id');
+      /* 🔁 누적 5분 카드 — [1번 졸업!] / [아직 2번] */
+      if (act === 'rq-grad') {
+        if (rqGradByKey(el.getAttribute('data-key'))) { saveState(); renderTab2(); }
+        return;
+      }
+      if (act === 'rq-again') {
+        if (rqAgainByKey(el.getAttribute('data-key'))) { saveState(); renderTab2(); }
+        return;
+      }
       var b = findBlock(id);
       if (!b || b.kind === 'fixed') return;
       if (act === 'toggle') {
@@ -2187,6 +2328,7 @@
         var st = Number(el.getAttribute('data-state'));
         b.state = st === 0 ? null : st;
         if (b.state && !b.done) b.done = true;
+        rqOnCardState(b, findBlockDay(id));   /* 2·3번 → 누적 큐 등록/갱신 · 1번 → 자동 졸업 */
         saveState();
         renderTab2();
       }
@@ -2282,7 +2424,9 @@
     version: 'v2',
     snapshot: function () { return JSON.parse(JSON.stringify(state)); },
     capacity: function () { return (state.week && state.profile) ? computeCapacity(state.week, state.profile) : []; },
-    weakTrace: function () { return weakTraceRows(); }
+    weakTrace: function () { return weakTraceRows(); },
+    reviewQueue: function () { return JSON.parse(JSON.stringify(state.reviewQueue || [])); },
+    reviewTop: function () { return rqTop().map(function (e) { return Object.assign({}, e); }); }
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
