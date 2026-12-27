@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>미래인 321 내신 준비 계획표 | 미래인독학재수학원</title>
+<meta name="description" content="미래인독학재수학원 자기주도학습관리 — 미래인 321 내신 준비 계획표. 시험 시작일과 학년, 과목별 자신도(3·2·1)만 고르면 D-Day 3주 계획표가 바로 만들어집니다.">
+<meta name="theme-color" content="#14244a">
+<style>
+/* ══════════════════════════════════════════════════════════════
+   미래인 321 내신 준비 계획표 — naesin.html (단일 파일)
+   톤: 딥네이비 · 골드 (미래인 정밀 진단 웹 · 주간 계획표와 같은 계열)
+   ══════════════════════════════════════════════════════════════ */
+:root{
+  --navy:#14244a; --navy-900:#0a1428; --navy-800:#0f1d3a; --navy-700:#1c3260; --navy-500:#2f4d86;
+  --gold:#b88a28; --gold-600:#9a721d; --gold-light:#e0bb6c; --gold-soft:#f3e7cc;
+  --bg:#f5f6fa; --surface:#ffffff; --ink:#172033; --muted:#5a657c; --line:#e3e7f0;
+  --radius:18px; --shadow:0 12px 32px rgba(20,36,74,.08);
+  --ok:#1f7a5c; --ok-soft:#e2f3ec; --warn:#a8761a; --warn-soft:#fdf1d8; --bad:#b5483a; --bad-soft:#fae6e2;
+  --topbar-h:56px; --maxw:920px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;letter-spacing:-0.015em;-webkit-font-smoothing:antialiased;overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select{font-family:inherit}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0}
+[hidden]{display:none!important}
+button{cursor:pointer}
+:focus-visible{outline:3px solid rgba(184,138,40,.6);outline-offset:2px}
+
+/* ── Topbar ───────────────────────────────── */
+.topbar{position:sticky;top:0;z-index:80;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(20,36,74,.08),0 8px 24px rgba(20,36,74,.05)}
+.topbar-inner{width:min(var(--maxw),100% - 24px);margin-inline:auto;height:var(--topbar-h);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1 1 auto}
+.brand-logo{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(20,36,74,.08)}
+.brand-text{min-width:0;overflow:hidden}
+.brand-text strong{display:block;font-size:.92rem;font-weight:800;line-height:1.22;letter-spacing:-0.03em;color:var(--navy);white-space:nowrap}
+.brand-text small{display:block;font-size:.64rem;color:var(--gold-600);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phone{flex:0 0 auto;display:inline-flex;align-items:center;padding:8px 12px;border-radius:10px;background:var(--navy);color:#fff;font-weight:800;font-size:.78rem;text-decoration:none;white-space:nowrap;letter-spacing:-0.02em}
+.phone:hover{background:var(--navy-700)}
+@media(max-width:420px){ .ph-prefix{display:none} .phone{padding:8px 10px;font-size:.76rem} }
+
+/* ── Hero ───────────────────────────────── */
+.hero{position:relative;overflow:hidden;color:#fff;padding:26px 0 24px;background:
+  radial-gradient(700px 320px at 92% 0%, rgba(184,138,40,.30), transparent 62%),
+  radial-gradient(600px 320px at 0% 100%, rgba(84,122,198,.34), transparent 66%),
+  linear-gradient(135deg,#0b1731 0%, #14244a 52%, #1b3160 100%)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:54px 54px;-webkit-mask-image:radial-gradient(circle at 72% 28%,#000 0%,transparent 72%);mask-image:radial-gradient(circle at 72% 28%,#000 0%,transparent 72%)}
+.hero-inner{position:relative;z-index:1;width:min(var(--maxw),100% - 24px);margin-inline:auto}
+.kicker{display:inline-flex;align-items:center;gap:8px;margin:0 0 9px;font-size:.72rem;font-weight:800;letter-spacing:.05em;color:var(--gold-600)}
+.kicker::before{content:"";width:7px;height:7px;background:currentColor;transform:rotate(45deg);border-radius:1px;flex:none}
+.hero .kicker{color:var(--gold-light)}
+.hero h1{margin:0 0 8px;font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.22;font-weight:800;letter-spacing:-0.045em}
+.hero h1 .gold{color:#e6c171}
+.hero-desc{margin:0;max-width:640px;color:#cdd6e8;font-size:.9rem;line-height:1.65}
+.hero-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.hero-pills span{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.17);font-size:.74rem;font-weight:700;color:#e6ecf8;white-space:nowrap}
+.hero-pills b{color:var(--gold-light);font-weight:800}
+
+/* ── Tabs ───────────────────────────────── */
+.tabs{position:sticky;top:var(--topbar-h);z-index:70;background:rgba(245,246,250,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(20,36,74,.07)}
+.tabs-inner{width:min(var(--maxw),100% - 24px);margin-inline:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:7px 0}
+.tab-btn{display:flex;align-items:center;justify-content:center;gap:0;min-width:0;min-height:46px;padding:7px 4px;border:0;border-radius:12px;background:transparent;color:#4a5670;font-weight:800;font-size:.82rem;letter-spacing:-0.02em;line-height:1.25;transition:background .18s,color .18s;text-align:center}
+.tab-btn .tnum{flex:none;display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:7px;margin-right:5px;font-size:.68rem;font-weight:800;background:#dde4f0;color:#3d4c6b;vertical-align:middle}
+.tab-btn:hover{background:#e9edf5;color:var(--navy)}
+.tab-btn[aria-selected="true"]{background:var(--navy);color:#fff;box-shadow:0 8px 18px rgba(20,36,74,.22)}
+.tab-btn[aria-selected="true"] .tnum{background:var(--gold);color:#101c36}
+.tab-btn .tl{min-width:0}
+
+/* ── Layout ───────────────────────────────── */
+.panel{width:min(var(--maxw),100% - 24px);margin-inline:auto;padding:18px 0 64px}
+.panel-head{margin-bottom:14px;padding-left:12px;border-left:4px solid var(--gold)}
+.panel-head h2{margin:0 0 4px;font-size:clamp(1.24rem,2.4vw,1.6rem);font-weight:800;letter-spacing:-0.04em;color:var(--navy);line-height:1.3}
+.panel-head p{margin:0;color:var(--muted);font-size:.84rem;line-height:1.6}
+.card{background:var(--surface);border-radius:var(--radius);padding:18px;box-shadow:inset 0 0 0 1px var(--line),0 10px 26px rgba(20,36,74,.05);margin-bottom:14px;min-width:0}
+.card > legend,.card-title{width:100%;margin:0 0 10px;font-size:1rem;font-weight:800;color:var(--navy);letter-spacing:-0.03em;line-height:1.4;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card > legend .step-no,.step-cta-title .step-no{flex:none;width:24px;height:24px;border-radius:8px;background:var(--gold-soft);color:#7a5a12;display:inline-flex;align-items:center;justify-content:center;font-size:.76rem;font-weight:800}
+.hint{margin:0 0 10px;font-size:.79rem;color:#68738b;line-height:1.55}
+.hint b{color:var(--navy)}
+
+/* ── Forms ───────────────────────────────── */
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label,.field .flabel{font-size:.75rem;font-weight:800;color:#4a5670;letter-spacing:.01em}
+.input{width:100%;height:44px;padding:0 12px;border:1px solid #d7deea;border-radius:12px;background:#fff;color:var(--navy);font-size:.9rem;font-weight:700;letter-spacing:-0.01em;min-width:0}
+select.input{appearance:none;-webkit-appearance:none;padding-right:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%2314244a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;cursor:pointer}
+.input::placeholder{color:#9aa4b8;font-weight:500}
+.input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,138,40,.18)}
+input[type="date"].input,input[type="time"].input{font-weight:800}
+
+/* ── Step 1 · 시험 정보 ─────────────────── */
+.step-card{margin-bottom:14px}
+.step-card > legend{float:left;width:100%;margin-bottom:8px}
+.step-card > legend + *{clear:both}
+.quick-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}
+.quick-btn{height:42px;border:0;border-radius:12px;background:#f1f4fa;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--navy);font-weight:800;font-size:.88rem;letter-spacing:-0.02em;transition:background .15s,box-shadow .15s}
+.quick-btn:hover{background:#e9eef8}
+.quick-btn.on{background:#fffaf0;box-shadow:inset 0 0 0 2px var(--gold);color:#7a5a12}
+.picked{margin:8px 0 12px;font-size:.8rem;font-weight:700;color:#5a657c;line-height:1.5;min-height:1.2em}
+.picked b{color:var(--navy);font-weight:800}
+.picked.warn{color:var(--bad);font-weight:800}
+.seg-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.grade-btn{height:46px;border:0;border-radius:12px;background:#f7f9fd;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--navy);font-weight:800;font-size:.92rem;letter-spacing:-0.02em}
+.grade-btn:hover{background:#f1f5fc}
+.grade-btn.on{background:#fffaf0;box-shadow:inset 0 0 0 2px var(--gold),0 8px 18px rgba(184,138,40,.14);color:#7a5a12}
+
+/* ── Step 2 · 과목 & 자신도 ─────────────── */
+.subj-list{display:grid;gap:8px}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f7f9fd;border-radius:14px;padding:8px 10px;box-shadow:inset 0 0 0 1px var(--line);min-width:0}
+.srow .sname{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:7px;font-weight:800;font-size:.9rem;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .gdot{width:25px;height:25px;border-radius:8px;background:var(--navy);color:#fff;font-size:.7rem;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.lvl-group{flex:none;display:inline-flex;gap:4px}
+.lvl-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:52px;padding:5px 4px 4px;border:0;border-radius:11px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);color:#4a5670;line-height:1.15;transition:background .15s,box-shadow .15s}
+.lvl-btn b{font-size:.82rem;font-weight:800}
+.lvl-btn small{font-size:.56rem;font-weight:700;letter-spacing:-0.02em;white-space:nowrap}
+.lvl-btn:hover{background:#eef2fb}
+.lvl-btn.lv3.on{background:var(--bad);box-shadow:inset 0 0 0 1.5px var(--bad);color:#fff}
+.lvl-btn.lv2.on{background:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold);color:#101c36}
+.lvl-btn.lv1.on{background:var(--ok);box-shadow:inset 0 0 0 1.5px var(--ok);color:#fff}
+.srow.custom{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:8px}
+.custom-top{display:flex;align-items:center;gap:6px}
+.sname-in{flex:1 1 auto;min-width:0;height:39px;padding:0 10px;border:1px solid #d7deea;border-radius:10px;font-size:.86rem;font-weight:700;color:var(--navy)}
+.sname-in:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,138,40,.18)}
+.sdel{flex:none;width:34px;height:34px;border-radius:10px;border:0;background:#e6ebf5;color:#4a5670;font-size:1.05rem;font-weight:800;line-height:1}
+.sdel:hover{background:var(--bad);color:#fff}
+.srow.custom .lvl-group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.btn-add-subj{width:100%;height:44px;margin-top:9px;border:1.5px dashed #b9c4d8;border-radius:13px;background:#fff;color:var(--navy);font-weight:800;font-size:.86rem}
+.btn-add-subj:hover{background:#f3f6fc;border-color:var(--gold)}
+
+/* ── CTA ───────────────────────────────── */
+.step-cta{margin:2px 0 0;padding:0 2px}
+.step-cta-title{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:1rem;font-weight:800;color:var(--navy);letter-spacing:-0.03em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 18px;border-radius:13px;font-weight:800;font-size:.9rem;line-height:1.3;border:0;letter-spacing:-0.02em;text-align:center;text-decoration:none;transition:transform .16s,box-shadow .16s,background .16s}
+.btn:active{transform:translateY(1px)}
+.btn-gold{background:linear-gradient(180deg,#d3a644,#b88a28);color:#101c36;box-shadow:0 10px 24px rgba(184,138,40,.3)}
+.btn-gold:hover{box-shadow:0 14px 28px rgba(184,138,40,.4)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy-700)}
+.btn-line{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px #cfd8e8}
+.btn-line:hover{background:#f1f5fc}
+.btn-sm{padding:9px 13px;border-radius:11px;font-size:.8rem}
+.btn-cta{display:flex;width:100%;min-height:56px;padding:15px 18px;border-radius:16px;font-size:1.02rem;letter-spacing:-0.03em}
+.cta-help{margin:8px 2px 0;font-size:.77rem;color:#68738b;line-height:1.55}
+.cta-help b{color:var(--navy)}
+.regen-note{margin:6px 2px 0;font-size:.76rem;font-weight:700;color:var(--gold-600)}
+
+/* ── 세부 설정 아코디언 ─────────────────── */
+.detail-all{margin-top:16px;background:var(--surface);padding:0}
+.detail-all > summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:14px 16px;font-size:.88rem;font-weight:800;color:var(--navy);letter-spacing:-0.02em}
+.detail-all > summary::-webkit-details-marker{display:none}
+.detail-all > summary::before{content:"▸";flex:none;font-size:.8rem;color:var(--gold-600);transition:transform .15s}
+.detail-all[open] > summary::before{transform:rotate(90deg)}
+.detail-all .det-body{padding:2px 16px 18px}
+.det-sec{padding-top:16px;margin-top:16px;border-top:1px dashed var(--line)}
+.det-sec:first-child{padding-top:4px;margin-top:0;border-top:0}
+.det-title{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 9px;font-size:.92rem;font-weight:800;color:var(--navy);letter-spacing:-0.03em}
+.det-opt{display:inline-block;font-size:.62rem;font-weight:800;color:#7a5a12;background:var(--gold-soft);padding:2px 7px;border-radius:999px;line-height:1.5}
+.det-sub{display:grid;gap:8px}
+.det-sub-row{display:grid;grid-template-columns:72px 150px minmax(0,1fr);gap:8px;align-items:center}
+.det-sub-row .ds-name{font-size:.84rem;font-weight:800;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds-field{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ds-field span{font-size:.68rem;font-weight:700;color:#6a7690}
+.ds-field .input{height:40px;font-size:.82rem}
+@media(max-width:600px){
+  .det-sub-row{grid-template-columns:64px minmax(0,1fr)}
+  .det-sub-row .ds-field.memo{grid-column:1 / -1}
+}
+.focus-row{display:flex;flex-wrap:wrap;gap:6px}
+.fbtn{height:40px;padding:0 12px;border:0;border-radius:11px;background:#f1f4fa;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--navy);font-weight:800;font-size:.82rem;white-space:nowrap}
+.fbtn:hover{background:#e9eef8}
+.fbtn.on{background:#fffaf0;box-shadow:inset 0 0 0 2px var(--gold);color:#7a5a12}
+.fixed-list{display:grid;gap:7px}
+.fix-row{display:grid;grid-template-columns:minmax(0,1.2fr) 104px 96px 96px 34px;gap:6px;align-items:center}
+.fix-row .input{height:40px;font-size:.8rem;padding:0 8px}
+select.fix-row-days{padding-right:22px;background-position:right 6px center}
+.fx-del{width:34px;height:34px;border-radius:10px;border:0;background:#e6ebf5;color:#4a5670;font-size:1.05rem;font-weight:800;line-height:1}
+.fx-del:hover{background:var(--bad);color:#fff}
+.fix-empty{margin:0 0 4px;font-size:.78rem;color:#8a94a8}
+.btn-add-fixed{height:40px;margin-top:8px;padding:0 14px;border:1.5px dashed #b9c4d8;border-radius:11px;background:#fff;color:var(--navy);font-weight:800;font-size:.8rem}
+.btn-add-fixed:hover{background:#f3f6fc;border-color:var(--gold)}
+@media(max-width:600px){
+  .fix-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 34px;grid-template-areas:"name name name del" "days start end del";}
+  .fix-row .fx-name{grid-area:name}.fix-row .fx-days{grid-area:days}
+  .fix-row .fx-start{grid-area:start}.fix-row .fx-end{grid-area:end}.fix-row .fx-del{grid-area:del}
+}
+
+/* ── Tab 2 · D-Day 계획표 ──────────────── */
+.plan-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border-radius:16px;padding:12px 14px;box-shadow:inset 0 0 0 1px var(--line),0 8px 20px rgba(20,36,74,.05);margin-bottom:10px}
+.pb-dday{display:flex;align-items:baseline;gap:8px;margin-right:auto;min-width:0;flex-wrap:wrap}
+#ddayText{font-size:1.5rem;font-weight:800;letter-spacing:-0.04em;color:var(--navy);line-height:1.1}
+#examSummary{font-size:.78rem;font-weight:700;color:var(--muted);line-height:1.45}
+#examSummary b{color:var(--navy)}
+.carry-badge{display:inline-flex;align-items:center;gap:4px;padding:6px 11px;border-radius:999px;background:#eef2f8;color:#5a657c;font-size:.76rem;font-weight:800;white-space:nowrap}
+.carry-badge b{color:var(--navy)}
+.carry-badge.hot{background:var(--warn-soft);box-shadow:inset 0 0 0 1.5px rgba(168,118,26,.55);color:#7a5a12}
+.carry-badge.hot b{color:#7a5a12}
+.cb-min{font-weight:700}
+.pb-actions{display:flex;gap:6px;flex-wrap:wrap}
+.week-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;-webkit-overflow-scrolling:touch}
+.week-tab{flex:0 0 auto;padding:9px 13px;border:0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);color:#4a5670;font-weight:800;font-size:.8rem;white-space:nowrap;letter-spacing:-0.02em}
+.week-tab:hover{background:#f1f5fc;color:var(--navy)}
+.week-tab.on{background:var(--navy);box-shadow:0 6px 14px rgba(20,36,74,.22);color:#fff}
+.week-tab.on::first-letter{color:var(--gold-light)}
+.week-range{margin:0 0 6px;font-size:.86rem;color:#4a5670;font-weight:700}
+.week-range b{color:var(--navy)}
+.legend-line{margin:0 0 12px;font-size:.72rem;color:#68738b;line-height:1.9}
+.lg{display:inline-block;padding:1px 7px;border-radius:999px;background:#eef2fb;color:var(--navy);font-weight:800;font-size:.7rem;white-space:nowrap}
+.day-card{background:var(--surface);border-radius:var(--radius);box-shadow:inset 0 0 0 1px var(--line),0 10px 24px rgba(20,36,74,.05);margin-bottom:14px;overflow:hidden;min-width:0}
+.day-card.today{box-shadow:inset 0 0 0 2px var(--gold),0 10px 26px rgba(184,138,40,.15)}
+.day-card.sun{background:linear-gradient(180deg,#fffdf7 0%,#ffffff 120px)}
+.day-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:11px 14px;background:rgba(244,246,251,.7);box-shadow:inset 0 -1px 0 var(--line)}
+.day-card.sun .day-head{background:linear-gradient(180deg,#fff8e8,#fffdf7)}
+.dow{flex:none;width:28px;height:28px;border-radius:9px;background:var(--navy);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:.82rem}
+.dow.sun{background:var(--gold);color:#101c36}
+.ddate{font-weight:800;font-size:.94rem;color:var(--navy);letter-spacing:-0.02em}
+.dtag{font-size:.68rem;font-weight:800;color:#6a7690;background:#e9edf5;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.today-tag{font-size:.66rem;font-weight:800;color:#7a5a12;background:var(--gold-soft);padding:2px 7px;border-radius:999px}
+.sun-tag{font-size:.66rem;font-weight:800;color:#7a5a12;background:#fbecc8;padding:2px 7px;border-radius:999px}
+.exam-tag{font-size:.66rem;font-weight:800;color:#fff;background:var(--navy);padding:2px 7px;border-radius:999px}
+.day-count{margin-left:auto;font-size:.7rem;font-weight:800;color:#6a7690;white-space:nowrap}
+.day-body{padding:10px 12px 13px}
+.fixed-bar{border-radius:10px;background:#eef2f8;color:#3e4c68;font-size:.76rem;font-weight:800;padding:8px 11px;margin-bottom:7px;box-shadow:inset 0 0 0 1px #dbe3f0}
+.day-empty{margin:6px 2px;font-size:.78rem;color:#8a94a8}
+
+/* 누적 5분 카드 */
+.rq-card{border-radius:13px;padding:10px 12px;margin-bottom:8px;background:linear-gradient(135deg,#fffaf0 0%,#fffdf8 60%,#fff 100%);box-shadow:inset 0 0 0 1px rgba(184,138,40,.35);border-left:4px solid var(--gold)}
+.rq-title{margin:0 0 4px;font-size:.84rem;font-weight:800;color:var(--navy);letter-spacing:-0.02em}
+.rq-chips{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:.74rem;font-weight:700;color:#5a657c;margin-bottom:3px}
+.rq-chip{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.2px #dbe3f2;font-weight:800;font-size:.72rem;color:var(--navy);white-space:nowrap}
+.rq-chip b{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;font-size:.64rem;color:#fff}
+.rq-chip.lv3 b{background:var(--bad)}
+.rq-chip.lv2 b{background:var(--gold);color:#101c36}
+.rq-sub{margin:0;font-size:.72rem;color:#6b5a2a;font-weight:600;line-height:1.5}
+
+/* 이월 · 일요일 최종 해야 할 일 */
+.carry-wrap{border-radius:13px;padding:10px 10px 4px;margin-bottom:8px;background:#fffaf0;box-shadow:inset 0 0 0 1.5px rgba(184,138,40,.4)}
+.carry-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 2px 7px;font-size:.8rem;font-weight:800;color:#7a5a12}
+.carry-sum{font-size:.72rem;font-weight:800;color:#8a6516;white-space:nowrap}
+.final-card{border-radius:14px;padding:11px 10px 5px;margin-bottom:9px;background:linear-gradient(135deg,#fff6e0 0%,#fffaf0 100%);box-shadow:inset 0 0 0 1.8px var(--gold)}
+.final-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:0 2px 4px;font-size:.88rem;font-weight:800;color:var(--navy);letter-spacing:-0.02em}
+.final-sum{font-size:.72rem;font-weight:800;color:#7a5a12;background:#fff;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.final-note{margin:0 2px 8px;font-size:.73rem;color:#6b5a2a;font-weight:600;line-height:1.5}
+.final-empty{margin:2px 2px 8px;font-size:.78rem;color:#7a6a40;font-weight:700}
+.final-card .item{background:#fff}
+
+/* 학습 항목 */
+.item{border-radius:13px;background:#f7f9fd;padding:9px 11px 9px;margin-bottom:7px;box-shadow:inset 0 0 0 1px var(--line);min-width:0;transition:opacity .15s,background .15s}
+.item-top{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-bottom:3px}
+.itime{font-size:.72rem;font-weight:800;color:var(--navy);background:#e6ecf7;padding:2px 8px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptag{display:inline-block;padding:2px 7px;border-radius:999px;font-size:.66rem;font-weight:800;white-space:nowrap;background:#eef2fb;color:var(--navy)}
+.ptag.gong,.ptag.pt-gong{background:var(--gold-soft);color:#7a5a12}
+.ptag.suk,.ptag.pt-suk{background:#dfe9fb;color:#27427c}
+.ptag.yu,.ptag.pt-yu{background:var(--ok-soft);color:#186450}
+.ptag.jik{background:var(--navy);color:#fff}
+.ptag.review{background:#ece7f8;color:#533a8a}
+.chip-carry{display:inline-block;padding:2px 7px;border-radius:999px;font-size:.66rem;font-weight:800;background:#fbe7bd;color:#7a5a12;white-space:nowrap}
+.item-title{margin:0;font-size:.9rem;font-weight:800;color:var(--navy);line-height:1.42;letter-spacing:-0.02em}
+.item-sub{margin:2px 0 6px;font-size:.72rem;color:#68738b;line-height:1.5;font-weight:600}
+.carried-meta{font-weight:800;color:#8a6516}
+.item-actions{display:flex;flex-wrap:wrap;gap:5px}
+.ia{height:33px;padding:0 11px;border:0;border-radius:10px;font-size:.76rem;font-weight:800;letter-spacing:-0.02em;white-space:nowrap}
+.ia-done{background:var(--navy);color:#fff}
+.ia-done:hover{background:var(--navy-700)}
+.ia-done.on{background:var(--ok);color:#fff}
+.ia-def{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.4px #cfd8e8}
+.ia-def:hover{background:#f1f5fc}
+.ia-def:disabled{opacity:.45;cursor:default}
+.ia-edit{background:#e9eef7;color:#3e4c68}
+.ia-edit:hover{background:#dde5f3}
+.item.done{opacity:.62;background:#f0f7f3}
+.item.done .item-title{text-decoration:line-through;text-decoration-color:rgba(20,36,74,.4)}
+.item.carried{box-shadow:inset 0 0 0 1.4px rgba(184,138,40,.55)}
+.item-edit-open{box-shadow:inset 0 0 0 2px var(--gold)}
+.rest-bar{margin:0 2px 7px;padding:2px 0;text-align:center;font-size:.7rem;font-weight:700;color:#8490a8;border-top:1.3px dashed #d5dce9;border-bottom:1.3px dashed #d5dce9;line-height:1.7}
+.edit-warn{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:0 0 6px;padding:7px 10px;border-radius:10px;background:var(--warn-soft);box-shadow:inset 0 0 0 1.3px rgba(168,118,26,.5);font-size:.73rem;font-weight:800;color:#7a5a12;line-height:1.45}
+.undo-btn{flex:none;height:29px;padding:0 10px;border:0;border-radius:9px;background:#fff;box-shadow:inset 0 0 0 1.3px rgba(168,118,26,.6);color:#7a5a12;font-size:.72rem;font-weight:800;white-space:nowrap}
+.undo-btn:hover{background:#fff3d8}
+.edit-box{margin:7px 0 2px;padding:10px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--gold)}
+.ed-f{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 120px}
+.ed-f span{font-size:.68rem;font-weight:700;color:#6a7690}
+.ed-f .input{height:38px;font-size:.84rem}
+.ed-row{display:flex;gap:7px;margin-top:6px;flex-wrap:wrap}
+.ed-actions{display:flex;gap:6px;margin-top:8px}
+.exam-card{position:relative;overflow:hidden;border-radius:var(--radius);padding:18px;color:#fff;background:radial-gradient(600px 260px at 92% 0%, rgba(184,138,40,.35), transparent 62%), linear-gradient(135deg,#0b1731 0%, #14244a 55%, #1b3160 100%);margin-bottom:14px}
+.exam-badge{display:inline-block;padding:4px 11px;border-radius:999px;background:var(--gold);color:#101c36;font-size:.74rem;font-weight:800;margin-bottom:7px}
+.exam-date{margin:0 0 3px;font-size:1.18rem;font-weight:800;letter-spacing:-0.03em}
+.exam-sub{margin:0 0 5px;font-size:.86rem;font-weight:700;color:#e6ecf8}
+.exam-note{margin:0;font-size:.78rem;color:#cdd6e8;line-height:1.55}
+.exam-note b{color:var(--gold-light)}
+.empty{padding:26px 18px;text-align:center;color:var(--muted);font-size:.86rem;line-height:1.7}
+.empty .e-ico{display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:15px;background:var(--gold-soft);color:#7a5a12;font-weight:800;font-size:1rem;margin-bottom:10px}
+.empty b{color:var(--navy)}
+
+/* ── Tab 3 · 점검 ──────────────────────── */
+.t3-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.t3-box{background:var(--surface);border-radius:15px;padding:11px 12px;box-shadow:inset 0 0 0 1px var(--line),0 8px 20px rgba(20,36,74,.05);min-width:0}
+.t3-box span{display:block;font-size:.68rem;font-weight:800;color:#6a7690;letter-spacing:.01em}
+.t3-box b{display:block;font-size:.98rem;font-weight:800;color:var(--navy);letter-spacing:-0.03em;line-height:1.3;margin:2px 0}
+.t3-box small{display:block;font-size:.66rem;font-weight:600;color:#7a849a;line-height:1.4}
+.t3-box.hot{background:#fffaf0;box-shadow:inset 0 0 0 1.8px var(--gold)}
+.t3-box.hot b{color:#7a5a12}
+@media(max-width:440px){ .t3-sum{grid-template-columns:1fr} .t3-box{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap} .t3-box b{margin:0} }
+.prog-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+@media(max-width:560px){ .prog-list{grid-template-columns:1fr} }
+.prog-card{border-radius:14px;padding:11px 12px;background:#f7f9fd;box-shadow:inset 0 0 0 1px var(--line);min-width:0}
+.prog-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-bottom:6px}
+.prog-head b{font-size:.92rem;font-weight:800;color:var(--navy);letter-spacing:-0.02em}
+.prog-pct{font-size:.8rem;font-weight:800;color:var(--gold-600);font-variant-numeric:tabular-nums}
+.steps{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:6px}
+.st{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.2px #dbe3f0;font-size:.68rem;font-weight:800;color:#7a849a;white-space:nowrap}
+.st b{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:#dde4f0;color:#3d4c6b;font-size:.66rem}
+.st.on{color:#fff}
+.st.on b{background:rgba(255,255,255,.25);color:#fff}
+.st3.on{background:var(--bad);box-shadow:inset 0 0 0 1.2px var(--bad)}
+.st2.on{background:var(--gold);box-shadow:inset 0 0 0 1.2px var(--gold);color:#101c36}
+.st2.on b{background:rgba(16,28,54,.16);color:#101c36}
+.st1.on{background:var(--ok);box-shadow:inset 0 0 0 1.2px var(--ok)}
+.st-arrow{color:#9aa4b8;font-size:.7rem;font-weight:800}
+.prog-bar{height:8px;border-radius:999px;background:#e3e8f2;overflow:hidden;margin-bottom:6px}
+.prog-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#d3a644,#b88a28)}
+.prog-meta{display:flex;flex-wrap:wrap;gap:5px;font-size:.68rem;font-weight:700;color:#5a657c}
+.prog-meta span{padding:2px 8px;border-radius:999px;background:#eef2fb;white-space:nowrap}
+.fc-list{display:grid;gap:9px}
+.fc-card{border-radius:14px;padding:11px 12px;background:#f7f9fd;box-shadow:inset 0 0 0 1px var(--line);min-width:0}
+.fc-card.lv3{background:linear-gradient(135deg,#fdf1ee 0%,#f9fafc 70%);box-shadow:inset 0 0 0 1.4px rgba(181,72,58,.35)}
+.fc-card.lv2{background:linear-gradient(135deg,#fffaf0 0%,#f9fafc 70%);box-shadow:inset 0 0 0 1.4px rgba(184,138,40,.4)}
+.fc-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:7px}
+.fc-head b{font-size:.94rem;font-weight:800;color:var(--navy);letter-spacing:-0.02em}
+.lvpill{padding:2px 9px;border-radius:999px;font-size:.66rem;font-weight:800;white-space:nowrap}
+.lvpill.lv3{background:var(--bad);color:#fff}
+.lvpill.lv2{background:var(--gold);color:#101c36}
+.lvpill.lv1{background:var(--ok-soft);color:#186450}
+.chk{display:flex;align-items:flex-start;gap:8px;padding:7px 4px;border-top:1px dashed #dde3ee;font-size:.82rem;font-weight:700;color:#2b3852;line-height:1.5;cursor:pointer}
+.chk:first-of-type{border-top:0}
+.chk input{flex:none;width:19px;height:19px;margin:2px 0 0;accent-color:var(--gold);cursor:pointer}
+.chk input:checked + span{color:#7a849a;text-decoration:line-through}
+.sc-list{display:grid;gap:2px}
+.sc-list .chk{border-top:1px dashed #dde3ee;font-size:.86rem}
+.sc-list .chk:first-child{border-top:0}
+
+/* ── 후기 배너 · 푸터 ────────────────────── */
+.review-banner{background:linear-gradient(135deg,#0b1731 0%, #14244a 55%, #1b3160 100%);color:#fff;padding:22px 0}
+.review-banner-inner{width:min(var(--maxw),100% - 24px);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.review-banner p{margin:0;font-size:.86rem;line-height:1.6;color:#cdd6e8;max-width:560px}
+.review-banner p b{color:#fff}
+.rev-beta{display:inline-block;margin-top:3px;font-size:.78rem;color:#e6c171;font-weight:700}
+.footer{background:var(--navy-900);color:#9fb0cc;padding:18px 0 22px}
+.footer-inner{width:min(var(--maxw),100% - 24px);margin-inline:auto}
+.f-brand{margin:0 0 4px;font-size:.8rem;color:#dbe4f2;font-weight:700}
+.f-brand b{color:#fff}
+.f-brand a{color:var(--gold-light);text-decoration:none;font-weight:800}
+.f-note{margin:0;font-size:.72rem;color:#8ea0be;line-height:1.6}
+@media(max-width:560px){ .review-banner-inner{flex-direction:column;align-items:stretch} .review-banner .btn{width:100%} }
+
+/* ── Toast ─────────────────────────────── */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);z-index:200;max-width:calc(100% - 24px);width:max-content;padding:11px 16px;border-radius:14px;background:var(--navy-900);color:#fff;font-size:.82rem;font-weight:700;box-shadow:0 16px 36px rgba(4,12,30,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center;line-height:1.5}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.print-only{display:none}
+
+/* ── 모바일 최적화 ──────────────────────── */
+@media(max-width:680px){
+  .hero{padding:16px 0 15px}
+  .hero .kicker{display:none}
+  .hero h1{font-size:1.34rem;line-height:1.24;margin-bottom:5px}
+  .hero-desc{font-size:.8rem;line-height:1.55}
+  .hero-pills{display:none}
+  .panel{padding:14px 0 52px}
+  .panel-head{margin-bottom:12px;padding-left:10px}
+  .panel-head h2{font-size:1.22rem}
+  .panel-head p{font-size:.8rem}
+  .card{padding:15px 13px}
+  .tab-btn{font-size:.76rem;padding:6px 3px;min-height:48px}
+  .tab-btn .tnum{width:19px;height:19px;font-size:.62rem;margin-right:3px}
+  .step-cta{margin-top:2px}
+  .btn-cta{font-size:.98rem;min-height:54px}
+  .detail-all{margin-top:14px}
+  .day-body{padding:9px 9px 11px}
+  .day-head{padding:10px 11px}
+  .item{padding:8px 10px 9px}
+  .ia{padding:0 10px;height:32px;font-size:.74rem}
+  .plan-bar{padding:11px 12px;gap:8px}
+  #ddayText{font-size:1.32rem}
+  .pb-actions{width:100%}
+  .pb-actions .btn{flex:1 1 0}
+}
+@media(max-width:380px){
+  .lvl-btn{min-width:48px}
+  .lvl-btn small{font-size:.53rem}
+  .srow{padding:7px 8px;gap:6px}
+  .tab-btn{font-size:.72rem}
+}
+
+/* ── A4 인쇄 ───────────────────────────── */
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff}
+  .topbar,.hero,.tabs,.review-banner,.footer,.toast,.week-tabs,.plan-bar .pb-actions,.carry-badge,.legend-line,.item-actions,.edit-box,.edit-warn{display:none!important}
+  #panel1,#panel3{display:none!important}
+  #panel2{display:block!important;width:100%;padding:0}
+  .print-only{display:block}
+  .print-head{display:flex!important;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:2px solid #14244a;padding-bottom:6px;margin-bottom:8px}
+  .print-head b{font-size:14pt;color:#14244a}
+  .print-head span{font-size:8.5pt;color:#444;font-weight:700}
+  .plan-bar{box-shadow:none;border:1px solid #cfd8e8;margin-bottom:6px;padding:8px 10px}
+  .week-range{margin:4px 0 8px}
+  .day-card{box-shadow:none;border:1px solid #c9d2e2;break-inside:avoid;margin-bottom:8px}
+  .item{break-inside:avoid;box-shadow:inset 0 0 0 1px #c9d2e2;padding:6px 8px}
+  .rq-card,.final-card,.carry-wrap{break-inside:avoid}
+  .item-title{font-size:.82rem}
+  .item-sub{font-size:.66rem;margin-bottom:0}
+  .exam-card{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body data-tab="1">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <img class="brand-logo" id="brandLogo" src="data:image/png;base64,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" alt="미래인독학재수학원 로고" width="32" height="32">
+      <div class="brand-text">
+        <strong>미래인독학재수학원</strong>
+        <small>자기주도학습관리 · 미래인 321 내신 계획표</small>
+      </div>
+    </div>
+    <a class="phone" href="tel:010-2506-9391" aria-label="상담 전화 010-2506-9391"><span class="ph-prefix">상담 </span>010-2506-9391</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <p class="kicker">미래인독학재수학원 · 자기주도학습관리 · 미래인 321 학습법</p>
+    <h1>딱 3단계로 만드는 <span class="gold">미래인 321 내신 준비 계획표</span></h1>
+    <p class="hero-desc">시험일과 과목별 자신도(3·2·1)만 고르면 <b>D-Day 3주 계획표</b>가 바로 나와요. 월~토는 본계획, 일요일은 이월 정리와 주간 복습!</p>
+    <div class="hero-pills">
+      <span><b>321 학습법</b> 3(모름) → 2(애매) → 1(자신)</span>
+      <span><b>공략</b> 3번 → 2번</span>
+      <span><b>숙달</b> 2번 → 1번</span>
+      <span>내 폰에만 <b>저장</b></span>
+    </div>
+  </div>
+</section>
+
+<nav class="tabs" aria-label="진행 단계">
+  <div class="tabs-inner" role="tablist">
+    <button type="button" class="tab-btn" role="tab" id="tabBtn1" data-tabbtn="1" aria-controls="panel1" aria-selected="true"><span class="tl"><b class="tnum">1.</b> 내신 3단계 설정</span></button>
+    <button type="button" class="tab-btn" role="tab" id="tabBtn2" data-tabbtn="2" aria-controls="panel2" aria-selected="false" tabindex="-1"><span class="tl"><b class="tnum">2.</b> D-Day 계획표</span></button>
+    <button type="button" class="tab-btn" role="tab" id="tabBtn3" data-tabbtn="3" aria-controls="panel3" aria-selected="false" tabindex="-1"><span class="tl"><b class="tnum">3.</b> 일요일·직전 점검</span></button>
+  </div>
+</nav>
+
+<main>
+<!-- ══════════════ 탭 1 · 내신 3단계 설정 ══════════════ -->
+<section class="panel" id="panel1" role="tabpanel" aria-labelledby="tabBtn1">
+  <div class="panel-head">
+    <p class="kicker">STEP 1 · 10초 설정</p>
+    <h2>세 가지만 고르면 끝나요</h2>
+    <p>시험 정보 → 과목별 자신도 → 계획표 만들기. 나머지 설정은 <b>⚙️ 세부 설정</b>에서 필요할 때만 열면 됩니다.</p>
+  </div>
+
+  <form id="setupForm" novalidate onsubmit="return false;">
+    <!-- ── 1단계 · 시험 정보 ─────────────────────────────── -->
+    <fieldset class="card step-card" id="stepExam">
+      <legend><span class="step-no">1</span>시험 정보</legend>
+      <p class="hint">시험 시작일과 학년을 고르세요. 오늘부터 시험 전날까지 자동으로 주차별 계획이 잡혀요.</p>
+      <div class="field">
+        <label for="examDate">시험 시작일</label>
+        <input class="input" type="date" id="examDate" aria-label="시험 시작일">
+      </div>
+      <div class="quick-row" role="group" aria-label="시험일 빠른 선택">
+        <button type="button" class="quick-btn" data-quick="21" aria-pressed="false">D-21</button>
+        <button type="button" class="quick-btn" data-quick="14" aria-pressed="false">D-14</button>
+        <button type="button" class="quick-btn" data-quick="10" aria-pressed="false">D-10</button>
+      </div>
+      <p class="picked" id="examPicked" aria-live="polite"></p>
+      <div class="field">
+        <span class="flabel">학년</span>
+        <div class="seg-row" id="gradeSeg" role="group" aria-label="학년">
+          <button type="button" class="grade-btn" data-grade="중등" aria-pressed="false">중등</button>
+          <button type="button" class="grade-btn" data-grade="고1" aria-pressed="false">고1</button>
+          <button type="button" class="grade-btn" data-grade="고2" aria-pressed="false">고2</button>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- ── 2단계 · 시험 과목 & 자신도 ────────────────────── -->
+    <fieldset class="card step-card" id="stepSubjects">
+      <legend><span class="step-no">2</span>시험 과목 &amp; 자신도</legend>
+      <p class="hint">과목마다 지금의 자신 있는 정도를 <b>한 번만</b> 눌러 주세요. <b>3 모름·불안</b> · <b>2 애매</b> · <b>1 자신</b> — 그대로 두어도 바로 만들 수 있어요.</p>
+      <div class="subj-list" id="subjList"></div>
+      <button type="button" class="btn-add-subj" id="btnAddSubj" data-addsubj="1">＋ 과목 추가</button>
+    </fieldset>
+
+    <!-- ── 3단계 · 큰 CTA ───────────────────────────────── -->
+    <section class="step-cta" id="stepGo" aria-label="3단계 계획표 만들기">
+      <p class="step-cta-title"><span class="step-no">3</span>계획표 만들기</p>
+      <button type="button" class="btn btn-gold btn-cta" id="btnGenerate">내 내신 321 계획표 만들기</button>
+      <p class="cta-help">누르면 바로 <b>2. D-Day 계획표</b>가 만들어져요. 이름·고정 일정·범위 메모는 비워 두어도 됩니다.</p>
+      <p class="regen-note" id="regenNote" hidden>설정을 바꾼 뒤 다시 누르면 계획표가 새로 만들어져요.</p>
+    </section>
+  </form>
+
+  <!-- ── 세부 설정 아코디언 (기본 접힘) ─────────────────── -->
+  <details class="card detail-all" id="detailAll">
+    <summary>⚙️ 세부 설정 열기 (선택)</summary>
+    <div class="det-body">
+      <div class="det-sec">
+        <p class="det-title">기본 정보 <span class="det-opt">선택</span></p>
+        <div class="field">
+          <label for="studentName">학생 이름 (계획표·인쇄에 표시)</label>
+          <input class="input" type="text" id="studentName" maxlength="20" placeholder="예: 홍길동 (비우면 ‘학생’)" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="det-sec">
+        <p class="det-title">과목별 시험일 · 범위 메모 <span class="det-opt">선택</span></p>
+        <p class="hint" style="margin-bottom:8px">과목별 시험일을 넣으면 <b>그 시험 직전일</b>에 그 과목을 자동으로 우선 배치해요. 비워 두면 시험 시작일로 계산해요.</p>
+        <div class="det-sub" id="detSubjects"></div>
+      </div>
+
+      <div class="det-sec">
+        <p class="det-title">학교 수업 · 학원 고정 일정 <span class="det-opt">선택</span></p>
+        <p class="hint" style="margin-bottom:8px">고정 일정 시간에는 학습을 배치하지 않아요. (🔒 고정)</p>
+        <div class="fixed-list" id="fixedList"></div>
+        <button type="button" class="btn-add-fixed" id="btnAddFixed" data-fixadd="1">＋ 고정 일정 추가</button>
+      </div>
+
+      <div class="det-sec">
+        <p class="det-title">집중 시간 <span class="det-opt">선택</span></p>
+        <div class="focus-row" id="focusRow" role="group" aria-label="집중 시간">
+          <button type="button" class="fbtn" data-focus="25" aria-pressed="false">25분</button>
+          <button type="button" class="fbtn" data-focus="40" aria-pressed="false">40분</button>
+          <button type="button" class="fbtn" data-focus="50" aria-pressed="false">50분</button>
+          <button type="button" class="fbtn" data-focus="60" aria-pressed="false">60분</button>
+          <button type="button" class="fbtn" data-focus="80" aria-pressed="false">80분</button>
+          <button type="button" class="fbtn" data-focus="100" aria-pressed="false">100분</button>
+          <button type="button" class="fbtn" data-focus="120" aria-pressed="false">120분</button>
+        </div>
+        <p class="hint" style="margin:9px 0 6px"><b>쉬는 시간</b></p>
+        <div class="focus-row" id="breakRow" role="group" aria-label="쉬는 시간">
+          <button type="button" class="fbtn" data-break="10" aria-pressed="false">☕ 10분</button>
+          <button type="button" class="fbtn" data-break="15" aria-pressed="false">☕ 15분</button>
+        </div>
+      </div>
+    </div>
+  </details>
+</section>
+
+<!-- ══════════════ 탭 2 · D-Day 계획표 ══════════════ -->
+<section class="panel" id="panel2" role="tabpanel" aria-labelledby="tabBtn2" hidden>
+  <div class="panel-head">
+    <p class="kicker">STEP 2 · D-DAY 계획표</p>
+    <h2>오늘부터 시험 전날까지, 요일별 카드</h2>
+    <p>월~토는 본계획, <b>일요일은 보충·주간 복습 데이</b>예요. 카드를 하나씩 <b>완료</b>로 지워 보세요.</p>
+  </div>
+
+  <div class="card empty" id="planEmpty">
+    <span class="e-ico">321</span>
+    <p>아직 계획표가 없어요.<br><b>1. 내신 3단계 설정</b>에서 시험일과 자신도만 고르고 <b>내 내신 321 계획표 만들기</b>를 눌러 주세요.</p>
+  </div>
+
+  <div id="planWrap" hidden>
+    <div class="plan-bar">
+      <div class="pb-dday">
+        <span id="ddayText">D-21</span>
+        <span id="examSummary"></span>
+      </div>
+      <span class="carry-badge" id="carryBadge">이월 남음 <b>0</b></span>
+      <div class="pb-actions">
+        <button type="button" class="btn btn-line btn-sm" id="btnIcs">📅 .ics 캘린더 저장</button>
+        <button type="button" class="btn btn-navy btn-sm" id="btnPrint">🖨️ A4 인쇄</button>
+      </div>
+    </div>
+    <div class="week-tabs" id="weekTabs" role="tablist" aria-label="주차 선택"></div>
+    <div id="weekBody"></div>
+  </div>
+</section>
+
+<!-- ══════════════ 탭 3 · 일요일·직전 점검 ══════════════ -->
+<section class="panel" id="panel3" role="tabpanel" aria-labelledby="tabBtn3" hidden>
+  <div class="panel-head">
+    <p class="kicker">STEP 3 · 일요일·직전 점검</p>
+    <h2>과목별 3→2→1 진척도와 시험 전날 체크리스트</h2>
+    <p>남은 이월 분량을 확인하고, 시험 전날 <b>최종 암기·약점 체크리스트</b>만 순서대로 확인하세요.</p>
+  </div>
+  <div id="tab3Body"></div>
+</section>
+</main>
+
+<section class="review-banner" aria-label="후기 · 기능 개선 아이디어">
+  <div class="review-banner-inner">
+    <p><b>이 계획표가 도움이 되었나요?</b> 후기와 원하는 기능을 남겨 주세요.<br><span class="rev-beta">베타 기간 동안 불편한 점이나 원하는 기능은 남겨 주시는 대로 계속 다듬어 드려요.</span></p>
+    <a class="btn btn-gold btn-sm" id="btnReviewForm" href="https://docs.google.com/forms/d/e/1FAIpQLScGFPCvT1YwkFWnvDDOzLhggwoVE_lfnOpa9BKr7CO5qjcIxg/viewform" target="_blank" rel="noopener">🎁 후기 · 원하는 기능 남기기</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <p class="f-brand"><b>미래인독학재수학원</b> · 자기주도학습관리 · <a href="tel:010-2506-9391">010-2506-9391</a></p>
+    <p class="f-note">미래인 321 내신 준비 계획표 · 입력한 내용은 이 브라우저에만 저장돼요(localStorage). 서버로 보내지 않아요.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ══════════════════════════════════════════════════════
+     상수
+     ══════════════════════════════════════════════════════ */
+  var STORAGE_KEY = 'miraein_naesin_v1';
+  var DOW = ['일', '월', '화', '수', '목', '금', '토'];
+  var LEVEL_LABEL = { 3: '모름·불안', 2: '애매', 1: '자신' };
+  var GRADE_DEFAULT_FIXED = { '중등': ['09:00', '15:30'], '고1': ['08:30', '16:30'], '고2': ['08:30', '16:30'] };
+  var FIXED_DAYSETS = [
+    { v: '1-5', label: '월~금', days: [1, 2, 3, 4, 5] },
+    { v: '1-6', label: '월~토', days: [1, 2, 3, 4, 5, 6] },
+    { v: '0-6', label: '매일(월~일)', days: [0, 1, 2, 3, 4, 5, 6] },
+    { v: '135', label: '월·수·금', days: [1, 3, 5] },
+    { v: '24', label: '화·목', days: [2, 4] },
+    { v: '1', label: '월', days: [1] }, { v: '2', label: '화', days: [2] }, { v: '3', label: '수', days: [3] },
+    { v: '4', label: '목', days: [4] }, { v: '5', label: '금', days: [5] }, { v: '6', label: '토', days: [6] }, { v: '0', label: '일', days: [0] }
+  ];
+  var TASK = {
+    kor: {
+      '공략': ['교과서 지문 핵심 정리 (3→2)', '어휘·개념 다시 확인하기', '기출 지문 풀고 오답 표시', '서술형 답안 직접 써 보기'],
+      '숙달': ['빈칸 채우고 꺼내기 (2→1)', '지문 구조 그려 보기', '틀린 문제만 다시 풀기', '시간 재고 지문 풀기'],
+      '유지': ['1번 가볍게 점검', '실전 지문 1세트', '약점 3개만 다시 보기']
+    },
+    math: {
+      '공략': ['개념·공식 쓰며 정리하기', '교과서 예제 다시 풀기', '오답 표시하고 다시 풀기', '대표 유형 반복 풀기'],
+      '숙달': ['공식 덮고 꺼내기 (2→1)', '변형 문제 풀기', '틀린 문제만 다시 풀기', '시간 재고 풀기'],
+      '유지': ['1번 가볍게 점검', '실전 문제 1세트', '약점 3개만 다시 보기']
+    },
+    eng: {
+      '공략': ['본문 해석·구조 정리하기', '핵심 단어·표현 암기', '교과서 문법 정리하기', '본문 빈칸 채우기'],
+      '숙달': ['본문 빈칸 채우고 꺼내기', '어법·영작 다시 풀기', '틀린 문제만 다시 풀기', '시간 재고 독해 풀기'],
+      '유지': ['1번 가볍게 점검', '실전 독해 1세트', '약점 3개만 다시 보기']
+    },
+    soc: {
+      '공략': ['교과서 핵심 개념 정리하기', '개념어 쓰며 외우기', '자료·그래프 해석 연습', '서술형 답안 써 보기'],
+      '숙달': ['빈칸 채우고 꺼내기 (2→1)', '기출 문제 다시 풀기', '틀린 문제만 다시 풀기', '시간 재고 풀기'],
+      '유지': ['1번 가볍게 점검', '실전 문제 1세트', '약점 3개만 다시 보기']
+    },
+    sci: {
+      '공략': ['교과서 핵심 개념 정리하기', '공식·단위 쓰며 외우기', '탐구·실험 원리 정리', '기출 문제 풀고 오답 표시'],
+      '숙달': ['빈칸 채우고 꺼내기 (2→1)', '변형 문제 풀기', '틀린 문제만 다시 풀기', '시간 재고 풀기'],
+      '유지': ['1번 가볍게 점검', '실전 문제 1세트', '약점 3개만 다시 보기']
+    },
+    _d: {
+      '공략': ['핵심 개념 정리하기 (3→2)', '교과서 예제 다시 풀기', '오답 표시하고 다시 풀기', '대표 유형 반복 풀기'],
+      '숙달': ['빈칸 채우고 꺼내기 (2→1)', '변형 문제 풀기', '틀린 문제만 다시 풀기', '시간 재고 풀기'],
+      '유지': ['1번 가볍게 점검', '실전 문제 1세트', '약점 3개만 다시 보기']
+    }
+  };
+  var FINAL_CHECKS = {
+    3: ['3번(모름) 표시한 문제·개념만 다시 풀기', '교과서 핵심 정리 노트 훑어보기', '틀린 문제 답 가리고 다시 풀기'],
+    2: ['2번(애매) 부분만 골라 꺼내 보기', '핵심 공식·정의 10초 안에 말하기', '실전 문제 3개 다시 풀기'],
+    1: ['1번(자신)은 10분만 가볍게 점검', '실수 잦은 부분만 확인하기']
+  };
+  var SELF_CHECKS = [
+    { k: 'sc1', t: '월~토 계획을 대부분 해냈어요' },
+    { k: 'sc2', t: '미룬 항목은 일요일에 모두 끝냈어요' },
+    { k: 'sc3', t: '2·3번으로 표시한 부분을 두 번 이상 꺼내 봤어요' },
+    { k: 'sc4', t: '시험 전날 최종 체크리스트까지 확인했어요' }
+  ];
+
+  /* ══════════════════════════════════════════════════════
+     유틸
+     ══════════════════════════════════════════════════════ */
+  function $(sel) { return document.querySelector(sel); }
+  function $$(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function toDateStr(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function parseDate(s) { var p = String(s).split('-'); return new Date(+p[0], (+p[1]) - 1, +p[2]); }
+  function addDays(s, n) { var d = parseDate(s); d.setDate(d.getDate() + n); return toDateStr(d); }
+  function diffDays(a, b) { return Math.round((parseDate(b) - parseDate(a)) / 86400000); }
+  function todayStr() { return toDateStr(new Date()); }
+  function dowOf(s) { return parseDate(s).getDay(); }
+  function fmtDate(s) { var d = parseDate(s); return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + DOW[d.getDay()] + ')'; }
+  function fmtShort(s) { var d = parseDate(s); return (d.getMonth() + 1) + '/' + d.getDate(); }
+  function hm(mins) { mins = Math.round(mins); return pad2(Math.floor(mins / 60)) + ':' + pad2(mins % 60); }
+  function toMin(hs) { var p = String(hs || '0:0').split(':'); return ((+p[0]) || 0) * 60 + ((+p[1]) || 0); }
+  function addMin(hs, m) { return hm(Math.min(23 * 60 + 59, toMin(hs) + (m || 0))); }
+  function overlaps(aS, aE, bS, bE) { return toMin(aS) < toMin(bE) && toMin(bS) < toMin(aE); }
+
+  /* ══════════════════════════════════════════════════════
+     상태 · 저장
+     ══════════════════════════════════════════════════════ */
+  function defaultState() {
+    var t = todayStr();
+    return {
+      v: 1,
+      studentName: '',
+      grade: '고2',
+      examDate: addDays(t, 21),
+      subjects: [
+        { id: 'kor', name: '국어', level: 2, dot: '국', examDate: '', memo: '' },
+        { id: 'math', name: '수학', level: 3, dot: '수', examDate: '', memo: '' },
+        { id: 'eng', name: '영어', level: 2, dot: '영', examDate: '', memo: '' },
+        { id: 'soc', name: '통합사회', level: 2, dot: '사', examDate: '', memo: '' },
+        { id: 'sci', name: '통합과학', level: 2, dot: '과', examDate: '', memo: '' }
+      ],
+      focusMin: 40,
+      breakMin: 10,
+      fixed: [{ id: 'fx1', name: '학교 수업', days: [1, 2, 3, 4, 5], start: '08:30', end: '16:30' }],
+      fixedEdited: false,
+      seq: 100,
+      plan: null,
+      finalChecklist: {},
+      selfcheck: {}
+    };
+  }
+  function normalize(s) {
+    var d = defaultState();
+    Object.keys(d).forEach(function (k) { if (typeof s[k] === 'undefined' || s[k] === null) s[k] = d[k]; });
+    if (!Array.isArray(s.subjects) || !s.subjects.length) s.subjects = d.subjects;
+    s.subjects.forEach(function (x, i) {
+      if (!x.id) x.id = 'c' + (s.seq++);
+      if (!x.level) x.level = 2;
+      if (typeof x.examDate === 'undefined') x.examDate = '';
+      if (typeof x.memo === 'undefined') x.memo = '';
+    });
+    if (!Array.isArray(s.fixed)) s.fixed = [];
+    if (!s.finalChecklist) s.finalChecklist = {};
+    if (!s.selfcheck) s.selfcheck = {};
+    if (!(s.focusMin >= 10)) s.focusMin = 40;
+    if (!(s.breakMin >= 5)) s.breakMin = 10;
+    return s;
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) { var s = JSON.parse(raw); if (s && s.v === 1) return normalize(s); }
+    } catch (e) { /* 저장본이 깨졌으면 새로 시작 */ }
+    return defaultState();
+  }
+  function save() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* 저장 불가 시 조용히 무시 */ }
+  }
+  function subjById(id) { for (var i = 0; i < state.subjects.length; i++) if (state.subjects[i].id === id) return state.subjects[i]; return null; }
+  function byId(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+  function findItem(id) {
+    if (!state.plan) return null;
+    for (var i = 0; i < state.plan.items.length; i++) if (state.plan.items[i].id === id) return state.plan.items[i];
+    return null;
+  }
+
+  var state = null;
+  var curWeek = 0;
+  var editingId = null;
+  var currentTab = 1;
+
+  /* ══════════════════════════════════════════════════════
+     단계 이름 · 배분
+     ══════════════════════════════════════════════════════ */
+  function phaseName(p) { return p; }
+  function phaseCls(p) {
+    if (p === '공략') return 'gong';
+    if (p === '숙달') return 'suk';
+    if (p === '유지') return 'yu';
+    if (p === '직전') return 'jik';
+    return 'review';
+  }
+  function phaseSub(phase, level, memo) {
+    var base = phase === '공략' ? '3번(모름) → 2번(설명할 수 있게)'
+      : phase === '숙달' ? '2번(애매) → 1번(1초에 떠오르기)'
+        : phase === '유지' ? '1번(자신) 가볍게 점검'
+          : phase === '직전' ? '직전 점검 · 틀린 것과 암기만 빠르게'
+            : '이번 주 2·3번 표시한 것만 다시 꺼내기';
+    if (memo) base += ' · 범위: ' + memo;
+    return base;
+  }
+  function weightsFor(phase, subs) {
+    var w = {};
+    subs.forEach(function (s) {
+      var lv = s.level;
+      if (phase === '공략') w[s.id] = lv === 3 ? 4 : (lv === 2 ? 2 : 1);
+      else if (phase === '숙달') w[s.id] = lv === 3 ? 4 : (lv === 2 ? 4 : 1);
+      else w[s.id] = lv === 3 ? 3 : (lv === 2 ? 3 : 1);
+    });
+    return w;
+  }
+  /* 부드러운 가중 라운드로빈(SWRR) — 같은 과목이 연달아 몰리지 않게 */
+  function weightedSeq(subs, weights) {
+    var cur = {}, out = [], total = 0;
+    subs.forEach(function (s) { cur[s.id] = 0; total += (weights[s.id] || 0); });
+    for (var n = 0; n < total; n++) {
+      var best = null, bv = -1e9;
+      subs.forEach(function (s) {
+        cur[s.id] += (weights[s.id] || 0);
+        if (cur[s.id] > bv) { bv = cur[s.id]; best = s; }
+      });
+      out.push(best.id);
+      cur[best.id] -= total;
+    }
+    return out.length ? out : subs.map(function (s) { return s.id; });
+  }
+
+  /* ══════════════════════════════════════════════════════
+     빈 시간 계산 · 계획 생성
+     ══════════════════════════════════════════════════════ */
+  function subIntervals(list, a, b) {
+    var out = [];
+    list.forEach(function (iv) {
+      if (b <= iv[0] || a >= iv[1]) { out.push(iv); return; }
+      if (a > iv[0]) out.push([iv[0], a]);
+      if (b < iv[1]) out.push([b, iv[1]]);
+    });
+    return out;
+  }
+  function planBlocks(date, plan) {
+    var dow = dowOf(date), focus = plan.focusMin, brk = plan.breakMin;
+    var fx = plan.fixed.filter(function (f) { return f.days.indexOf(dow) >= 0 && f.start && f.end; })
+      .map(function (f) { return [toMin(f.start), toMin(f.end)]; });
+    var dayStart = 8 * 60, dayEnd = (dow === 0 ? 18 * 60 + 30 : 22 * 60 + 30);
+    if (!fx.length) { dayStart = 9 * 60; dayEnd = 21 * 60; }
+    var ivs = [[dayStart, dayEnd]];
+    fx.forEach(function (f) { ivs = subIntervals(ivs, f[0], f[1]); });
+    ivs = subIntervals(ivs, 12 * 60, 13 * 60);
+    ivs = subIntervals(ivs, 18 * 60, 19 * 60);
+    ivs = ivs.filter(function (iv) { return iv[1] - iv[0] >= focus; });
+    var target = dow === 0 ? 90 : (dow === 6 ? 240 : 210);
+    var cap = dow === 0 ? 3 : 5;
+    var blocks = [], sum = 0;
+    for (var i = 0; i < ivs.length && blocks.length < cap && sum < target; i++) {
+      var c = ivs[i][0];
+      while (c + focus <= ivs[i][1] && blocks.length < cap && sum < target) {
+        blocks.push({ s: c, e: c + focus });
+        sum += focus;
+        c += focus + brk;
+      }
+    }
+    return blocks;
+  }
+  function mkItem(plan, o) {
+    var b = o.block;
+    return {
+      id: 'it' + (plan.seq++), date: o.date, subjId: o.s.id, subjName: o.s.name, level: o.s.level,
+      phase: o.phase, kind: o.kind || 'study', title: o.title, sub: o.sub || '',
+      start: hm(b.s), end: hm(b.e), min: b.e - b.s,
+      done: false, carried: false, fromDate: null, origStart: hm(b.s), origEnd: hm(b.e), origMin: b.e - b.s,
+      carryCount: 0, warn: null, prevEdit: null
+    };
+  }
+  function buildPlan() {
+    var today = todayStr(), exam = state.examDate;
+    if (!exam) return { error: '시험 시작일을 골라 주세요.' };
+    var totalDays = diffDays(today, exam);
+    if (totalDays < 1) return { error: '시험 날짜는 오늘 이후로 골라 주세요.' };
+    if (totalDays > 42) return { error: '시험 날짜가 너무 멀어요 — 오늘부터 6주 안으로 골라 주세요.' };
+
+    var studyDays = [];
+    for (var i = 0; i < totalDays; i++) studyDays.push(addDays(today, i));
+
+    var nWeeks = Math.ceil(totalDays / 7), weeks = [];
+    for (var w = 0; w < nWeeks; w++) {
+      var sd = studyDays[w * 7], ed = studyDays[Math.min((w + 1) * 7, totalDays) - 1];
+      var phase, label;
+      if (nWeeks === 1) { phase = '직전'; label = '1주차 · 직전'; }
+      else if (w === 0) { phase = '공략'; label = '1주차 · 공략(3→2)'; }
+      else if (w === nWeeks - 1) { phase = '유지'; label = (w + 1) + '주차 · 유지·직전'; }
+      else { phase = '숙달'; label = (w + 1) + '주차 · 숙달(2→1)'; }
+      weeks.push({ idx: w + 1, phase: phase, label: label, startDate: sd, endDate: ed });
+    }
+    var weekOfDay = {};
+    weeks.forEach(function (wk) {
+      var d = wk.startDate;
+      while (true) { weekOfDay[d] = wk; if (d === wk.endDate) break; d = addDays(d, 1); }
+    });
+
+    var plan = {
+      builtAt: today, examDate: exam, grade: state.grade, focusMin: state.focusMin, breakMin: state.breakMin,
+      weeks: weeks, days: studyDays, items: [], seq: 1,
+      fixed: JSON.parse(JSON.stringify(state.fixed)),
+      subjects: state.subjects.map(function (s) {
+        return { id: s.id, name: s.name, level: s.level, examDate: s.examDate || '', memo: s.memo || '' };
+      })
+    };
+    var subs = plan.subjects;
+    var taskCount = {};
+    function nextTask(s, phase) {
+      var src = (TASK[s.id] || TASK._d)[phase] || TASK._d[phase] || TASK._d['숙달'];
+      var key = s.id + '|' + phase;
+      taskCount[key] = taskCount[key] || 0;
+      var t = src[taskCount[key] % src.length];
+      taskCount[key]++;
+      return t;
+    }
+
+    studyDays.forEach(function (date, di) {
+      var dow = dowOf(date);
+      var wk = weekOfDay[date];
+      var blocks = planBlocks(date, plan);
+      if (!blocks.length) return;
+      var nextStr = addDays(date, 1);
+      var isLast = (nextStr === exam);
+      var tomExam = subs.filter(function (s) { return s.examDate === nextStr; });
+      var act = subs.filter(function (s) { return !s.examDate || s.examDate > date; });
+      if (!act.length) act = subs.slice();
+      var isEve = (tomExam.length > 0) || isLast;
+
+      /* 일요일 · 보충/주간 복습 데이 (시험 전날이면 직전 점검 우선) */
+      if (dow === 0 && !isEve) {
+        var rw = {};
+        act.forEach(function (s) { rw[s.id] = s.level === 3 ? 3 : (s.level === 2 ? 2 : 1); });
+        var rseq = weightedSeq(act, rw);
+        var roff = (di * 2) % rseq.length;
+        blocks.forEach(function (b, bi) {
+          var s = byId(subs, rseq[(roff + bi) % rseq.length]);
+          plan.items.push(mkItem(plan, {
+            date: date, s: s, phase: '주간복습', kind: 'review', block: b,
+            title: '주간 복습 · ' + s.name + ' 2번·3번 다시 꺼내기',
+            sub: phaseSub('주간복습', s.level, s.memo)
+          }));
+        });
+        return;
+      }
+
+      var pri = [], priSlots = 0;
+      if (isEve) {
+        pri = tomExam.length ? tomExam : act.slice().sort(function (a, b) { return a.level - b.level; });
+        if (isLast && !tomExam.length) priSlots = blocks.length;
+        else priSlots = Math.min(blocks.length, pri.length >= 2 ? Math.max(2, Math.ceil(blocks.length / 2)) : 2);
+      }
+      /* 직전 과목은 직전 블록에서 먼저 챙기고, 나머지 블록은 다른 과목으로 채운다 */
+      var restAct = isEve && priSlots < blocks.length ? act.filter(function (s) { return pri.indexOf(s) < 0; }) : act;
+      if (!restAct.length) restAct = act;
+      var wts = weightsFor(wk.phase, restAct);
+      var seq = weightedSeq(restAct, wts);
+      var off = (di * 3) % seq.length;
+      var pick = 0;
+      blocks.forEach(function (b, bi) {
+        var s, ph = wk.phase, title, kind = 'study';
+        if (isEve && bi < priSlots) {
+          s = pri[(di + bi) % pri.length];
+          ph = '직전'; kind = 'eve';
+          title = s.name + ' 직전 점검 · 오답·암기 카드';
+        } else {
+          s = byId(subs, seq[(off + pick) % seq.length]);
+          pick++;
+          title = s.name + ' · ' + nextTask(s, wk.phase);
+        }
+        plan.items.push(mkItem(plan, {
+          date: date, s: s, phase: ph, kind: kind, block: b, title: title,
+          sub: phaseSub(ph, s.level, s.memo)
+        }));
+      });
+    });
+
+    return { plan: plan };
+  }
+
+  /* ══════════════════════════════════════════════════════
+     집계
+     ══════════════════════════════════════════════════════ */
+  function planCarry() {
+    var p = state.plan;
+    var arr = p ? p.items.filter(function (it) { return it.carried && !it.done; }) : [];
+    return { count: arr.length, min: arr.reduce(function (a, b) { return a + (b.min || 0); }, 0), items: arr };
+  }
+  function overallDone() {
+    var p = state.plan;
+    if (!p) return { done: 0, total: 0 };
+    return { done: p.items.filter(function (it) { return it.done; }).length, total: p.items.length };
+  }
+  function nextStudyDay(dateStr) {
+    var p = state.plan; if (!p) return null;
+    var idx = p.days.indexOf(dateStr);
+    if (idx < 0 || idx + 1 >= p.days.length) return null;
+    return p.days[idx + 1];
+  }
+
+  /* ══════════════════════════════════════════════════════
+     탭 1 렌더
+     ══════════════════════════════════════════════════════ */
+  function lvlButtons(s) {
+    return [3, 2, 1].map(function (n) {
+      var on = s.level === n;
+      return '<button type="button" class="lvl-btn lv' + n + (on ? ' on' : '') + '" data-lvl="' + n + '" data-sid="' + esc(s.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '"><b>' + n + '</b><small>' + LEVEL_LABEL[n] + '</small></button>';
+    }).join('');
+  }
+  function renderTab1() {
+    var exEl = $('#examDate');
+    if (exEl) exEl.value = state.examDate || '';
+    updateExamUi();
+
+    var html = '';
+    state.subjects.forEach(function (s) {
+      if (s.custom) {
+        html += '<div class="srow custom" data-id="' + esc(s.id) + '">' +
+          '<div class="custom-top"><input class="sname-in" data-sid="' + esc(s.id) + '" type="text" maxlength="12" placeholder="과목 이름 (예: 한국사)" value="' + esc(s.name) + '" aria-label="과목 이름">' +
+          '<button type="button" class="sdel" data-delsubj="' + esc(s.id) + '" aria-label="과목 삭제">×</button></div>' +
+          '<div class="lvl-group" role="group" aria-label="' + esc(s.name || '새 과목') + ' 자신도">' + lvlButtons(s) + '</div>' +
+          '</div>';
+      } else {
+        html += '<div class="srow" data-id="' + esc(s.id) + '">' +
+          '<span class="sname"><span class="gdot">' + esc(s.dot || s.name.charAt(0)) + '</span><b>' + esc(s.name) + '</b></span>' +
+          '<div class="lvl-group" role="group" aria-label="' + esc(s.name) + ' 자신도">' + lvlButtons(s) + '</div>' +
+          '</div>';
+      }
+    });
+    $('#subjList').innerHTML = html;
+
+    var sn = $('#studentName');
+    if (sn && document.activeElement !== sn) sn.value = state.studentName || '';
+    renderDetailSubjects();
+    renderFixedList();
+    updateFocusBreakUi();
+  }
+  function renderDetailSubjects() {
+    var wrap = $('#detSubjects'); if (!wrap) return;
+    var html = '';
+    state.subjects.forEach(function (s) {
+      html += '<div class="det-sub-row" data-sid="' + esc(s.id) + '">' +
+        '<span class="ds-name">' + esc(s.name || '과목 이름') + '</span>' +
+        '<label class="ds-field"><span>시험일 (비우면 시험 시작일)</span><input type="date" class="input subj-exam-date" data-sid="' + esc(s.id) + '" value="' + esc(s.examDate || '') + '"></label>' +
+        '<label class="ds-field memo"><span>범위·프린트/부교재 메모</span><input type="text" class="input subj-memo" data-sid="' + esc(s.id) + '" maxlength="60" placeholder="예: 1~3단원, 프린트 2장" value="' + esc(s.memo || '') + '"></label>' +
+        '</div>';
+    });
+    wrap.innerHTML = html;
+  }
+  function daysKey(days) {
+    var sorted = days.slice().sort().join(',');
+    for (var i = 0; i < FIXED_DAYSETS.length; i++) {
+      if (FIXED_DAYSETS[i].days.slice().sort().join(',') === sorted) return FIXED_DAYSETS[i].v;
+    }
+    return '1-5';
+  }
+  function renderFixedList() {
+    var wrap = $('#fixedList'); if (!wrap) return;
+    var html = '';
+    if (!state.fixed.length) html += '<p class="fix-empty">고정 일정이 없어요 — <b>＋ 고정 일정 추가</b>로 학교 수업·학원 시간을 넣어 주세요.</p>';
+    state.fixed.forEach(function (f) {
+      var dk = daysKey(f.days || []);
+      var opts = FIXED_DAYSETS.map(function (ds) {
+        return '<option value="' + ds.v + '"' + (dk === ds.v ? ' selected' : '') + '>' + ds.label + '</option>';
+      }).join('');
+      html += '<div class="fix-row" data-fid="' + esc(f.id) + '">' +
+        '<input type="text" class="input fx-name" data-fid="' + esc(f.id) + '" maxlength="18" placeholder="이름 (예: 학교 수업)" value="' + esc(f.name) + '" aria-label="고정 일정 이름">' +
+        '<select class="input fx-days" data-fid="' + esc(f.id) + '" aria-label="요일">' + opts + '</select>' +
+        '<input type="time" class="input fx-start" data-fid="' + esc(f.id) + '" value="' + esc(f.start) + '" aria-label="시작 시간">' +
+        '<input type="time" class="input fx-end" data-fid="' + esc(f.id) + '" value="' + esc(f.end) + '" aria-label="종료 시간">' +
+        '<button type="button" class="fx-del" data-fixdel="' + esc(f.id) + '" aria-label="고정 일정 삭제">×</button>' +
+        '</div>';
+    });
+    wrap.innerHTML = html;
+  }
+  function updateFocusBreakUi() {
+    $$('[data-focus]').forEach(function (b) {
+      var on = (+b.getAttribute('data-focus')) === state.focusMin;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $$('[data-break]').forEach(function (b) {
+      var on = (+b.getAttribute('data-break')) === state.breakMin;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function updateExamUi() {
+    var today = todayStr(), ex = state.examDate;
+    var picked = $('#examPicked');
+    var d = ex ? diffDays(today, ex) : NaN;
+    if (!ex) { picked.textContent = '시험 시작일을 골라 주세요.'; picked.className = 'picked warn'; }
+    else if (d < 1) { picked.textContent = fmtDate(ex) + ' — 시험 날짜는 오늘 이후로 골라 주세요.'; picked.className = 'picked warn'; }
+    else if (d > 42) { picked.innerHTML = '<b>' + fmtDate(ex) + '</b> 시험 · 오늘부터 <b>D-' + d + '</b> — 6주 안으로 골라 주세요.'; picked.className = 'picked warn'; }
+    else { picked.innerHTML = '<b>' + fmtDate(ex) + '</b> 시험 · 오늘부터 <b>D-' + d + '</b>'; picked.className = 'picked'; }
+    $$('.quick-btn').forEach(function (b) {
+      var n = +b.getAttribute('data-quick');
+      var on = ex === addDays(today, n);
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $$('.grade-btn').forEach(function (b) {
+      var on = b.getAttribute('data-grade') === state.grade;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var note = $('#regenNote');
+    if (note) note.hidden = !state.plan;
+  }
+  function syncLvlRow(sid) {
+    var s = subjById(sid); if (!s) return;
+    $$('.srow[data-id="' + sid + '"] .lvl-btn').forEach(function (b) {
+      var on = (+b.getAttribute('data-lvl')) === s.level;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function updateDetName(s) {
+    var el = document.querySelector('.det-sub-row[data-sid="' + s.id + '"] .ds-name');
+    if (el) el.textContent = s.name || '과목 이름';
+  }
+  function setGrade(g) {
+    state.grade = g;
+    if (!state.fixedEdited && state.fixed.length === 1 && state.fixed[0].id === 'fx1') {
+      var t = GRADE_DEFAULT_FIXED[g] || GRADE_DEFAULT_FIXED['고2'];
+      state.fixed[0].start = t[0]; state.fixed[0].end = t[1];
+    }
+    save(); renderTab1();
+  }
+  function addSubject() {
+    var n = 1;
+    state.subjects.forEach(function (s) { if (s.custom) n++; });
+    var s = { id: 'c' + (state.seq++), name: '', level: 2, custom: true, examDate: '', memo: '' };
+    state.subjects.push(s);
+    save(); renderTab1();
+    var inputs = $$('.sname-in');
+    if (inputs.length) { var last = inputs[inputs.length - 1]; try { last.focus(); } catch (e) { } }
+  }
+  function delSubject(id) {
+    if (state.subjects.length <= 1) { toast('과목은 최소 1개는 있어야 해요.'); return; }
+    state.subjects = state.subjects.filter(function (s) { return s.id !== id; });
+    save(); renderTab1();
+  }
+
+  /* ══════════════════════════════════════════════════════
+     탭 전환 · 생성
+     ══════════════════════════════════════════════════════ */
+  function switchTab(n) {
+    [1, 2, 3].forEach(function (i) {
+      var btn = $('#tabBtn' + i), pan = $('#panel' + i);
+      var on = (i === n);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      btn.tabIndex = on ? 0 : -1;
+      pan.hidden = !on;
+    });
+    document.body.setAttribute('data-tab', String(n));
+    currentTab = n;
+    if (n === 2) renderTab2();
+    if (n === 3) renderTab3();
+  }
+  function onGenerate() {
+    /* 빈 이름의 추가 과목은 기본 이름으로 */
+    var ci = 1;
+    state.subjects.forEach(function (s) {
+      if (s.name == null || !String(s.name).trim()) s.name = s.custom ? ('과목 ' + (ci++)) : s.name;
+    });
+    var res = buildPlan();
+    if (res.error) { toast('⚠️ ' + res.error); return; }
+    state.plan = res.plan;
+    curWeek = 0; editingId = null;
+    save();
+    switchTab(2);
+    toast('내신 321 계획표가 만들어졌어요! 3주 동안 탭 2에서 하나씩 완료로 지워 보세요.');
+    window.scrollTo(0, 0);
+  }
+
+  /* ══════════════════════════════════════════════════════
+     탭 2 렌더
+     ══════════════════════════════════════════════════════ */
+  function renderTab2() {
+    var wrap = $('#planWrap'), empty = $('#planEmpty');
+    if (!state.plan) { wrap.hidden = true; empty.hidden = false; return; }
+    empty.hidden = true; wrap.hidden = false;
+    var p = state.plan, today = todayStr();
+    var d = diffDays(today, p.examDate);
+    $('#ddayText').textContent = d > 0 ? ('D-' + d) : (d === 0 ? 'D-DAY' : ('D+' + (-d)));
+    $('#examSummary').innerHTML = '<b>' + fmtDate(p.examDate) + '</b> 시험' +
+      (state.studentName ? ' · ' + esc(state.studentName) : '') + ' · ' + esc(p.grade) + ' · ' + esc(p.focusMin) + '분 집중/☕ ' + esc(p.breakMin) + '분 휴식';
+
+    var carry = planCarry();
+    var badge = $('#carryBadge');
+    badge.innerHTML = '이월 남음 <b>' + carry.count + '</b>' + (carry.count ? ' <span class="cb-min">· ' + carry.min + '분</span>' : '');
+    badge.classList.toggle('hot', carry.count > 0);
+
+    if (curWeek < 0 || curWeek >= p.weeks.length) curWeek = 0;
+    var wh = '';
+    p.weeks.forEach(function (wk, i) {
+      wh += '<button type="button" role="tab" class="week-tab' + (i === curWeek ? ' on' : '') + '" data-week="' + i + '" aria-selected="' + (i === curWeek ? 'true' : 'false') + '">' + esc(wk.label) + '</button>';
+    });
+    $('#weekTabs').innerHTML = wh;
+
+    var wk = p.weeks[curWeek];
+    var html = '';
+    html += '<div class="print-only print-head"><b>미래인 321 내신 준비 계획표</b><span>' + esc(state.studentName || '학생') + ' · ' + esc(p.grade) + ' · 시험 ' + fmtDate(p.examDate) + ' · ' + esc(wk.label) + ' (' + fmtShort(wk.startDate) + '~' + fmtShort(wk.endDate) + ')</span></div>';
+    html += '<p class="week-range"><b>' + esc(wk.label) + '</b> · ' + fmtDate(wk.startDate) + ' ~ ' + fmtDate(wk.endDate) + '</p>';
+    html += '<p class="legend-line"><span class="lg pt-gong">공략</span> 3번(모름) → 2번 · <span class="lg pt-suk">숙달</span> 2번(애매) → 1번 · <span class="lg pt-yu">유지</span> 1번 가볍게 · <span class="lg">☕ 휴식 ' + p.breakMin + '분</span> · <span class="lg">🔁 누적 5분</span></p>';
+
+    var dayDates = [];
+    var dt = wk.startDate;
+    while (true) { dayDates.push(dt); if (dt === wk.endDate) break; dt = addDays(dt, 1); }
+    dayDates.forEach(function (dateStr) { html += dayCardHTML(p, dateStr, today); });
+    if (curWeek === p.weeks.length - 1) html += examCardHTML(p);
+
+    $('#weekBody').innerHTML = html;
+  }
+
+  function dayCardHTML(p, dateStr, today) {
+    var dow = dowOf(dateStr), isSun = (dow === 0), isToday = (dateStr === today);
+    var dnum = diffDays(dateStr, p.examDate);
+    var dayItems = p.items.filter(function (it) { return it.date === dateStr; });
+    var carried = dayItems.filter(function (it) { return it.carried; });
+    var regs = dayItems.filter(function (it) { return !it.carried; })
+      .sort(function (a, b) { return toMin(a.start) - toMin(b.start); });
+    var doneN = dayItems.filter(function (it) { return it.done; }).length;
+
+    var html = '<article class="day-card' + (isSun ? ' sun' : '') + (isToday ? ' today' : '') + '" data-date="' + dateStr + '">';
+    html += '<div class="day-head">';
+    html += '<span class="dow' + (isSun ? ' sun' : '') + '">' + DOW[dow] + '</span>';
+    html += '<span class="ddate">' + fmtShort(dateStr) + '</span>';
+    html += '<span class="dtag">D-' + (dnum < 0 ? 0 : dnum) + '</span>';
+    if (isToday) html += '<span class="today-tag">오늘</span>';
+    if (isSun) html += '<span class="sun-tag">일요일 · 보충·주간 복습 데이</span>';
+    var exToday = p.subjects.filter(function (s) { return s.examDate === dateStr; });
+    if (exToday.length) html += '<span class="exam-tag">📝 오늘 시험: ' + exToday.map(function (s) { return esc(s.name); }).join('·') + '</span>';
+    html += '<span class="day-count">' + doneN + '/' + dayItems.length + ' 완료</span>';
+    html += '</div><div class="day-body">';
+
+    p.fixed.filter(function (f) { return (f.days || []).indexOf(dow) >= 0; }).forEach(function (f) {
+      html += '<div class="fixed-bar">🔒 ' + esc(f.name || '고정 일정') + ' · ' + esc(f.start) + '–' + esc(f.end) + '</div>';
+    });
+
+    if (isSun) {
+      var sRemain = carried.filter(function (it) { return !it.done; });
+      var cm = sRemain.reduce(function (a, b) { return a + (b.min || 0); }, 0);
+      html += '<div class="final-card" id="finalCard" data-date="' + dateStr + '">';
+      html += '<div class="final-head"><span>✅ 일요일 · 최종 해야 할 일</span><span class="final-sum">' + (carried.length ? ('남은 ' + sRemain.length + '건 · ' + cm + '분') : '0건 · 0분') + '</span></div>';
+      if (carried.length) {
+        html += '<p class="final-note">' + (sRemain.length ? '토요일까지 못 끝내고 넘어온 항목이에요. 이월 항목부터 먼저 끝내고 주간 복습으로 가요.' : '이월 항목을 모두 끝냈어요 — 주간 복습으로 마무리해요!') + '</p>';
+        carried.forEach(function (it) { html += itemHTML(it); });
+      } else {
+        html += '<p class="final-empty">이번 주 이월된 항목이 없어요 — 주간 복습으로 마무리해요.</p>';
+      }
+      html += '</div>';
+    } else if (carried.length) {
+      var cRemain = carried.filter(function (it) { return !it.done; });
+      var cm2 = cRemain.reduce(function (a, b) { return a + (b.min || 0); }, 0);
+      html += '<div class="carry-wrap"><div class="carry-head"><span>↩ 이월 — 어제 못 끝낸 것</span><span class="carry-sum">남은 ' + cRemain.length + '건 · ' + cm2 + '분</span></div>';
+      carried.slice().sort(function (a, b) { return (a.carryCount || 0) - (b.carryCount || 0); }).forEach(function (it) { html += itemHTML(it); });
+      html += '</div>';
+    }
+
+    if (regs.length) html += rqCardHTML(p, dateStr);
+    if (!regs.length && !carried.length) html += '<p class="day-empty">이 날은 배치된 일정이 없어요.</p>';
+
+    regs.forEach(function (it, idx) {
+      if (idx > 0) {
+        var prev = regs[idx - 1];
+        var gap = toMin(it.start) - toMin(prev.end);
+        if (gap > 0) html += '<div class="rest-bar">☕ 휴식 ' + gap + '분</div>';
+      }
+      html += itemHTML(it);
+    });
+    html += '</div></article>';
+    return html;
+  }
+
+  function rqCardHTML(p, dateStr) {
+    var lv23 = p.subjects.filter(function (s) { return s.level === 3 || s.level === 2; });
+    var html = '<div class="rq-card"><p class="rq-title">🔁 누적 5분 — 1번 될 때까지 자동 복습</p>';
+    if (lv23.length) {
+      var di = diffDays(p.days[0], dateStr);
+      var rot = lv23.map(function (s, i) { return lv23[(i + di + 1000) % lv23.length]; });
+      var chips = rot.map(function (s) {
+        return '<span class="rq-chip lv' + s.level + '">' + esc(s.name) + ' <b>' + s.level + '</b></span>';
+      }).join('');
+      html += '<div class="rq-chips">오늘 꺼낼 2·3번: ' + chips + '</div>';
+      html += '<p class="rq-sub">책 덮고 5분만 — 1초 안에 떠오르면 1번! 노트 정리는 선택, 머릿속 5분 떠올리기가 기본이에요. 시험 직전까지 매일 반복해요.</p>';
+    } else {
+      html += '<p class="rq-sub">아직 2·3번이 없어요 — 오늘 배운 것 중 애매한 부분을 2번으로 표시해 두면 내일부터 챙겨 드려요.</p>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function itemHTML(it) {
+    var cls = 'item phase-' + phaseCls(it.phase) + (it.done ? ' done' : '') + (it.carried ? ' carried' : '') + (editingId === it.id ? ' item-edit-open' : '');
+    var timeTxt = it.carried ? ('↩ 이월 · ' + it.min + '분') : (esc(it.start) + ' – ' + esc(it.end));
+    var carryMeta = '';
+    if (it.carried) {
+      var fd = it.fromDate || it.date;
+      carryMeta = ' <span class="carried-meta">' + fmtShort(fd) + '(' + DOW[dowOf(fd)] + ') ' + esc(it.origStart || '') + ' → ' + (it.carryCount || 1) + '회차 이월</span>';
+    }
+    var html = '<div class="' + cls + '" data-id="' + esc(it.id) + '">';
+    html += '<div class="item-top"><span class="itime">' + timeTxt + '</span><span class="ptag ' + phaseCls(it.phase) + '">' + phaseName(it.phase) + '</span>' + (it.carried ? '<span class="chip-carry">↩ 이월</span>' : '') + '</div>';
+    html += '<p class="item-title">' + esc(it.title) + '</p>';
+    html += '<p class="item-sub">' + esc(it.sub) + carryMeta + '</p>';
+    if (it.warn) {
+      html += '<div class="edit-warn" role="status"><span>⚠️ ' + esc(it.warn) + '</span><button type="button" class="undo-btn" data-act="undo-edit" data-id="' + esc(it.id) + '">되돌리기</button></div>';
+    }
+    if (editingId === it.id) {
+      html += editBoxHTML(it);
+    } else {
+      html += '<div class="item-actions">';
+      html += '<button type="button" class="ia ia-done' + (it.done ? ' on' : '') + '" data-act="done" data-id="' + esc(it.id) + '" aria-pressed="' + (it.done ? 'true' : 'false') + '">' + (it.done ? '✓ 완료됨' : '완료') + '</button>';
+      html += '<button type="button" class="ia ia-def" data-act="defer" data-id="' + esc(it.id) + '"' + (it.done ? ' disabled' : '') + '>내일로 미루기</button>';
+      html += '<button type="button" class="ia ia-edit" data-act="edit" data-id="' + esc(it.id) + '">수정</button>';
+      html += '</div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function editBoxHTML(it) {
+    var rows = '<label class="ed-f"><span>제목</span><input type="text" class="input" id="edTitle" maxlength="60" value="' + esc(it.title) + '"></label>';
+    rows += '<div class="ed-row">';
+    if (!it.carried) rows += '<label class="ed-f"><span>시작</span><input type="time" class="input" id="edStart" value="' + esc(it.start) + '"></label>';
+    rows += '<label class="ed-f"><span>분량(분)</span><input type="number" class="input" id="edMin" min="5" max="240" step="5" value="' + it.min + '"></label>';
+    rows += '</div>';
+    rows += '<div class="ed-actions"><button type="button" class="btn btn-navy btn-sm" data-act="edit-save" data-id="' + esc(it.id) + '">저장</button><button type="button" class="btn btn-line btn-sm" data-act="edit-cancel">취소</button></div>';
+    return '<div class="edit-box" data-eid="' + esc(it.id) + '">' + rows + '</div>';
+  }
+
+  function examCardHTML(p) {
+    var list = p.subjects.filter(function (s) { return (s.examDate || p.examDate) === p.examDate; })
+      .map(function (s) { return s.name; });
+    if (!list.length) list = p.subjects.map(function (s) { return s.name; });
+    return '<article class="exam-card" id="examCard">' +
+      '<div class="exam-badge">📝 시험 당일 · D-DAY</div>' +
+      '<p class="exam-date">' + fmtDate(p.examDate) + ' · ' + esc(p.grade) + '</p>' +
+      '<p class="exam-sub">시험 과목: ' + esc(list.join(' · ')) + '</p>' +
+      '<p class="exam-note">전날 최종 체크리스트는 <b>3. 일요일·직전 점검</b> 탭에서 확인하세요. 오늘은 1번(자신)만 가볍게 훑고 일찍 자요!</p>' +
+      '</article>';
+  }
+
+  /* ══════════════════════════════════════════════════════
+     항목 동작 — 완료 · 미루기 · 수정 · 되돌리기
+     ══════════════════════════════════════════════════════ */
+  function toggleDone(id) {
+    var it = findItem(id); if (!it) return;
+    it.done = !it.done;
+    save();
+    var carry = planCarry();
+    renderTab2(); renderTab3();
+    if (it.done && it.carried) toast('✓ 이월 항목 완료! 남은 이월 ' + carry.count + '건 · ' + carry.min + '분');
+    else if (it.done) toast('✓ 완료! ' + (carry.count ? '아직 이월 ' + carry.count + '건 남았어요.' : '이월 없음 — 잘하고 있어요!'));
+    else toast('완료를 풀었어요.');
+  }
+
+  function deferItem(id) {
+    var it = findItem(id); if (!it) return;
+    if (it.done) { toast('이미 완료한 항목이에요.'); return; }
+    var next = nextStudyDay(it.date);
+    if (!next) { toast('시험 전날이에요 — 오늘 안에 끝내야 해요!'); return; }
+    if (!it.carried) { it.fromDate = it.date; it.origStart = it.start; it.origEnd = it.end; }
+    it.date = next;
+    it.carried = true;
+    it.carryCount = (it.carryCount || 0) + 1;
+    it.start = null; it.end = null;
+    it.warn = null; it.prevEdit = null;
+    if (editingId === id) editingId = null;
+    save();
+    var carry = planCarry();
+    renderTab2(); renderTab3();
+    toast('➡️ ' + it.subjName + ' ' + it.min + '분을 내일(' + fmtShort(next) + ')로 미뤘어요 — 오늘 ' + it.min + '분 줄고, 내일 ' + it.min + '분 늘어요. 이월 ' + carry.count + '건');
+  }
+
+  function saveEdit(id) {
+    var p = state.plan; var it = findItem(id); if (!p || !it) return;
+    var titleEl = $('#edTitle'), minEl = $('#edMin'), stEl = $('#edStart');
+    if (!titleEl || !minEl) return;
+    var nt = (titleEl.value || '').trim() || it.title;
+    var nm = parseInt(minEl.value, 10); if (!nm || nm < 5) nm = it.min; if (nm > 240) nm = 240;
+    var ns = it.carried ? null : ((stEl && stEl.value) || it.start);
+    var prev = { title: it.title, min: it.min, start: it.start, end: it.end };
+    it.title = nt; it.min = nm;
+    if (!it.carried && ns) { it.start = ns; it.end = addMin(ns, nm); }
+
+    var warns = [];
+    if (!it.carried) {
+      var dow = dowOf(it.date);
+      p.fixed.filter(function (f) { return (f.days || []).indexOf(dow) >= 0; }).forEach(function (f) {
+        if (overlaps(it.start, it.end, f.start, f.end)) warns.push('고정 일정(' + (f.name || '고정') + ' ' + f.start + '~' + f.end + ')과 겹쳐요');
+      });
+      var all = p.items.filter(function (o) { return o.date === it.date && !o.carried; })
+        .sort(function (a, b) { return toMin(a.start) - toMin(b.start); });
+      all.forEach(function (o) {
+        if (o.id !== it.id && overlaps(it.start, it.end, o.start, o.end)) {
+          warns.push('다른 학습(' + o.subjName + ' ' + o.start + '~' + o.end + ')과 겹쳐요');
+        }
+      });
+      var idx = all.indexOf(it);
+      var pv = all[idx - 1], nx = all[idx + 1];
+      if (pv && toMin(it.start) - toMin(pv.end) < p.breakMin) warns.push('☕ 휴식이 빠졌어요 — 앞 항목과 ' + p.breakMin + '분 이상 띄워 주세요');
+      if (nx && toMin(nx.start) - toMin(it.end) < p.breakMin) warns.push('☕ 휴식이 빠졌어요 — 뒤 항목과 ' + p.breakMin + '분 이상 띄워 주세요');
+    }
+    if (nm < it.origMin) warns.push('분량이 ' + (it.origMin - nm) + '분 줄었어요 (원래 ' + it.origMin + '분)');
+
+    it.warn = warns.length ? warns.slice(0, 2).join(' · ') : null;
+    it.prevEdit = prev;
+    editingId = null;
+    save(); renderTab2(); renderTab3();
+    if (it.warn) toast('⚠️ 기준을 벗어났어요 — 노란 안내를 보고 ‘되돌리기’로 원래대로 돌릴 수 있어요.');
+    else toast('수정했어요.');
+  }
+
+  function undoEdit(id) {
+    var it = findItem(id); if (!it || !it.prevEdit) return;
+    var pv = it.prevEdit;
+    it.title = pv.title; it.min = pv.min; it.start = pv.start; it.end = pv.end;
+    it.warn = null; it.prevEdit = null;
+    save(); renderTab2(); renderTab3();
+    toast('원래대로 되돌렸어요.');
+  }
+
+  /* ══════════════════════════════════════════════════════
+     탭 3 렌더
+     ══════════════════════════════════════════════════════ */
+  function progCardHTML(p, s) {
+    var items = p.items.filter(function (it) { return it.subjId === s.id; });
+    var total = items.length, done = items.filter(function (it) { return it.done; }).length;
+    var pct = total ? Math.round(done / total * 100) : 0;
+    function bkt(names) {
+      var arr = items.filter(function (it) { return names.indexOf(it.phase) >= 0; });
+      return { done: arr.filter(function (it) { return it.done; }).length, total: arr.length };
+    }
+    var g = bkt(['공략']), k = bkt(['숙달']), y = bkt(['유지', '직전', '주간복습']);
+    var cur = s.level === 1 ? 1 : (pct >= 85 ? 1 : (pct >= 50 ? 2 : s.level));
+    function cls(n) { return n === cur ? ' on' : ''; }
+    var html = '<div class="prog-card" data-sid="' + esc(s.id) + '">';
+    html += '<div class="prog-head"><b>' + esc(s.name) + '</b><span class="prog-pct">' + pct + '%</span></div>';
+    html += '<div class="steps"><span class="st st3' + cls(3) + '"><b>3</b> 모름·불안</span><span class="st-arrow">→</span><span class="st st2' + cls(2) + '"><b>2</b> 애매</span><span class="st-arrow">→</span><span class="st st1' + cls(1) + '"><b>1</b> 자신</span></div>';
+    html += '<div class="prog-bar"><i style="width:' + pct + '%"></i></div>';
+    html += '<div class="prog-meta"><span>공략 ' + g.done + '/' + g.total + '</span><span>숙달 ' + k.done + '/' + k.total + '</span><span>유지·직전 ' + y.done + '/' + y.total + '</span></div>';
+    html += '</div>';
+    return html;
+  }
+  function fcCardHTML(s) {
+    var checks = (FINAL_CHECKS[s.level] || FINAL_CHECKS[2]).slice();
+    if (s.memo) checks.unshift('범위 확인: ' + s.memo + ' (프린트·부교재 챙기기)');
+    var html = '<div class="fc-card lv' + s.level + '" data-sid="' + esc(s.id) + '">';
+    html += '<div class="fc-head"><b>' + esc(s.name) + '</b><span class="lvpill lv' + s.level + '">자신도 ' + s.level + ' ' + LEVEL_LABEL[s.level] + '</span></div>';
+    checks.forEach(function (txt, i) {
+      var key = s.id + '|' + i;
+      var on = !!state.finalChecklist[key];
+      html += '<label class="chk"><input type="checkbox" class="fc-chk" data-key="' + esc(key) + '"' + (on ? ' checked' : '') + '><span>' + esc(txt) + '</span></label>';
+    });
+    html += '</div>';
+    return html;
+  }
+  function renderTab3() {
+    var el = $('#tab3Body'); if (!el) return;
+    if (!state.plan) {
+      el.innerHTML = '<div class="card empty"><span class="e-ico">321</span><p>아직 계획표가 없어요.<br><b>1. 내신 3단계 설정</b>에서 시험일과 자신도만 고르고 <b>내 내신 321 계획표 만들기</b>를 눌러 주세요.</p></div>';
+      return;
+    }
+    var p = state.plan, today = todayStr();
+    var carry = planCarry(), od = overallDone();
+    var d = diffDays(today, p.examDate);
+    var html = '';
+    html += '<div class="t3-sum">';
+    html += '<div class="t3-box"><span>시험일</span><b>' + fmtDate(p.examDate) + '</b><small>' + (d > 0 ? 'D-' + d : (d === 0 ? 'D-DAY' : 'D+' + (-d))) + ' · ' + esc(p.grade) + (state.studentName ? ' · ' + esc(state.studentName) : '') + '</small></div>';
+    html += '<div class="t3-box' + (carry.count ? ' hot' : '') + '"><span>남은 이월 분량</span><b>' + carry.count + '건 · ' + carry.min + '분</b><small>' + (carry.count ? '일요일 ‘최종 해야 할 일’부터 끝내요' : '이월 없음 — 깔끔해요') + '</small></div>';
+    html += '<div class="t3-box"><span>오늘까지 완료</span><b>' + od.done + ' / ' + od.total + '</b><small>전체 학습 카드 기준</small></div>';
+    html += '</div>';
+
+    html += '<section class="card" aria-labelledby="progTitle"><h3 class="card-title" id="progTitle">과목별 3 → 2 → 1 진척도</h3>';
+    html += '<p class="hint">완료한 카드가 쌓일수록 3(모름) → 2(애매) → 1(자신)로 올라가요. 50%를 넘으면 한 단계, 85%를 넘으면 맨 위 단계로 표시해요.</p>';
+    html += '<div class="prog-list">';
+    p.subjects.forEach(function (s) { html += progCardHTML(p, s); });
+    html += '</div></section>';
+
+    html += '<section class="card" aria-labelledby="fcTitle"><h3 class="card-title" id="fcTitle">시험 전날 최종 암기·약점 체크리스트</h3>';
+    html += '<p class="hint">자신도 <b>3 모름·불안</b> 과목을 맨 위에 두었어요. 시험 전날 이 목록만 순서대로 확인하면 끝!</p>';
+    var order = p.subjects.slice().sort(function (a, b) { return b.level - a.level; });
+    html += '<div class="fc-list">';
+    order.forEach(function (s) { html += fcCardHTML(s); });
+    html += '</div></section>';
+
+    html += '<section class="card" aria-labelledby="scTitle"><h3 class="card-title" id="scTitle">간단한 셀프체크</h3><div class="sc-list">';
+    SELF_CHECKS.forEach(function (c) {
+      var on = !!state.selfcheck[c.k];
+      html += '<label class="chk"><input type="checkbox" class="sc-chk" data-k="' + c.k + '"' + (on ? ' checked' : '') + '><span>' + esc(c.t) + '</span></label>';
+    });
+    html += '</div></section>';
+
+    el.innerHTML = html;
+  }
+
+  /* ══════════════════════════════════════════════════════
+     .ics 캘린더
+     ══════════════════════════════════════════════════════ */
+  function icsDateTime(dateStr, mins) {
+    var d = parseDate(dateStr); mins = ((mins % 1440) + 1440) % 1440;
+    return '' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + 'T' + pad2(Math.floor(mins / 60)) + pad2(mins % 60) + '00';
+  }
+  function icsStampUTC(d) {
+    return '' + d.getUTCFullYear() + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate()) + 'T' + pad2(d.getUTCHours()) + pad2(d.getUTCMinutes()) + pad2(d.getUTCSeconds()) + 'Z';
+  }
+  function icsEscape(s) {
+    return String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/;/g, '\\;').replace(/,/g, '\\,');
+  }
+  function foldIcsLine(line) {
+    var enc = new TextEncoder(), out = [], cur = '', curLen = 0;
+    for (var ch of String(line)) {
+      var bl = enc.encode(ch).length;
+      if (curLen + bl > 75 && cur.length) { out.push(cur); cur = ' ' + ch; curLen = 1 + bl; }
+      else { cur += ch; curLen += bl; }
+    }
+    out.push(cur);
+    return out.join('\r\n');
+  }
+  function buildICS() {
+    var p = state.plan;
+    var L = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Miraein Academy//Miraein 321 Naesin Planner//KO',
+      'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+      'X-WR-CALNAME:' + icsEscape('미래인 321 내신 준비 계획표'),
+      'X-WR-CALDESC:' + icsEscape('미래인독학재수학원 · 자기주도학습관리 · 미래인 321 내신 준비 계획표'),
+      'X-WR-TIMEZONE:Asia/Seoul',
+      'BEGIN:VTIMEZONE', 'TZID:Asia/Seoul', 'BEGIN:STANDARD', 'DTSTART:19700101T000000',
+      'TZOFFSETFROM:+0900', 'TZOFFSETTO:+0900', 'TZNAME:KST', 'END:STANDARD', 'END:VTIMEZONE'
+    ];
+    var stamp = icsStampUTC(new Date());
+    var exNo = p.examDate.replace(/-/g, '');
+    L.push('BEGIN:VEVENT', 'UID:naesin-exam-' + exNo + '@miraein-naesin', 'DTSTAMP:' + stamp,
+      'DTSTART;VALUE=DATE:' + exNo, 'DTEND;VALUE=DATE:' + addDays(p.examDate, 1).replace(/-/g, ''),
+      'SUMMARY:' + icsEscape('📝 시험 당일 D-DAY — ' + p.grade),
+      'DESCRIPTION:' + icsEscape('내신 시험일 — 미래인 321 내신 준비 계획표'),
+      'END:VEVENT');
+
+    /* 고정 일정(학교·학원) — 있는 날마다 반복 일정으로 */
+    p.days.forEach(function (date) {
+      var dow = dowOf(date);
+      p.fixed.filter(function (f) { return (f.days || []).indexOf(dow) >= 0; }).forEach(function (f) {
+        L.push('BEGIN:VEVENT', 'UID:naesin-fx-' + date + '-' + f.id + '@miraein-naesin', 'DTSTAMP:' + stamp,
+          'DTSTART;TZID=Asia/Seoul:' + icsDateTime(date, toMin(f.start)),
+          'DTEND;TZID=Asia/Seoul:' + icsDateTime(date, toMin(f.end)),
+          'SUMMARY:' + icsEscape('🔒 고정 · ' + (f.name || '고정 일정')),
+          'TRANSP:TRANSPARENT',
+          'DESCRIPTION:' + icsEscape('고정 일정 — 이 시간에는 학습을 배치하지 않아요.'),
+          'END:VEVENT');
+      });
+    });
+
+    /* 학습 카드 + 이월(종일 할 일) */
+    p.items.forEach(function (it) {
+      if (it.carried) {
+        if (it.done) return;
+        var dNo = it.date.replace(/-/g, '');
+        L.push('BEGIN:VEVENT', 'UID:naesin-' + it.id + '@miraein-naesin', 'DTSTAMP:' + stamp,
+          'DTSTART;VALUE=DATE:' + dNo, 'DTEND;VALUE=DATE:' + addDays(it.date, 1).replace(/-/g, ''),
+          'SUMMARY:' + icsEscape('↩ 이월 · ' + it.title + ' (' + it.min + '분)'),
+          'DESCRIPTION:' + icsEscape('이월 항목 — 원래 ' + fmtDate(it.fromDate || it.date) + ' ' + (it.origStart || '') + ' 분량 ' + it.min + '분'),
+          'END:VEVENT');
+        return;
+      }
+      var s = toMin(it.start), e = toMin(it.end);
+      L.push('BEGIN:VEVENT', 'UID:naesin-' + it.id + '@miraein-naesin', 'DTSTAMP:' + stamp,
+        'DTSTART;TZID=Asia/Seoul:' + icsDateTime(it.date, s),
+        'DTEND;TZID=Asia/Seoul:' + icsDateTime(it.date, e),
+        'SUMMARY:' + icsEscape((it.done ? '✓ ' : '') + '[' + phaseName(it.phase) + '] ' + it.title),
+        'DESCRIPTION:' + icsEscape(it.sub + '\n— 미래인 321 내신 준비 계획표 · ' + DOW[dowOf(it.date)] + '요일'),
+        'LOCATION:' + icsEscape('미래인독학재수학원'));
+      if (!it.done) {
+        L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEscape(it.title + ' 준비'), 'TRIGGER:-PT10M', 'END:VALARM');
+      }
+      L.push('END:VEVENT');
+    });
+
+    /* 휴식 간격 — 같은 날 학습 카드 사이 빈칸을 휴식 일정으로 */
+    p.days.forEach(function (date) {
+      var regs = p.items.filter(function (it) { return it.date === date && !it.carried; })
+        .sort(function (a, b) { return toMin(a.start) - toMin(b.start); });
+      regs.forEach(function (it, i) {
+        if (i === 0) return;
+        var prev = regs[i - 1];
+        var gs = toMin(prev.end), ge = toMin(it.start);
+        if (ge - gs <= 0) return;
+        L.push('BEGIN:VEVENT', 'UID:naesin-rest-' + date + '-' + i + '@miraein-naesin', 'DTSTAMP:' + stamp,
+          'DTSTART;TZID=Asia/Seoul:' + icsDateTime(date, gs),
+          'DTEND;TZID=Asia/Seoul:' + icsDateTime(date, ge),
+          'SUMMARY:' + icsEscape('☕ 휴식 ' + (ge - gs) + '분'),
+          'DESCRIPTION:' + icsEscape('쉬는 시간 — 계획표의 ☕ 휴식 바입니다.'),
+          'TRANSP:TRANSPARENT',
+          'END:VEVENT');
+      });
+    });
+
+    L.push('END:VCALENDAR');
+    return L.map(foldIcsLine).join('\r\n') + '\r\n';
+  }
+  function downloadIcs() {
+    if (!state.plan) { toast('먼저 계획표를 만들어 주세요.'); return; }
+    var ics = buildICS();
+    var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = '미래인_321내신계획표_' + state.plan.examDate + '.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    toast('📅 .ics 캘린더 파일을 내려받았어요 — 시험일·학습 일정·휴식 시간이 함께 들어가요.');
+  }
+  function doPrint() {
+    if (!state.plan) { toast('먼저 계획표를 만들어 주세요.'); return; }
+    switchTab(2);
+    setTimeout(function () { window.print(); }, 80);
+  }
+
+  /* ══════════════════════════════════════════════════════
+     토스트 · 이벤트
+     ══════════════════════════════════════════════════════ */
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('#toast'); if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 3600);
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target.closest ? ev.target.closest('[data-tabbtn],[data-week],[data-quick],[data-grade],[data-lvl],[data-addsubj],[data-delsubj],[data-fixadd],[data-fixdel],[data-focus],[data-break],[data-act]') : null;
+    if (!t) return;
+
+    if (t.hasAttribute('data-tabbtn')) { switchTab(+t.getAttribute('data-tabbtn')); return; }
+    if (t.hasAttribute('data-week')) {
+      curWeek = +t.getAttribute('data-week'); editingId = null; renderTab2();
+      try { var wt = $('#weekTabs'); window.scrollTo(0, Math.max(0, wt.getBoundingClientRect().top + window.pageYOffset - 116)); } catch (e) { }
+      return;
+    }
+    if (t.hasAttribute('data-quick')) {
+      state.examDate = addDays(todayStr(), +t.getAttribute('data-quick'));
+      save();
+      var exEl = $('#examDate'); if (exEl) exEl.value = state.examDate;
+      updateExamUi();
+      return;
+    }
+    if (t.hasAttribute('data-grade')) { setGrade(t.getAttribute('data-grade')); return; }
+    if (t.hasAttribute('data-lvl')) {
+      var s = subjById(t.getAttribute('data-sid')); if (!s) return;
+      s.level = +t.getAttribute('data-lvl'); save(); syncLvlRow(s.id);
+      return;
+    }
+    if (t.hasAttribute('data-addsubj')) { addSubject(); return; }
+    if (t.hasAttribute('data-delsubj')) { delSubject(t.getAttribute('data-delsubj')); return; }
+    if (t.hasAttribute('data-fixadd')) {
+      state.fixed.push({ id: 'fx' + (state.seq++), name: '', days: [1, 2, 3, 4, 5], start: '19:00', end: '21:00' });
+      state.fixedEdited = true; save(); renderFixedList();
+      return;
+    }
+    if (t.hasAttribute('data-fixdel')) {
+      var fid = t.getAttribute('data-fixdel');
+      state.fixed = state.fixed.filter(function (f) { return f.id !== fid; });
+      state.fixedEdited = true; save(); renderFixedList();
+      return;
+    }
+    if (t.hasAttribute('data-focus')) { state.focusMin = +t.getAttribute('data-focus'); save(); updateFocusBreakUi(); return; }
+    if (t.hasAttribute('data-break')) { state.breakMin = +t.getAttribute('data-break'); save(); updateFocusBreakUi(); return; }
+
+    if (t.hasAttribute('data-act')) {
+      var act = t.getAttribute('data-act'), id = t.getAttribute('data-id');
+      if (act === 'done') toggleDone(id);
+      else if (act === 'defer') deferItem(id);
+      else if (act === 'edit') { editingId = id; renderTab2(); try { var ti = $('#edTitle'); if (ti) { ti.focus(); } } catch (e) { } }
+      else if (act === 'edit-cancel') { editingId = null; renderTab2(); }
+      else if (act === 'edit-save') saveEdit(id);
+      else if (act === 'undo-edit') undoEdit(id);
+    }
+  });
+
+  document.addEventListener('input', function (ev) {
+    var t = ev.target;
+    if (!t || !t.id && !t.classList) return;
+    if (t.id === 'examDate') { state.examDate = t.value; save(); updateExamUi(); return; }
+    if (t.id === 'studentName') { state.studentName = t.value; save(); return; }
+    if (t.classList.contains('sname-in')) {
+      var s = subjById(t.getAttribute('data-sid')); if (!s) return;
+      s.name = t.value; save(); updateDetName(s); return;
+    }
+    if (t.classList.contains('subj-exam-date')) {
+      var s2 = subjById(t.getAttribute('data-sid')); if (s2) { s2.examDate = t.value; save(); } return;
+    }
+    if (t.classList.contains('subj-memo')) {
+      var s3 = subjById(t.getAttribute('data-sid')); if (s3) { s3.memo = t.value; save(); } return;
+    }
+    if (t.classList.contains('fx-name')) {
+      var f = state.fixed.filter(function (x) { return x.id === t.getAttribute('data-fid'); })[0];
+      if (f) { f.name = t.value; state.fixedEdited = true; save(); } return;
+    }
+  });
+
+  document.addEventListener('change', function (ev) {
+    var t = ev.target;
+    if (!t || !t.classList) return;
+    if (t.id === 'examDate') { state.examDate = t.value; save(); updateExamUi(); return; }
+    if (t.classList.contains('fx-days')) {
+      var f = state.fixed.filter(function (x) { return x.id === t.getAttribute('data-fid'); })[0];
+      if (f) {
+        var ds = FIXED_DAYSETS.filter(function (d) { return d.v === t.value; })[0];
+        if (ds) { f.days = ds.days.slice(); state.fixedEdited = true; save(); }
+      }
+      return;
+    }
+    if (t.classList.contains('fx-start') || t.classList.contains('fx-end')) {
+      var f2 = state.fixed.filter(function (x) { return x.id === t.getAttribute('data-fid'); })[0];
+      if (f2) { if (t.classList.contains('fx-start')) f2.start = t.value; else f2.end = t.value; state.fixedEdited = true; save(); }
+      return;
+    }
+    if (t.classList.contains('fc-chk')) {
+      var key = t.getAttribute('data-key');
+      if (t.checked) state.finalChecklist[key] = true; else delete state.finalChecklist[key];
+      save(); return;
+    }
+    if (t.classList.contains('sc-chk')) {
+      var k = t.getAttribute('data-k');
+      if (t.checked) state.selfcheck[k] = true; else delete state.selfcheck[k];
+      save(); return;
+    }
+  });
+
+  /* ══════════════════════════════════════════════════════
+     초기화
+     ══════════════════════════════════════════════════════ */
+  function init() {
+    state = load();
+    renderTab1();
+    if (state.plan && state.plan.examDate) {
+      var today = todayStr();
+      var idx = -1;
+      state.plan.weeks.forEach(function (w, i) { if (today >= w.startDate && today <= w.endDate) idx = i; });
+      curWeek = idx >= 0 ? idx : 0;
+    }
+    switchTab(1);
+    renderTab2();
+    renderTab3();
+
+    var gen = $('#btnGenerate'); if (gen) gen.addEventListener('click', onGenerate);
+    var ics = $('#btnIcs'); if (ics) ics.addEventListener('click', downloadIcs);
+    var pr = $('#btnPrint'); if (pr) pr.addEventListener('click', doPrint);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
