@@ -111,7 +111,7 @@ ul,ol{list-style:none;margin:0;padding:0}
 .quick-btn:focus-visible{outline:3px solid var(--gold-light);outline-offset:2px}
 .q-mark{flex:none;width:36px;height:36px;border-radius:11px;background:linear-gradient(180deg,#d3a644,#b88a28);color:#101c36;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem}
 .quick-btn strong{display:block;font-size:.93rem;font-weight:800;line-height:1.25;letter-spacing:-0.02em;white-space:nowrap}
-.quick-btn small{display:block;font-size:.69rem;color:#b6c2d8;font-weight:600;line-height:1.35;white-space:nowrap}
+.quick-btn small{display:block;font-size:.69rem;color:#b6c2d8;font-weight:600;line-height:1.35;white-space:normal}
 
 /* ── Sections ───────────────────────── */
 .section{padding:86px 0}
@@ -549,8 +549,8 @@ textarea.input{min-height:86px;resize:vertical}
       <div class="hero-quick">
         <p class="hero-quick-label">과목 6개 빠른 이동 — 진단 시연 탭으로 바로 연결됩니다</p>
         <div class="quick-grid">
-          <button type="button" class="quick-btn" data-quick="korean"><span class="q-mark">국</span><span><strong>국어</strong><small>독서·문학·화작</small></span></button>
-          <button type="button" class="quick-btn" data-quick="math"><span class="q-mark">수</span><span><strong>수학</strong><small>수1·수2·선택</small></span></button>
+          <button type="button" class="quick-btn" data-quick="korean"><span class="q-mark">국</span><span><strong>국어</strong><small>독서와 작문·문학·화법과 언어</small></span></button>
+          <button type="button" class="quick-btn" data-quick="math"><span class="q-mark">수</span><span><strong>수학</strong><small>대수·미적분Ⅰ·확률과 통계</small></span></button>
           <button type="button" class="quick-btn" data-quick="english"><span class="q-mark">영</span><span><strong>영어</strong><small>듣기·독해</small></span></button>
           <button type="button" class="quick-btn" data-quick="science"><span class="q-mark">과</span><span><strong>과학</strong><small>개념·자료·실험</small></span></button>
           <button type="button" class="quick-btn" data-quick="social"><span class="q-mark">사</span><span><strong>사회</strong><small>사료·도표·추론</small></span></button>
@@ -585,7 +585,7 @@ textarea.input{min-height:86px;resize:vertical}
 
       <div class="data-notice" role="note">
         <span class="dn-tag">데이터 안내</span>
-        <span><strong>국어 샘플은 실제 채점 기반</strong>(2027학년도 9월 모의평가 · 화법과 작문 · 총점 56/100점)이며, <strong>나머지 과목(수학·영어·과학·사회·논술)은 시연용 예시 데이터</strong>입니다. 실제 학생 성적이 아닙니다.</span>
+        <span><strong>국어 샘플은 실제 채점 기반</strong>(2027학년도 9월 모의평가 · 당시 선택과목 화법과 작문 · 총점 56/100점)이며, <strong>나머지 과목(수학·영어·과학·사회·논술)은 시연용 예시 데이터</strong>입니다. 실제 학생 성적이 아닙니다.</span>
       </div>
 
       <div class="sim-shell">
@@ -618,7 +618,7 @@ textarea.input{min-height:86px;resize:vertical}
           <p>신청 후 문제지·답안·오답 표시가 보이는 사진을 <span class="step-mail">leeqkr9391@gmail.com</span> 으로 첨부해 보내 주세요. 시험지 총 2회(모의고사 1회 + 내신 1회 권장 · 한 종류 2회도 가능)를 받으면 진단이 시작됩니다. 글자와 채점 표시가 또렷하게 보이도록 밝은 곳에서 정면으로 찍어 주세요.</p>
           <ul class="step-points">
             <li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>이메일 leeqkr9391@gmail.com 로 사진 제출(시험지 총 2회 · 모바일·PC 모두 가능)</li>
-            <li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>메일 제목 예시: [정밀 진단] 홍길동 - 2027 9모 국어</li>
+            <li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>메일 제목 예시: [정밀 진단] 홍길동 - 2028 9모 국어</li>
             <li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>과목·학년·선택과목 기재</li>
           </ul>
         </article>
@@ -755,7 +755,7 @@ textarea.input{min-height:86px;resize:vertical}
             <p class="ms-lead">신청서를 보내 주신 뒤, <b>시험지 사진 총 2회분(모의고사 1회 + 내신 1회 권장 · 한 종류 2회도 가능: 모의고사 2회 / 내신 2회)</b>을 아래 이메일로 첨부해 보내 주세요.</p>
             <a class="ms-mail" href="mailto:leeqkr9391@gmail.com">leeqkr9391@gmail.com</a>
             <ul class="ms-list">
-              <li><span class="ms-k">메일 제목</span><span><span class="ms-subj">[정밀 진단] 홍길동 - 2027 9모 국어</span></span></li>
+              <li><span class="ms-k">메일 제목</span><span><span class="ms-subj">[정밀 진단] 홍길동 - 2028 9모 국어</span></span></li>
               <li><span class="ms-k">촬영 팁</span><span>글자와 채점 표시가 또렷하게 보이도록 밝은 곳에서 정면으로 찍어 첨부해 주세요. (모바일·PC 모두 가능)</span></li>
               <li><span class="ms-k">방문 상담</span><span>오프라인 방문 상담 시에는 학원에서 직접 찍거나 가져오시면 됩니다.</span></li>
             </ul>
@@ -844,12 +844,12 @@ textarea.input{min-height:86px;resize:vertical}
     korean: {
       name: '국어',
       eyebrow: 'SUBJECT 01 · 국어',
-      tagline: '공통 독서·문학 + 화법과 작문 / 언어와 매체',
+      tagline: '2028 수능 국어 — 화법과 언어 · 독서와 작문 · 문학 (선택과목 없음)',
       badge: '실제 채점 기반',
       real: true,
       totalLabel: '국어 총점',
       scoreBasis: '100점 만점 기준',
-      sourceNote: '2027학년도 대수능 9월 모의평가 국어 영역(화법과 작문 선택) 실제 채점 샘플 · 독서 38 + 문학 38 + 화법과 작문 24 = 100점 만점',
+      sourceNote: '2027학년도 9월 모의평가 국어 영역(당시 선택과목 화법과 작문) 실제 채점 샘플 · 독서 38 + 문학 38 + 화법과 작문 24 = 100점 만점 · 2028 수능 국어는 화법과 언어·독서와 작문·문학 3과목 공통 출제입니다.',
       scale: 'points',
       breakdown: 'groups',
       groups: [
@@ -919,22 +919,19 @@ textarea.input{min-height:86px;resize:vertical}
     math: {
       name: '수학',
       eyebrow: 'SUBJECT 02 · 수학',
-      tagline: '공통 수1·수2 + 선택과목(확률과 통계 / 미적분 / 기하)',
+      tagline: '2028 수능 수학 — 대수 · 미적분Ⅰ · 확률과 통계 (선택과목 없음)',
       badge: '예시 시뮬레이션 데이터',
       real: false,
       totalLabel: '수학 총점',
       scoreBasis: '100점 환산 기준',
       sourceNote: '시연용 예시 데이터입니다. 실제 학생 성적이 아니며, 슬라이더로 가상의 영역별 성취도를 조절해 진단 화면을 체험할 수 있습니다.',
       scale: 'percent',
-      extra: 'math',
-      selectDefault: '미적분',
-      selectOptions: ['확률과 통계', '미적분', '기하'],
-      breakdown: '공통 수1·수2 + 선택과목({sel}) 가중 반영 · 영역 배점 합계 100',
+      breakdown: '수학 공통(대수·미적분Ⅰ·확률과 통계) 가중 반영 · 영역 배점 합계 100',
       areas: [
-        { name: '공통 수1·수2 개념', max: 20, value: 78,
-          advice: '수1·수2 개념은 대체로 잡혀 있습니다. 단원별 빈칸 단원을 먼저 표시하고 기본 예제로 메웁니다.' },
-        { name: '{sel} 개념·기본', max: 15, value: 70,
-          advice: '{sel}의 핵심 단원 개념과 기본 공식을 1주차 정리어 노트로 다시 정리합니다.' },
+        { name: '대수 개념·기본', max: 20, value: 78,
+          advice: '대수 개념은 대체로 잡혀 있습니다. 단원별 빈칸 단원을 먼저 표시하고 기본 예제로 메웁니다.' },
+        { name: '미적분Ⅰ·확률과 통계 개념·기본', max: 15, value: 70,
+          advice: '미적분Ⅰ·확률과 통계의 핵심 단원 개념과 기본 공식을 1주차 정리어 노트로 다시 정리합니다.' },
         { name: '계산 정확도·속도', max: 15, value: 62,
           advice: '계산 실수는 원인이 아니라 습관입니다. 매 문항 검산 10초와 공식 카드 암기 테스트를 병행합니다.' },
         { name: '4점 준킬러', max: 20, value: 38,
@@ -957,18 +954,18 @@ textarea.input{min-height:86px;resize:vertical}
           body: '15분 이상 막히면 넘기는 문항당 상한 시간을 정하지 않아 실전에서 손해를 봅니다. 풀 수 있는 킬러 문항에 시간을 남기는 선택 기준을 4주차에 점검합니다.' },
         { tag: '계산 62%', title: '계산 실수·조건 누락으로 아는 문제도 감점',
           body: '풀이 방향은 맞지만 답을 틀리는 유형입니다. 공식 카드 암기 테스트와 매 문항 검산 10초로 계산 정확도와 속도를 함께 올립니다.' },
-        { tag: '선택과목 70%', title: '{sel} 상위 단원 개념 공백',
-          body: '{sel}의 상위 단원 개념과 기본 공식이 정리되지 않았습니다. 1주차 정리어 노트로 개념·공식을 다시 묶습니다.' }
+        { tag: '미적분Ⅰ·확률과 통계 70%', title: '미적분Ⅰ·확률과 통계 상위 단원 개념 공백',
+          body: '미적분Ⅰ·확률과 통계의 상위 단원 개념과 기본 공식이 정리되지 않았습니다. 1주차 정리어 노트로 개념·공식을 다시 묶습니다.' }
       ],
       weeks: [
-        { week: '1주차', title: '{sel} 개념·공식 정리어 노트 + 수1·수2 빈칸 단원 보충', link: '연결: 개념·기본' },
+        { week: '1주차', title: '미적분Ⅰ·확률과 통계 개념·공식 정리어 노트 + 대수 빈칸 단원 보충', link: '연결: 개념·기본' },
         { week: '2주차', title: '4점 준킬러 조건 해석 훈련 — 유형별 3문항 반복, 조건에 밑줄·기호 표시', link: '연결: 준킬러' },
         { week: '3주차', title: '계산 정확도·속도 훈련 — 매 문항 검산 10초, 공식 카드 암기 테스트', link: '연결: 계산·시간' },
         { week: '4주차', title: '100분 실전 모의고사 2회 + 문항별 시간 상한표·킬러 선택 기준 점검', link: '연결: 시간 배분·킬러' }
       ],
       accordions: [
         { title: '첫 마디 — "개념은 있는데 4점에서 멈춘 학생"',
-          body: '수1·수2 개념이 78%라면 기본은 갖춰져 있습니다. 점수를 잃는 곳은 4점 준킬러에서 조건을 식으로 바꾸는 단계와 시간 배분입니다. "실력이 없어서"가 아니라 "4점 문항을 푸는 순서"가 잡히지 않은 상태라고 설명해 주세요.' },
+          body: '대수 개념이 78%라면 기본은 갖춰져 있습니다. 점수를 잃는 곳은 4점 준킬러에서 조건을 식으로 바꾸는 단계와 시간 배분입니다. "실력이 없어서"가 아니라 "4점 문항을 푸는 순서"가 잡히지 않은 상태라고 설명해 주세요.' },
         { title: '왜 4주 처방인가',
           body: '1주차 개념 정리 → 2주차 4점 준킬러 조건 해석 → 3주차 계산 정확도·속도 → 4주차 100분 실전 시간 배분. 4주 동안 매주 하나의 원인만 집중해서 손보는 구조입니다.' },
         { title: '자주 받는 질문 — "킬러 문항은 버려도 되나요?"',
@@ -1038,12 +1035,12 @@ textarea.input{min-height:86px;resize:vertical}
     science: {
       name: '과학',
       eyebrow: 'SUBJECT 04 · 과학',
-      tagline: '탐구 과목 공통 진단 틀 · 개념 이해 · 자료/그래프 해석 · 실험 설계 · 계산/추론 · 융합형',
+      tagline: '2028 수능 통합과학 진단 틀 · 개념 이해 · 자료/그래프 해석 · 실험 설계 · 계산/추론 · 융합형',
       badge: '예시 시뮬레이션 데이터',
       real: false,
       totalLabel: '과학 총점',
       scoreBasis: '100점 환산 기준',
-      sourceNote: '시연용 예시 데이터입니다. 실제 학생 성적이 아니며, 물리·화학·생명과학·지구과학 모두 같은 5개 영역 틀로 진단합니다.',
+      sourceNote: '시연용 예시 데이터입니다. 실제 학생 성적이 아니며, 2028 수능 통합과학(물리·화학·생명과학·지구과학 내용 통합)을 같은 5개 영역 틀로 진단합니다.',
       scale: 'percent',
       breakdown: '개념·자료·실험·계산·융합 5개 영역 가중 평균 · 영역 배점 합계 100',
       areas: [
@@ -1083,8 +1080,8 @@ textarea.input{min-height:86px;resize:vertical}
       accordions: [
         { title: '첫 마디 — "암기는 됐는데 자료와 그래프에서 무너진다"',
           body: '개념 이해 72%에 비해 자료·그래프 해석 50%, 융합형 30%입니다. 개념이 없어서가 아니라 자료를 표로 정리해 비교하는 훈련이 빠져 있다고 설명해 주세요.' },
-        { title: '탐구 과목 선택과 무관하게 같은 틀',
-          body: '물리·화학·생명과학·지구과학 모두 "개념 → 자료 해석 → 실험 설계 → 계산·추론 → 융합형" 다섯 영역 틀로 진단합니다.' },
+        { title: '2028 수능 통합과학도 같은 5개 영역 틀',
+          body: '통합과학은 물리·화학·생명과학·지구과학 내용이 하나로 통합 출제됩니다. 모두 "개념 → 자료 해석 → 실험 설계 → 계산·추론 → 융합형" 다섯 영역 틀로 진단합니다.' },
         { title: '자주 받는 질문 — "문제집을 더 풀면 되나요?"',
           body: '양보다 오답 원인 분류가 먼저입니다. 자료 해석·실험 설계 유형을 따로 묶어서 하루 1세트씩 반복하는 것이 4주 처방의 핵심입니다.' }
       ]
@@ -1094,12 +1091,12 @@ textarea.input{min-height:86px;resize:vertical}
     social: {
       name: '사회',
       eyebrow: 'SUBJECT 05 · 사회',
-      tagline: '개념/용어 · 지문/사료 분석 · 도표/통계 해석 · 시사/적용 · 고난도 추론',
+      tagline: '2028 수능 통합사회 진단 틀 · 개념/용어 · 지문/사료 분석 · 도표/통계 해석 · 시사/적용 · 고난도 추론',
       badge: '예시 시뮬레이션 데이터',
       real: false,
       totalLabel: '사회 총점',
       scoreBasis: '100점 환산 기준',
-      sourceNote: '시연용 예시 데이터입니다. 실제 학생 성적이 아니며, 사회탐구 과목 공통 진단 틀로 시연합니다.',
+      sourceNote: '시연용 예시 데이터입니다. 실제 학생 성적이 아니며, 2028 수능 통합사회 5개 영역 틀로 시연합니다.',
       scale: 'percent',
       breakdown: '개념·사료·도표·시사·추론 5개 영역 가중 평균 · 영역 배점 합계 100',
       areas: [
@@ -1150,12 +1147,12 @@ textarea.input{min-height:86px;resize:vertical}
     essay: {
       name: '논술',
       eyebrow: 'SUBJECT 06 · 논술',
-      tagline: '대입 인문·수리·약술형 논술 · 대학별 공식 채점 기준표 기반',
+      tagline: '대입 인문·수리·약술형 논술 · 대학별 공식 채점 기준표(2026학년도 기준표 예시) 기반',
       badge: '예시 시뮬레이션 데이터',
       real: false,
       totalLabel: '논술 진단 점수',
       scoreBasis: '100점 환산 지표',
-      sourceNote: '시연용 예시 데이터입니다. 대학별 공식 채점 기준표(한국외대 2026 인문 T3, 홍익대 2023 인문 오전 【문제 1】 등)를 참고해 채점 영역을 구성했습니다. 실제 학생 점수가 아닙니다.',
+      sourceNote: '시연용 예시 데이터입니다. 대학별 공식 채점 기준표(2026학년도 기준표 예시 — 한국외대 2026 인문 T3, 홍익대 2023 인문 오전 【문제 1】 등)를 참고해 채점 영역을 구성했습니다. 2028학년도 기준표는 모집요강 발표 후 갱신합니다. 실제 학생 점수가 아닙니다.',
       scale: 'percent',
       extra: 'essay',
       breakdown: '제시문 독해·논제 요구 충족·비교/분석력·논증 구조·분량/표현 각 20% 균등 반영',
@@ -1165,9 +1162,9 @@ textarea.input{min-height:86px;resize:vertical}
         { key: 'other', label: '그 외 대학' }
       ],
       univNotes: {
-        korea: '한국외대 2026 인문 T3 기준 · 90분 · 1,000점(1번 280 · 2번 320 · 3번 400점) · 3문항 · 답안 400/450/500자 · 9단계 등급제(A+·A0·A-·B+·B0·B-·C·D·F). 자수 ±10%를 벗어나면 B+ 이하, ±20%면 C 이하로 등급이 하향됩니다.',
-        hongik: '홍익대는 등급 하향 방식이 아닌 점수제입니다. 예시 문항 기준 50점 만점 · 800±100자(2023 인문 오전 【문제 1】). 아래 100점 환산 지표를 50점 만점으로 환산해 표시합니다.',
-        other: '대학별 공식 채점 기준표를 적용합니다. 점수제·등급제 등 환산 방식이 대학마다 달라 상담 시 해당 대학 기준표로 다시 채점합니다. 등급 하향 방식은 한국외대에만 적용됩니다.'
+        korea: '예시 기준(2026학년도) · 한국외대 2026 인문 T3 · 90분 · 1,000점(1번 280 · 2번 320 · 3번 400점) · 3문항 · 답안 400/450/500자 · 9단계 등급제(A+·A0·A-·B+·B0·B-·C·D·F). 자수 ±10%를 벗어나면 B+ 이하, ±20%면 C 이하로 등급이 하향됩니다. 2028학년도 기준표는 모집요강 발표 후 갱신합니다.',
+        hongik: '홍익대는 등급 하향 방식이 아닌 점수제입니다. 예시 문항 기준(2023학년도) 50점 만점 · 800±100자(2023 인문 오전 【문제 1】). 아래 100점 환산 지표를 50점 만점으로 환산해 표시합니다. 2028학년도 기준표는 모집요강 발표 후 갱신합니다.',
+        other: '대학별 공식 채점 기준표를 적용합니다. 점수제·등급제 등 환산 방식이 대학마다 달라 상담 시 해당 대학 기준표로 다시 채점합니다. 등급 하향 방식은 한국외대에만 적용됩니다(2026학년도 기준표 예시). 2028학년도 기준표는 모집요강 발표 후 갱신합니다.'
       },
       areas: [
         { name: '제시문 독해', max: 20, value: 62,
@@ -1224,7 +1221,6 @@ textarea.input{min-height:86px;resize:vertical}
         values: sub.areas.map(function(a) { return a.value; }),
         preset: 0,
         checked: [],
-        select: sub.selectDefault || null,
         essayUniv: 'korea',
         essayLen: 'within'
       };
@@ -1240,8 +1236,8 @@ textarea.input{min-height:86px;resize:vertical}
     var r = Math.round(n * 10) / 10;
     return Math.abs(r - Math.round(r)) < 0.05 ? String(Math.round(r)) : r.toFixed(1);
   }
-  function replaceSel(text, st) {
-    return st.select ? String(text).split('{sel}').join(st.select) : String(text);
+  function replaceSel(text) {
+    return String(text);
   }
   function areaScore(sub, a, raw) {
     if (sub.scale === 'points') {
@@ -1308,7 +1304,7 @@ textarea.input{min-height:86px;resize:vertical}
     return {
       primary: '대학별 기준표 적용 · 100점 환산 ' + fmt(total) + '점',
       secondary: '점수제·등급제 등 환산 방식은 해당 대학 공식 기준표로 상담 시 재산정',
-      note: '등급 하향 방식은 한국외대에만 적용됩니다.'
+      note: '등급 하향 방식은 한국외대에만 적용됩니다(2026학년도 기준표 예시).'
     };
   }
   function gradeInfo(key, total, st) {
@@ -1362,12 +1358,6 @@ textarea.input{min-height:86px;resize:vertical}
     return '<span class="bd-item">' + replaceSel(sub.breakdown, st) + '</span>';
   }
   function renderExtra(sub, st) {
-    if (sub.extra === 'math') {
-      var opts = sub.selectOptions.map(function(o) {
-        return '<option value="' + o + '"' + (st.select === o ? ' selected' : '') + '>' + o + '</option>';
-      }).join('');
-      return '<div class="extra-controls"><div class="extra-field"><label for="mathSelect">선택 과목</label><select id="mathSelect" data-select="mathSelect">' + opts + '</select></div></div>';
-    }
     if (sub.extra === 'essay') {
       var univs = sub.universities.map(function(u) {
         return '<option value="' + u.key + '"' + (st.essayUniv === u.key ? ' selected' : '') + '>' + u.label + '</option>';
@@ -1680,7 +1670,6 @@ textarea.input{min-height:86px;resize:vertical}
     if (t.matches('select[data-select]')) {
       var key2 = currentKey;
       var name = t.getAttribute('data-select');
-      if (name === 'mathSelect') states[key2].select = t.value;
       if (name === 'essayUniv') states[key2].essayUniv = t.value;
       if (name === 'essayLen') states[key2].essayLen = t.value;
       renderSubject(key2);
