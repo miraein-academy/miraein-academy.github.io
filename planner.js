@@ -18,6 +18,13 @@
     { key: 'thu', ko: '목' }, { key: 'fri', ko: '금' }, { key: 'sat', ko: '토' }, { key: 'sun', ko: '일' }
   ];
   var DAY_KO = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금', sat: '토', sun: '일' };
+  var DAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+  /* v2.4 — 이월: 다음 날 키(토요일 다음은 일요일 ‘최종 해야 할 일’, 일요일은 더 미룰 수 없음) */
+  function nextDayKey(k) {
+    var i = DAY_KEYS.indexOf(k);
+    if (i < 0) return 'sun';
+    return DAY_KEYS[Math.min(i + 1, DAY_KEYS.length - 1)];
+  }
   var PHASES = ['공략', '숙달', '유지'];
   var PHASE_CLS = { '공략': 'p-gong', '숙달': 'p-suk', '유지': 'p-yu', '고정': 'p-fix' };
   var STATE_TXT = { 1: '1번', 2: '2번', 3: '3번' };
@@ -313,6 +320,16 @@
       if (s.week && s.week.review) {
         var r = s.week.review;
         r.self = r.self || defaultSelf(); r.weak = r.weak || {}; r.achieve = r.achieve || {}; r.crisis = r.crisis || '';
+      }
+      /* v2.4 — 이월(↩ 이월 · 일요일 최종 해야 할 일) 상태 보정: 예전 저장본에는 carry가 없다 */
+      if (s.week) {
+        s.week.carry = Array.isArray(s.week.carry) ? s.week.carry.filter(function (c) { return c && typeof c === 'object' && c.id; }) : [];
+        s.week.carry.forEach(function (c) {
+          if (c.status !== 'done') c.status = 'pending';
+          c.minutes = Math.max(1, Math.round(Number(c.minutes) || 0) || 30);
+          if (DAY_KEYS.indexOf(c.day) < 0) c.day = 'sun';
+          if (DAY_KEYS.indexOf(c.srcDay) < 0) c.srcDay = 'mon';
+        });
       }
       return s;
     } catch (e) { return defaultState(); }
@@ -760,10 +777,10 @@
     });
 
     return {
-      v: 2, no: weekNo, startDate: opts.startDate, label: monthWeekLabel(opts.startDate), mode: mode,
+      v: 2, ver: 2.4, no: weekNo, startDate: opts.startDate, label: monthWeekLabel(opts.startDate), mode: mode,
       weights: { '공략': w['공략'], '숙달': w['숙달'], '유지': w['유지'] },
       goal: opts.goal || '기본', notice: opts.notice || '', createdAt: new Date().toISOString(),
-      review: defaultReview(), days: days
+      review: defaultReview(), days: days, carry: []
     };
 
     /* ─────────── 교재·인강 다중 입력 — 분량 비율대로 과목 시간 나눠 배치 (v2.1) ─────────── */
@@ -902,48 +919,25 @@
         var occ = [];
         var isSun = (di === 6);
         if (isSun) {
-          var g0 = segs[0];
-          var wDur = Math.min(90, g0.e - g0.s);
-          if (wDur >= 30) {
-            mk(day, {
-              phase: '숙달', kind: 'weekly', s: g0.s, e: g0.s + wDur,
-              title: '주간 2번·3번 총복습 ' + wDur + '분', sub: '과목 섞어 30분×3 · 책 덮고 꺼내기',
-              detail: '10분: 월~토의 2번·3번을 과목별 한 장에 모으기 → 20분×과목: 책 덮고 꺼내기(1번은 가볍게 섞기) → 10분: 틀린 것은 3번으로 내리고 맞힌 것은 번호 올리기.'
-            });
-            occ.push({ s: g0.s, e: g0.s + wDur });
-            var pS = g0.s + wDur + restMin;
-            if (g0.e - pS >= 5) {
-              var pE = Math.min(pS + 10, g0.e);
-              mk(day, { phase: '계획', kind: 'plan', s: pS, e: pE, title: '다음 주 계획 10분', sub: '분량·시각·장소 + 빈 버퍼 1칸 확인', detail: '다음 주 분량은 이번 주 실제 분량 ±20% 안으로. 탭 3의 ‘일요일 주간 평가’에서 3줄 요약을 남긴다.' });
-              occ.push({ s: pS, e: pE });
-            }
-          }
-          var rest0 = segSub(segs, occ);
-          if (rest0.length) {
-            var lc = rest0[rest0.length - 1];
-            if (lc.e - lc.s >= 40) {
-              var bDur = Math.min(60, lc.e - lc.s);
-              mk(day, { phase: '버퍼', kind: 'buffer', s: lc.e - bDur, e: lc.e, title: '빈 버퍼 1칸 (' + bDur + '분)', sub: '밀린 2번·3번·오답용 — 미리 채우지 않기', detail: '밀린 것이 있으면 이 칸에서만 처리한다. 밀린 것을 몰아치지 않도록 미리 비워 둔 여유 칸이다.' });
-              occ.push({ s: lc.e - bDur, e: lc.e });
-            }
-          }
-        } else {
-          var f0 = segs[0];
-          if (f0.e - f0.s >= 25) {
-            mk(day, {
-              phase: '공략', kind: 'preview', s: f0.s, e: f0.s + 5,
-              title: '예습 5분 — 공략 준비(밑줄·한 줄)', sub: '본수업·인강 전 준비 — 모르는 곳 밑줄 + ‘이거 왜 그렇지?’ 한 줄',
-              detail: previewDetail(subj[0].base) + ((di === 0 && ctx.blocked) ? '<br><b>지난주 막힌 단원:</b> ‘' + esc(ctx.blocked) + '’도 함께 훑어 3번 표시.' : '')
-            });
-            occ.push({ s: f0.s, e: f0.s + 5 });
-          }
-          var beforeWrap = segSub(segs, occ);
-          if (beforeWrap.length) {
-            var lastC = beforeWrap[beforeWrap.length - 1];
-            if (lastC.e - lastC.s >= 30) {
-              mk(day, { phase: '숙달', kind: 'wrap', s: lastC.e - 10, e: lastC.e, title: '하루 마무리 10분', sub: '오늘의 2번·3번만 눈 감고 꺼내기 — 잠들기 전', detail: wrapDetail(ctx) });
-              occ.push({ s: lastC.e - 10, e: lastC.e });
-            }
+          /* v2.4 — 일요일은 ‘보충 & 주간 복습 데이’: 신규 과목 과제(본 계획)는 넣지 않는다 */
+          sundayRecapBlocks(day, segs, occ);
+          return;
+        }
+        var f0 = segs[0];
+        if (f0.e - f0.s >= 25) {
+          mk(day, {
+            phase: '공략', kind: 'preview', s: f0.s, e: f0.s + 5,
+            title: '예습 5분 — 공략 준비(밑줄·한 줄)', sub: '본수업·인강 전 준비 — 모르는 곳 밑줄 + ‘이거 왜 그렇지?’ 한 줄',
+            detail: previewDetail(subj[0].base) + ((di === 0 && ctx.blocked) ? '<br><b>지난주 막힌 단원:</b> ‘' + esc(ctx.blocked) + '’도 함께 훑어 3번 표시.' : '')
+          });
+          occ.push({ s: f0.s, e: f0.s + 5 });
+        }
+        var beforeWrap = segSub(segs, occ);
+        if (beforeWrap.length) {
+          var lastC = beforeWrap[beforeWrap.length - 1];
+          if (lastC.e - lastC.s >= 30) {
+            mk(day, { phase: '숙달', kind: 'wrap', s: lastC.e - 10, e: lastC.e, title: '하루 마무리 10분', sub: '오늘의 2번·3번만 눈 감고 꺼내기 — 잠들기 전', detail: wrapDetail(ctx) });
+            occ.push({ s: lastC.e - 10, e: lastC.e });
           }
         }
         var rest = segSub(segs, occ);
@@ -1162,12 +1156,18 @@
       mk(day, { phase: '숙달', kind: 'wrap', s: wrapSeg.e - 10, e: wrapSeg.e, title: '하루 마무리 10분', sub: '오늘의 2번·3번만 눈 감고 꺼내기 — 잠들기 전', detail: wrapDetail(ctx) });
     }
 
-    function dailySunday(day, segs) {
-      var occ = [];
+    /* v2.4 — 일요일 ‘보충 & 주간 복습 데이’ (멀티과목형·요일별형 공통)
+       신규 과목 과제는 넣지 않고 ① 주간 2번·3번 총복습 ② 다음 주 계획 ③ 빈 버퍼 ④ 주간 보충(오답·2·3번) 만 배치한다.
+       월~토에서 밀려 온 ‘최종 해야 할 일’과 🔁 누적 5분은 그날 카드에 자동으로 붙는다. */
+    function sundayRecapBlocks(day, segs, occ) {
       var g0 = segs[0];
       var wDur = Math.min(90, g0.e - g0.s);
       if (wDur >= 30) {
-        mk(day, { phase: '숙달', kind: 'weekly', s: g0.s, e: g0.s + wDur, title: '주간 2번·3번 총복습 ' + wDur + '분', sub: '과목 섞어 30분×3 · 책 덮고 꺼내기', detail: '10분: 월~토의 2번·3번을 과목별 한 장에 모으기 → 20분×과목: 책 덮고 꺼내기(1번은 가볍게 섞기) → 10분: 틀린 것은 3번으로 내리고 맞힌 것은 번호 올리기.' });
+        mk(day, {
+          phase: '숙달', kind: 'weekly', s: g0.s, e: g0.s + wDur,
+          title: '주간 2번·3번 총복습 ' + wDur + '분', sub: '과목 섞어 30분×3 · 책 덮고 꺼내기',
+          detail: '10분: 월~토의 2번·3번을 과목별 한 장에 모으기 → 20분×과목: 책 덮고 꺼내기(1번은 가볍게 섞기) → 10분: 틀린 것은 3번으로 내리고 맞힌 것은 번호 올리기.'
+        });
         occ.push({ s: g0.s, e: g0.s + wDur });
         var pS = g0.s + wDur + restMin;
         if (g0.e - pS >= 5) {
@@ -1185,14 +1185,21 @@
           occ.push({ s: lc.e - bDur, e: lc.e });
         }
       }
+      var recapTitles = ['주간 보충 — 오답·2번·3번 다시 풀기', '주간 보충 — 밀린 과제·오답 이어서 풀기', '주간 복습 — 2번·3번 책 덮고 꺼내기', '주간 복습 — 교차 연습·실전 점검', '주간 보충 — 남은 오답 마무리'];
+      var recapIdx = 0;
       segSub(segs, occ).forEach(function (sg) {
         var c = sg.s, guard = 0;
         while (sg.e - c >= 25 && guard++ < 8) {
           var dur = Math.min(90, sg.e - c);
-          mk(day, { phase: '숙달', kind: 'task', s: c, e: c + dur, title: '주간 보충 — 총복습 이어서 ' + dur + '분', sub: '오답·2번·3번 다시 풀기', detail: '주간 총복습에서 남은 2번·3번을 다시 풀고 번호를 올린다.' });
+          var rt = recapTitles[Math.min(recapIdx++, recapTitles.length - 1)];
+          mk(day, { phase: '숙달', kind: 'recap', s: c, e: c + dur, title: rt + ' ' + dur + '분', sub: '월~토에서 밀린 것·틀린 것만 — 새 과제는 넣지 않아요', detail: '주간 총복습에서 남은 2번·3번과 밀린 오답을 다시 풀고 번호를 올린다. 새 진도는 월요일부터.' });
           c += dur + restMin;
         }
       });
+    }
+
+    function dailySunday(day, segs) {
+      sundayRecapBlocks(day, segs, []);
     }
   }
 
@@ -1248,6 +1255,202 @@
   }
 
   /* ══════════════════════════════════════════════════════
+     v2.4 — 매일 계획 수정 · 자동 이월(↩ 이월 · 일요일 최종 해야 할 일)
+     · 오늘 못 함(내일로 미루기) → 빠진 분량을 다음 날로 자동 이월(↩ 이월 태그)
+     · 다음 날에도 못 하면 목→금→토→일요일 ‘최종 해야 할 일’까지 계속 넘어간다
+     · 시간·분량 수정으로 줄인 만큼도 다음 날로 이월되고, 기준을 벗어나면 노란 안내 1줄 + 되돌리기
+     ══════════════════════════════════════════════════════ */
+  var openCarry = {};
+  var editBlockId = null;
+  var editCarryId = null;
+  function weekCarryList() {
+    if (!state.week) return [];
+    if (!Array.isArray(state.week.carry)) state.week.carry = [];
+    return state.week.carry;
+  }
+  function carryPending(dayKey) {
+    return weekCarryList().filter(function (c) { return c && c.status === 'pending' && (dayKey == null || c.day === dayKey); });
+  }
+  function carryTotals() {
+    var out = { n: 0, mins: 0, sun: 0, sunMins: 0 };
+    carryPending().forEach(function (c) {
+      out.n++; out.mins += Number(c.minutes) || 0;
+      if (c.day === 'sun') { out.sun++; out.sunMins += Number(c.minutes) || 0; }
+    });
+    return out;
+  }
+  function carryFind(id) {
+    var arr = weekCarryList();
+    for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i];
+    return null;
+  }
+  function carryRemove(id) {
+    var arr = weekCarryList();
+    for (var i = arr.length - 1; i >= 0; i--) if (arr[i].id === id) arr.splice(i, 1);
+  }
+  function carryShortTitle(b) {
+    var t = String(b.title || '');
+    t = t.replace(/^(월|화|수|목|금|토|일|오전|오후|야간|집중)\s*·\s*/, '');
+    t = t.replace(/^22시 이후 추가\s*·\s*/, '');
+    if (b.subject) {
+      var pfx = new RegExp('^' + rqEscRe(b.subject) + '\\s+');
+      var stripped = t.replace(pfx, '');
+      if (stripped !== t && stripped && !/^[—\-·]/.test(stripped)) t = stripped;
+    }
+    return t.trim();
+  }
+  /* 이월 카드 제목 — 과목이 이미 제목 앞에 있으면 과목을 두 번 쓰지 않는다 */
+  function carryHead(c) {
+    var t = String(c.title || '');
+    if (c.subject && t.indexOf(c.subject) === 0) return t;
+    return (c.subject ? c.subject + ' · ' : '') + t;
+  }
+  /* 일요일 최종 카드 — 과목·영역을 따로 보여 주므로 제목 앞의 영역 이름은 뺀다 */
+  function carryFinalTitle(c) {
+    var t = String(c.title || '');
+    if (c.area) {
+      var pfx = new RegExp('^' + rqEscRe(c.area) + '\\s*—\\s*');
+      t = t.replace(pfx, '');
+    }
+    return t;
+  }
+  function carryNewId() {
+    return 'c' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36);
+  }
+  function carryAddFromBlock(b, srcDayKey, minutes, why) {
+    var list = weekCarryList();
+    var target = (srcDayKey === 'sun') ? 'sun' : nextDayKey(srcDayKey);
+    var item = {
+      id: carryNewId(), srcId: b.id, srcDay: srcDayKey, day: target,
+      subject: b.subject || null, area: b.area || null, phase: b.phase || '', kind: b.kind || '',
+      title: carryShortTitle(b), sub: stripTags(b.sub || ''),
+      minutes: Math.max(1, Math.round(minutes)), origMinutes: Math.max(1, Math.round(minutes)),
+      state: b.state != null ? b.state : null, why: why || 'defer',
+      status: 'pending', moved: 1, createdAt: new Date().toISOString()
+    };
+    list.push(item);
+    return item;
+  }
+  function deferBlock(b, day) {
+    if (!b || !day) return;
+    if (day.key === 'sun') { showToast('일요일은 마지막 날이에요 — 최종 해야 할 일은 오늘 꼭 끝내요!'); return; }
+    if (b.deferred) { showToast('이미 내일로 미뤄 두었어요.'); return; }
+    var mins = b.endMin - b.startMin;
+    if (mins <= 0) return;
+    var item = carryAddFromBlock(b, day.key, mins, 'defer');
+    b.deferred = true; b.deferTo = item.day; b.carryId = item.id; b.done = false;
+    var t = carryTotals();
+    if (item.day === 'sun') showToast('🔴 토요일까지 못 끝내 일요일 ‘최종 해야 할 일’에 담았어요 — ' + (b.subject ? b.subject + ' ' : '') + mins + '분 (이월 남음 ' + t.n + '건 · ' + t.mins + '분)');
+    else showToast('↩ 이월 — ' + (b.subject ? b.subject + ' ' : '') + mins + '분이 ' + DAY_KO[item.day] + '요일로 넘어갔어요 (이월 남음 ' + t.n + '건 · ' + t.mins + '분)');
+  }
+  function undeferBlock(b) {
+    if (!b || !b.deferred) return;
+    if (b.carryId) {
+      var c = carryFind(b.carryId);
+      if (c && c.status === 'pending') carryRemove(c.id);
+    }
+    b.deferred = false; delete b.deferTo; delete b.carryId;
+    showToast('오늘 계획으로 되돌렸어요 — ' + carryShortTitle(b));
+  }
+  function carryDone(cid) {
+    var c = carryFind(cid);
+    if (!c || c.status !== 'pending') return;
+    c.status = 'done'; c.doneAt = new Date().toISOString();
+    delete openCarry[cid];
+    var src = findBlock(c.srcId);
+    if (src) src.carryDone = true;
+    var t = carryTotals();
+    showToast('✅ 이월 완료! ' + carryHead(c) + ' ' + c.minutes + '분 — ' + (t.n ? ('이월 남음 ' + t.n + '건 · ' + t.mins + '분') : '이월 남음 모두 해제!'));
+  }
+  function carryDefer(cid) {
+    var c = carryFind(cid);
+    if (!c || c.status !== 'pending') return;
+    if (c.day === 'sun') { showToast('일요일 ‘최종 해야 할 일’은 더 미룰 수 없어요 — 오늘 꼭 끝내요!'); return; }
+    var next = nextDayKey(c.day);
+    c.day = next; c.moved = (c.moved || 1) + 1;
+    delete openCarry[cid];
+    var t = carryTotals();
+    if (next === 'sun') showToast('🔴 토요일까지 못 끝내 일요일 ‘최종 해야 할 일’로 모았어요 — ' + carryHead(c) + ' ' + c.minutes + '분 (이월 남음 ' + t.n + '건 · ' + t.mins + '분)');
+    else showToast('↩ 이월 — ' + carryHead(c) + ' ' + c.minutes + '분이 ' + DAY_KO[next] + '요일로 넘어갔어요 (이월 남음 ' + t.n + '건 · ' + t.mins + '분)');
+  }
+  /* 시간·분량 수정 — 기준 4가지에서 벗어난 부분만 노란 안내 1줄로 (막지 않는다) */
+  function blockEditWarnings(day, b, prevEnd, newEnd, lost) {
+    var warns = [];
+    var durNew = newEnd - b.startMin, durOld = prevEnd - b.startMin;
+    var others = (day.blocks || []).filter(function (x) { return x !== b && x.kind !== 'break'; });
+    var fixedHit = others.filter(function (x) { return x.kind === 'fixed' && x.startMin < newEnd && x.endMin > b.startMin; });
+    if (fixedHit.length) warns.push('고정 일정 ‘' + stripTags(fixedHit[0].title).replace(/^🔒\s*/, '') + '’과 겹쳐요');
+    var nexts = (day.blocks || []).filter(function (x) { return x !== b && x.kind !== 'fixed' && x.startMin >= prevEnd - 1 && x.startMin < newEnd + 30; }).sort(function (p, q) { return p.startMin - q.startMin; });
+    var nx = nexts.length ? nexts[0] : null;
+    if (nx && !(fixedHit.length && nx.startMin >= fixedHit[0].endMin)) {
+      var gap = nx.startMin - newEnd;
+      if (newEnd > nx.startMin) {
+        if (nx.kind === 'break') warns.push('☕ 휴식 빠짐 — ' + nx.range + ' 휴식 시간과 겹쳐요');
+        else warns.push('휴식 빠짐 — 다음 일정(' + nx.time + ')과 겹쳐요');
+      } else if (gap < 5 && nx.kind !== 'break') {
+        warns.push('휴식 빠짐 — 다음 일정과 사이가 ' + Math.max(0, gap) + '분뿐이에요');
+      }
+    }
+    if (lost > 0) warns.push('주간 분량 ' + lost + '분 감소 — ' + (b.deferred ? '이미 이월됨' : (day.key === 'sun' ? '일요일 최종 해야 할 일' : DAY_KO[nextDayKey(day.key)] + '요일')) + '로 이월');
+    if (durNew < 5) warns.push('누적 5분 빠짐 — 5분 미만이면 누적 5분 복습이 사라져요');
+    else if (durNew !== durOld && (day.blocks || []).filter(function (x) { return x !== b && PHASES.indexOf(x.phase) >= 0; }).length === 0) warns.push('누적 5분 빠짐 — 이 날 학습 칸이 이거 하나뿐이에요');
+    return warns;
+  }
+  function applyBlockEdit(b, day, newMin) {
+    if (!b || !day) return;
+    newMin = clampInt(Number(newMin) || 0, 1, 300);
+    var prevEnd = b.endMin, prevStart = b.startMin;
+    var oldMin = prevEnd - prevStart;
+    var lost = oldMin - newMin;
+    var prev = { endMin: prevEnd, carryIds: [] };
+    if (lost > 0) {
+      if (b.deferred) {
+        /* 이미 내일로 넘긴 항목이면 연결된 이월 항목의 분량도 맞춰 줄인다 */
+        var cc = b.carryId ? carryFind(b.carryId) : null;
+        if (cc && cc.status === 'pending') { cc.minutes = newMin; cc.origMinutes = Math.max(cc.origMinutes || newMin, newMin); }
+      } else {
+        var item = carryAddFromBlock(b, day.key, lost, 'trim');
+        prev.carryIds.push(item.id);
+        b.editCarryId = item.id;
+      }
+    }
+    b.endMin = prevStart + newMin;
+    b.range = fmtClock(prevStart) + '–' + fmtClock(b.endMin);
+    var warns = blockEditWarnings(day, b, prevEnd, b.endMin, lost);
+    b.editWarn = warns.join(' · ');
+    b.editPrev = prev;
+  }
+  function undoBlockEdit(b) {
+    if (!b || !b.editPrev) return;
+    var pv = b.editPrev;
+    (pv.carryIds || []).forEach(function (cid) {
+      var c = carryFind(cid);
+      if (c && c.status === 'pending') carryRemove(cid);
+    });
+    b.endMin = pv.endMin;
+    b.range = fmtClock(b.startMin) + '–' + fmtClock(b.endMin);
+    delete b.editPrev; delete b.editWarn; delete b.editCarryId;
+    showToast('↩ 되돌렸어요 — ' + carryShortTitle(b) + ' ' + (b.endMin - b.startMin) + '분');
+  }
+  function applyCarryEdit(c, newMin) {
+    if (!c) return;
+    newMin = clampInt(Number(newMin) || 0, 1, 300);
+    var prev = c.minutes;
+    var lost = prev - newMin;
+    c.prevMinutes = prev;
+    c.minutes = newMin;
+    var w = [];
+    if (lost > 0) w.push('주간 분량 ' + lost + '분 감소');
+    if (newMin < 5) w.push('누적 5분 빠짐 — 5분 미만이면 누적 5분 복습이 사라져요');
+    c.editWarn = w.join(' · ');
+  }
+  function undoCarryEdit(c) {
+    if (!c || c.prevMinutes == null) return;
+    c.minutes = c.prevMinutes;
+    delete c.prevMinutes; delete c.editWarn;
+  }
+
+  /* ══════════════════════════════════════════════════════
      🔁 누적 5분 — 1번 될 때까지 자동 누적 (2번 졸업 큐)
      · 학습 카드에서 2번·3번을 탭하면 state.reviewQueue에 등록/갱신
      · 같은 항목에서 1번을 탭하면 reviewQueue에서 자동 졸업(제거)
@@ -1255,7 +1458,7 @@
      ══════════════════════════════════════════════════════ */
   var RQ_MAX = 3;
   var RQ_UNIT = {
-    'class': '개념·인강', 'task': '숙달 과제', 'check': '오답·인출 점검',
+    'class': '개념·인강', 'task': '숙달 과제', 'check': '오답·인출 점검', 'recap': '주간 보충',
     'preview': '예습 5분(공략 준비)', 'wrap': '하루 마무리 10분', 'weekly': '주간 2번·3번 총복습'
   };
   function rqEscRe(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
@@ -1506,6 +1709,41 @@
     out.push(cur);
     return out.join('\r\n');
   }
+  /* v2.4 — 이월 항목이 들어갈 빈 시간(분) 칸 찾기 (원래 블록·고정·휴식과 겹치지 않게) */
+  function carrySlotsForWeek(week) {
+    var out = {};
+    DAY_KEYS.forEach(function (dk) {
+      var day = null;
+      week.days.forEach(function (d) { if (d.key === dk) day = d; });
+      if (!day) return;
+      var items = (week.carry || []).filter(function (c) { return c.status === 'pending' && c.day === dk; });
+      if (!items.length) return;
+      var segs = state.profile ? freeSegmentsForDay(state.profile, dk) : [];
+      var busy = day.blocks.filter(function (b) { return b.startMin != null && b.endMin != null; }).map(function (b) { return { s: b.startMin, e: b.endMin }; });
+      var placed = [];
+      items.forEach(function (c) {
+        var mins = Math.max(5, Number(c.minutes) || 30);
+        var free = segSub(segs, busy.concat(placed));
+        var pick = null;
+        free.forEach(function (g) { if (!pick && g.e - g.s >= mins) pick = { s: g.s, e: g.s + mins }; });
+        if (!pick) {
+          var best = null;
+          free.forEach(function (g) { if (g.e - g.s >= 10 && (!best || (g.e - g.s) > (best.e - best.s))) best = g; });
+          if (best) pick = { s: best.s, e: Math.min(best.e, best.s + mins) };
+        }
+        if (!pick) {
+          var mx = 0;
+          busy.concat(placed).forEach(function (b) { if (b.e > mx) mx = b.e; });
+          var s0 = Math.min(mx ? mx : 9 * 60, 1380);
+          pick = { s: s0, e: Math.min(s0 + mins, 1439) };
+          if (pick.e <= pick.s) pick.e = pick.s + 5;
+        }
+        placed.push(pick);
+        out[c.id] = { dayKey: dk, date: day.date, s: pick.s, e: pick.e };
+      });
+    });
+    return out;
+  }
   function buildICS(week) {
     var L = [
       'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Miraein Academy//Miraein 321 Learning Method//KO',
@@ -1520,6 +1758,7 @@
     week.days.forEach(function (day, di) {
       day.blocks.forEach(function (b) {
         if (b.startMin == null || b.endMin == null) return;
+        if (b.deferred) return;   /* v2.4 — 내일로 미룬 칸은 원래 날짜에서 빼고 이월 일정으로 넣는다 */
         var isBreak = b.kind === 'break';
         var summary = isBreak ? ('☕ 휴식 ' + Math.round(b.endMin - b.startMin) + '분')
           : (b.locked ? ('🔒 고정 · ' + String(b.title).replace(/^🔒\s*/, '')) : ('[' + (b.kind === 'preview' ? '공략 준비' : (b.phase || '일정')) + '] ' + b.title));
@@ -1546,6 +1785,29 @@
         }
         L.push('END:VEVENT');
       });
+    });
+    /* v2.4 — ↩ 이월 · 일요일 최종 해야 할 일을 캘린더에도 반영 */
+    var cslots = carrySlotsForWeek(week);
+    (week.carry || []).filter(function (c) { return c.status === 'pending'; }).forEach(function (c) {
+      var sl = cslots[c.id];
+      if (!sl) return;
+      var dayKo = DAY_KO[sl.dayKey];
+      var summary = '[↩ 이월] ' + (c.subject ? c.subject + ' · ' : '') + c.title;
+      var desc = '↩ 이월 — ' + DAY_KO[c.srcDay] + '요일에서 넘어온 ' + c.minutes + '분 학습입니다. 오늘 끝내면 완료!' + (c.day === 'sun' ? '\n일요일 · 최종 해야 할 일 (토요일까지 못 끝낸 것)' : '') + '\n— 미래인 321 학습법 ' + week.no + '주차 · ' + dayKo + '요일';
+      L.push('BEGIN:VEVENT');
+      L.push('UID:' + week.startDate + '-carry-' + c.id + '@miraein-weekly');
+      L.push('DTSTAMP:' + stamp);
+      L.push('DTSTART;TZID=Asia/Seoul:' + icsDateTime(sl.date, sl.s));
+      L.push('DTEND;TZID=Asia/Seoul:' + icsDateTime(sl.date, sl.e));
+      L.push('SUMMARY:' + icsEscape(summary));
+      L.push('DESCRIPTION:' + icsEscape(desc));
+      L.push('LOCATION:' + icsEscape('미래인독학재수학원'));
+      L.push('BEGIN:VALARM');
+      L.push('ACTION:DISPLAY');
+      L.push('DESCRIPTION:' + icsEscape(summary + ' 준비'));
+      L.push('TRIGGER:-PT10M');
+      L.push('END:VALARM');
+      L.push('END:VEVENT');
     });
     L.push('END:VCALENDAR');
     return L.map(foldIcsLine).join('\r\n') + '\r\n';
@@ -2192,7 +2454,70 @@
   /* ══════════════════════════════════════════════════════
      탭 2 — 주간 계획표 렌더
      ══════════════════════════════════════════════════════ */
-  function blockHTML(b) {
+  /* v2.4 — 시간·분량 수정 입력칸 · 이월 카드 · 일요일 최종 해야 할 일 카드 */
+  function blockEditBoxHTML(b) {
+    var mins = b.endMin - b.startMin;
+    return '<div class="edit-box" data-edit="' + esc(b.id) + '">' +
+      '<label class="edit-lab">시간(분) <input class="input edit-min" type="number" min="1" max="300" inputmode="numeric" value="' + mins + '" aria-label="시간 분 수정"></label>' +
+      '<button type="button" class="edit-apply" data-act="edit-apply" data-id="' + esc(b.id) + '">적용</button>' +
+      '<button type="button" class="edit-cancel" data-act="edit-cancel" data-id="' + esc(b.id) + '">취소</button>' +
+      '</div><p class="edit-hint">줄인 시간만큼은 다음 날 계획으로 자동 이월돼요.</p>';
+  }
+  function carryEditBoxHTML(c) {
+    return '<div class="edit-box" data-cedit="' + esc(c.id) + '">' +
+      '<label class="edit-lab">남은 시간(분) <input class="input edit-min" type="number" min="1" max="300" inputmode="numeric" value="' + c.minutes + '" aria-label="이월 시간 분 수정"></label>' +
+      '<button type="button" class="edit-apply" data-act="carry-edit-apply" data-cid="' + esc(c.id) + '">적용</button>' +
+      '<button type="button" class="edit-cancel" data-act="carry-edit-cancel" data-cid="' + esc(c.id) + '">취소</button>' +
+      '</div>';
+  }
+  function carryCardHTML(c) {
+    var open = !!openCarry[c.id];
+    var srcKo = DAY_KO[c.srcDay] || '';
+    var isFinal = c.day === 'sun';
+    var editOn = editCarryId === c.id;
+    var warn = c.editWarn ? '<p class="edit-warn" role="status">⚠️ ' + esc(c.editWarn) + ' <button type="button" class="undo-btn" data-act="carry-edit-undo" data-cid="' + esc(c.id) + '">되돌리기</button></p>' : '';
+    return '<li class="block block-carry' + (open ? ' open' : '') + '" data-carry="' + esc(c.id) + '">' +
+      '<button type="button" class="block-main" data-act="carry-toggle" data-cid="' + esc(c.id) + '" aria-expanded="' + open + '">' +
+        '<span class="ptag pt-carry">↩ 이월</span>' +
+        '<span class="b-time">+' + c.minutes + '분</span>' +
+        '<span class="b-text"><span class="b-title">' + esc(carryHead(c)) + '</span>' +
+        '<span class="b-sub">' + esc(srcKo + '요일 ' + (c.origMinutes || c.minutes) + '분짜리에서 넘어옴' + (isFinal ? ' · 일요일 최종' : ' · ' + DAY_KO[c.day] + '요일 계획에 반영')) + '</span></span>' +
+        '<span class="b-right"><span class="b-state b-carryst">이월</span>' +
+        '<svg class="b-caret" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+      '</button>' +
+      '<div class="block-panel"' + (open ? '' : ' hidden') + '>' +
+        '<p class="b-detail">' + esc(srcKo + '요일 계획 중 ' + (c.origMinutes || c.minutes) + '분을 오늘로 넘긴 것입니다.') + (isFinal ? ' <b>일요일은 최종 보충일이라 더 미룰 수 없어요.</b>' : ' 오늘 끝내면 <b>완료</b>, 또 못 하면 <b>오늘 못 함(내일로)</b>를 누르세요.') + '</p>' +
+        '<div class="b-actions">' +
+          '<button type="button" class="chk chk-done" data-act="carry-done" data-cid="' + esc(c.id) + '"><span class="ck">✓</span>완료</button>' +
+          (isFinal ? '' : '<button type="button" class="edit-btn defer-btn" data-act="carry-defer" data-cid="' + esc(c.id) + '">⏭ 오늘 못 함(내일로)</button>') +
+          '<button type="button" class="edit-btn time-btn" data-act="carry-edit-open" data-cid="' + esc(c.id) + '" aria-expanded="' + editOn + '">✎ 시간·분량 수정</button>' +
+        '</div>' + warn + (editOn ? carryEditBoxHTML(c) : '') +
+      '</div>' +
+    '</li>';
+  }
+  function finalCardHTML() {
+    var items = carryPending('sun');
+    var tot = items.reduce(function (a, c) { return a + (Number(c.minutes) || 0); }, 0);
+    var body;
+    if (!items.length) {
+      body = '<p class="final-empty">🎉 이번 주 이월 없음 — 월~토 계획을 다 지켰어요! 오늘은 <b>주간 복습</b>만 하면 돼요.</p>';
+    } else {
+      body = '<ul class="final-list">' + items.map(function (c) {
+        return '<li class="final-row" data-final-item="' + esc(c.id) + '">' +
+          '<span class="final-subj">' + esc(c.subject || '공부') + (c.area ? ' <em>' + esc(c.area) + '</em>' : '') + '</span>' +
+          '<span class="final-title">' + esc(carryFinalTitle(c)) + '</span>' +
+          '<span class="final-min">' + c.minutes + '분</span>' +
+          '<button type="button" class="final-done" data-act="carry-done" data-cid="' + esc(c.id) + '">완료</button>' +
+        '</li>';
+      }).join('') + '</ul>';
+    }
+    return '<li class="final-card" data-final="1">' +
+      '<div class="final-head"><strong>🔴 일요일 · 최종 해야 할 일</strong>' +
+      '<span class="final-total">' + (items.length ? (items.length + '건 · ' + tot + '분') : '0건') + '</span></div>' +
+      '<p class="final-guide">월~토에서 미루고 미뤄 여기까지 온 것만 모았어요. 끝내면 <b>완료</b>를 누르세요.</p>' + body + '</li>';
+  }
+
+  function blockHTML(b, day) {
     if (b.kind === 'break') {
       return '<li class="block block-break" data-block="' + b.id + '" data-break="1">' +
         '<div class="break-main">' +
@@ -2213,9 +2538,10 @@
     var phaseCls = 'pt-' + (b.phase || '버퍼');
     var badgeTxt = b.phase || '버퍼';
     if (b.kind === 'preview') { badgeTxt = '공략 준비'; phaseCls = 'pt-공략'; }
+    if (b.kind === 'recap') { badgeTxt = '보충'; phaseCls = 'pt-숙달'; }
     var isPhase = PHASES.indexOf(b.phase) >= 0;
     var stateCls = b.state ? ('st-' + b.state) : 'st-0';
-    var stateTxt = isPhase ? (b.state ? STATE_TXT[b.state] : '미표시') : (b.kind === 'buffer' ? '여유' : '계획');
+    var stateTxt = b.deferred ? ('↩ ' + (DAY_KO[b.deferTo] || '') + ' 이월') : (isPhase ? (b.state ? STATE_TXT[b.state] : '미표시') : (b.kind === 'buffer' ? '여유' : '계획'));
     var seg = '';
     if (isPhase) {
       seg = '<div class="state-seg" role="group" aria-label="1·2·3번 상태">' +
@@ -2224,7 +2550,22 @@
         }).join('') +
         '<button type="button" data-act="state" data-id="' + b.id + '" data-state="0" class="' + (b.state == null ? 'on' : '') + '" aria-pressed="' + (b.state == null) + '">미표시</button></div>';
     }
-    return '<li class="block' + (b.done ? ' done' : '') + (open ? ' open' : '') + '" data-block="' + b.id + '">' +
+    /* v2.4 — 매일 계획 수정: 완료 / 오늘 못 함(내일로 미루기) / 시간·분량 수정 (+ 노란 안내 1줄 · 되돌리기) */
+    var editOn = editBlockId === b.id;
+    var editRow = '';
+    if (isPhase) {
+      editRow += '<div class="b-edit-row">';
+      if (b.deferred) {
+        editRow += '<button type="button" class="edit-btn is-deferred" data-act="undefer" data-id="' + b.id + '">↩ ' + esc(DAY_KO[b.deferTo] || '') + '요일로 이월됨 · 오늘 하기</button>';
+      } else if (!(day && day.key === 'sun')) {
+        editRow += '<button type="button" class="edit-btn defer-btn" data-act="defer" data-id="' + b.id + '">⏭ 오늘 못 함(내일로)</button>';
+      }
+      if (!b.deferred) editRow += '<button type="button" class="edit-btn time-btn" data-act="edit-open" data-id="' + b.id + '" aria-expanded="' + editOn + '">✎ 시간·분량 수정</button>';
+      editRow += '</div>';
+    }
+    var warnHtml = b.editWarn ? '<p class="edit-warn" role="status">⚠️ ' + esc(b.editWarn) + ' <button type="button" class="undo-btn" data-act="edit-undo" data-id="' + b.id + '">되돌리기</button></p>' : '';
+    var editHtml = (editOn && isPhase && !b.deferred) ? blockEditBoxHTML(b) : '';
+    return '<li class="block' + (b.done ? ' done' : '') + (b.deferred ? ' deferred' : '') + (b.editWarn ? ' warn' : '') + (open ? ' open' : '') + '" data-block="' + b.id + '">' +
       '<button type="button" class="block-main" data-act="toggle" data-id="' + b.id + '" aria-expanded="' + open + '">' +
         '<span class="ptag ' + phaseCls + '">' + esc(badgeTxt) + '</span>' +
         '<span class="b-time">' + esc(b.time) + '</span>' +
@@ -2236,7 +2577,7 @@
         '<p class="b-detail">' + b.detail + '</p>' +
         '<div class="b-actions">' +
           '<button type="button" class="chk" data-act="done" data-id="' + b.id + '" aria-pressed="' + b.done + '"><span class="ck">✓</span>' + (b.done ? '완료됨' : '완료 체크') + '</button>' + seg +
-        '</div>' +
+        '</div>' + editRow + warnHtml + editHtml +
         '<p class="b-tip">' + (b.range ? esc(b.range) + ' · ' : '') + (b.subject ? esc(b.subject + (b.area ? ' · ' + b.area : '')) + ' · ' : '') + '1번 = 책 덮고 바로 나옴 · 2번 = 겨우 아는 것 · 3번 = 모르는 것</p>' +
       '</div>' +
     '</li>';
@@ -2246,22 +2587,29 @@
     var st = dayStat(day);
     var todayIso = isoDate(new Date());
     var isToday = day.date === todayIso;
-    var cls = 'day-card' + (isToday ? ' today' : '') + (day.key === 'sun' ? ' sunday' : '') + (day.off ? ' off' : '');
+    var isSun = day.key === 'sun';
+    var cls = 'day-card' + (isToday ? ' today' : '') + (isSun ? ' sunday' : '') + (day.off ? ' off' : '');
+    var carryHere = carryPending(day.key);
     /* 🔁 누적 5분 카드 — 매일 첫 학습 블록(고정 일정 제외) 바로 앞에 딱 1장, 학습 칸이 없는 날은 생략 */
     var rqDone = false;
-    var blocksInner = day.blocks.map(function (b) {
-      if (!rqDone && b.kind !== 'fixed') { rqDone = true; return rqCardHTML(day) + blockHTML(b); }
-      return blockHTML(b);
+    var blocksInner = '';
+    if (isSun) blocksInner += finalCardHTML();
+    blocksInner += carryHere.map(carryCardHTML).join('');
+    blocksInner += day.blocks.map(function (b) {
+      if (!rqDone && b.kind !== 'fixed') { rqDone = true; return rqCardHTML(day) + blockHTML(b, day); }
+      return blockHTML(b, day);
     }).join('');
+    var hasInner = day.blocks.length || carryHere.length || isSun;
     return '<article class="' + cls + '" data-day="' + day.key + '">' +
-      '<header class="day-head"><h3><span class="dow' + (day.key === 'sun' ? ' sun' : '') + '">' + day.ko + '</span>' +
+      '<header class="day-head"><h3><span class="dow' + (isSun ? ' sun' : '') + '">' + day.ko + '</span>' +
       '<span class="day-date">' + mdLabel(day.date) + ' ' + day.ko + '요일</span>' +
       (isToday ? '<span class="today-tag">오늘</span>' : '') +
       '<span class="day-span">' + esc(day.span || '') + '</span>' +
       (day.fixedN ? '<span class="day-fixed-tag">🔒 고정 ' + day.fixedN + '</span>' : '') +
       '</h3>' +
       '<span class="day-stat' + (st.total && st.done === st.total ? ' full' : '') + '">' + (st.total ? (st.done + '/' + st.total + ' 완료') : '학습 없음') + '</span></header>' +
-      '<ul class="blocks">' + (day.blocks.length ? blocksInner : '<li class="day-off">이 날은 배치된 학습 칸이 없습니다.</li>') + '</ul></article>';
+      (isSun ? '<div class="day-theme-bar">일요일 · 보충 &amp; 주간 복습 데이 <span>월~토에서 밀린 최종 할 일 + 주간 복습</span></div>' : '') +
+      '<ul class="blocks">' + (hasInner ? blocksInner : '<li class="day-off">이 날은 배치된 학습 칸이 없습니다.</li>') + '</ul></article>';
   }
 
   function headStripHTML(p) {
@@ -2371,7 +2719,7 @@
     var week = state.week, s = computeStats(week), p = state.profile, w = week.weights;
     $('planTitle').textContent = week.label + ' (' + shortRange(week.startDate) + ') · 미래인 321 학습법 주간 계획표';
     var modeTxt = week.mode === 'daily' ? '① 요일별 과목 집중형' : '② 매일 시간대별 멀티과목형(오전·오후·야간 3블록)';
-    $('planSub').textContent = p.name + ' · ' + rangeLabel(week.startDate) + ' — ' + modeTxt + ' · 2028 수능 기준(국어·수학 공통, 통합사회·통합과학 필수) · 점심 12:00~13:00 · 저녁 18:00~19:00 휴식은 비워 두고, 고정 일정(🔒)은 그대로 둔 채 빈 시간에만 배치합니다.';
+    $('planSub').textContent = p.name + ' · ' + rangeLabel(week.startDate) + ' — ' + modeTxt + ' · 2028 수능 기준(국어·수학 공통, 통합사회·통합과학 필수) · 점심 12:00~13:00 · 저녁 18:00~19:00 휴식은 비워 두고, 고정 일정(🔒)은 그대로 둔 채 월~토 빈 시간에만 배치합니다. 일요일은 보충 & 주간 복습 데이입니다.';
     var notice = $('planNotice');
     if (week.notice) { notice.hidden = false; notice.innerHTML = week.notice; } else { notice.hidden = true; notice.innerHTML = ''; }
     $('headStrip').innerHTML = headStripHTML(p);
@@ -2388,6 +2736,7 @@
       $('fill-' + key).style.width = pc + '%';
       $('val-' + key).innerHTML = '<b>' + pc + '%</b> · ' + bp.d + '/' + bp.t;
     });
+    var ct = carryTotals();
     $('planStats').innerHTML =
       '<span class="b-stat">완료 <b>' + s.done + '/' + s.total + '칸</b></span>' +
       '<span class="b-stat s1">1번 <b>' + s.states[1] + '</b></span>' +
@@ -2396,7 +2745,19 @@
       '<span class="b-stat">미표시 <b>' + s.none + '</b></span>' +
       '<span class="b-stat">하루 마무리 10분 <b>' + s.wrapDone + '/' + s.wrapTotal + '</b></span>' +
       '<span class="b-stat">일요일 총복습 <b>' + (s.weeklyDone ? '완료' : '전') + '</b></span>' +
+      (ct.n ? '<span class="b-stat b-carry">↩ 이월 남음 <b>' + ct.n + '건 · ' + ct.mins + '분</b></span>' : '<span class="b-stat b-carry ok">↩ 이월 없음</span>') +
       (s.fixed ? '<span class="b-stat">🔒 고정 일정 <b>' + s.fixed + '</b></span>' : '');
+    /* v2.4 — 상단 이월 배지(↩ 이월 남음) */
+    var cb = $('carryBanner');
+    if (cb) {
+      if (ct.n) {
+        var byDay = {};
+        carryPending().forEach(function (c) { byDay[c.day] = (byDay[c.day] || 0) + (Number(c.minutes) || 0); });
+        var parts = DAY_KEYS.filter(function (k) { return byDay[k]; }).map(function (k) { return (k === 'sun' ? '일요일 최종' : DAY_KO[k] + '요일') + ' ' + byDay[k] + '분'; });
+        cb.hidden = false;
+        cb.innerHTML = '<b>↩ 이월 남음</b> — ' + ct.n + '건 · ' + ct.mins + '분 (' + esc(parts.join(' · ')) + ') — 미룬 것은 다음 날 계획에 <b>↩ 이월</b>로 자동 반영돼요.';
+      } else { cb.hidden = true; cb.innerHTML = ''; }
+    }
     renderCapacity();
     renderWeakTrace();
     $('weekList').innerHTML = week.days.map(function (d) { return dayCardHTML(d, week); }).join('');
@@ -2514,6 +2875,20 @@
     if (!has) return;
     var week = state.week, s = computeStats(week), p = state.profile;
     $('reviewWeekLabel').textContent = week.no + '주차 · ' + shortRange(week.startDate) + ' · ' + week.label;
+    /* v2.4 — 탭 3 일요일 점검에도 ‘일요일 · 최종 해야 할 일’을 같은 요약으로 연동 */
+    var fCard = $('finalSummaryCard'), fList = $('finalSummaryList');
+    if (fCard && fList) {
+      var fitems = carryPending('sun');
+      var fall = carryPending();
+      var fmins = fitems.reduce(function (a, c) { return a + (Number(c.minutes) || 0); }, 0);
+      fCard.hidden = false;
+      fList.innerHTML = fitems.length
+        ? ('<p class="fs-lead">토요일까지 못 끝내고 <b>일요일 최종 해야 할 일</b>로 모인 것 — <b>' + fitems.length + '건 · ' + fmins + '분</b></p>' +
+          '<ul class="final-list">' + fitems.map(function (c) {
+            return '<li class="final-row" data-final-item="' + esc(c.id) + '"><span class="final-subj">' + esc(c.subject || '공부') + (c.area ? ' <em>' + esc(c.area) + '</em>' : '') + '</span><span class="final-title">' + esc(carryFinalTitle(c)) + '</span><span class="final-min">' + c.minutes + '분</span></li>';
+          }).join('') + '</ul>')
+        : ('<p class="final-empty">🎉 일요일 최종 해야 할 일 0건 — 월~토 계획을 모두 지켰어요! 오늘은 주간 복습만 하면 돼요.' + (fall.length ? ' (다른 날 이월 ' + fall.length + '건이 아직 남아 있어요)' : '') + '</p>');
+    }
     $('kpiGrid').innerHTML =
       '<div class="kpi"><small>전체 완료율</small><strong>' + pct(s.done, s.total) + '%</strong><span>' + s.done + '/' + s.total + '칸 완료</span></div>' +
       '<div class="kpi"><small>1번 · 2×2 자동화</small><strong>' + s.states[1] + '</strong><span>책 덮고 바로 나옴</span></div>' +
@@ -2606,6 +2981,7 @@
     state.preview = null;
     state.lastAdjust = null;
     openBlocks = {};
+    openCarry = {}; editBlockId = null; editCarryId = null;
     saveState();
     renderAll();
     activateTab(2);
@@ -2832,6 +3208,7 @@
       calmRoutine: false, notice: w.notice || ''
     });
     openBlocks = {};
+    openCarry = {}; editBlockId = null; editCarryId = null;
     saveState();
     renderAll();
     showToast(w.no + '주차 계획표를 다시 만들었습니다.');
@@ -2844,6 +3221,7 @@
     state = defaultState();
     draft = { books: [], lectures: [], areas: { '국어': [], '수학': [], '영어': [], '탐구1': [], '탐구2': [] }, fixed: [], subjectItems: { kor: [], math: [], eng: [], tam1: [], tam2: [] } };
     openBlocks = {};
+    openCarry = {}; editBlockId = null; editCarryId = null;
     fxSelDays = [];
     var form = $('diagForm');
     form.reset();
@@ -2964,7 +3342,7 @@
     $('weekList').addEventListener('click', function (e) {
       var el = e.target.closest('[data-act]');
       if (!el) return;
-      var act = el.getAttribute('data-act'), id = el.getAttribute('data-id');
+      var act = el.getAttribute('data-act'), id = el.getAttribute('data-id'), cid = el.getAttribute('data-cid');
       /* 🔁 누적 5분 카드 — [1번 졸업!] / [아직 2번] */
       if (act === 'rq-grad') {
         if (rqGradByKey(el.getAttribute('data-key'))) { saveState(); renderTab2(); }
@@ -2974,20 +3352,74 @@
         if (rqAgainByKey(el.getAttribute('data-key'))) { saveState(); renderTab2(); }
         return;
       }
+      /* v2.4 — ↩ 이월 카드 · 일요일 최종 해야 할 일 카드 동작 */
+      if (cid) {
+        if (act === 'carry-toggle') { if (openCarry[cid]) delete openCarry[cid]; else openCarry[cid] = true; renderTab2(); return; }
+        if (act === 'carry-done') { carryDone(cid); saveState(); renderTab2(); return; }
+        if (act === 'carry-defer') { carryDefer(cid); saveState(); renderTab2(); return; }
+        if (act === 'carry-edit-open') { editCarryId = (editCarryId === cid) ? null : cid; renderTab2(); return; }
+        if (act === 'carry-edit-cancel') { editCarryId = null; renderTab2(); return; }
+        if (act === 'carry-edit-apply') {
+          var cbox = document.querySelector('.block-carry[data-carry="' + cid + '"] .edit-min');
+          if (cbox) { applyCarryEdit(carryFind(cid), cbox.value); editCarryId = null; saveState(); renderTab2(); }
+          return;
+        }
+        if (act === 'carry-edit-undo') { undoCarryEdit(carryFind(cid)); saveState(); renderTab2(); return; }
+      }
       var b = findBlock(id);
       if (!b || b.kind === 'fixed') return;
+      var bday = findBlockDay(id);
       if (act === 'toggle') {
         if (openBlocks[id]) delete openBlocks[id]; else openBlocks[id] = true;
         renderTab2();
       } else if (act === 'done') {
         b.done = !b.done;
+        /* 이월된 항목을 ‘완료’하면 연결된 이월 배지·남은 분량도 즉시 해제 */
+        if (b.done && b.carryId) {
+          var cc = carryFind(b.carryId);
+          if (cc && cc.status === 'pending') { cc.status = 'done'; cc.doneAt = new Date().toISOString(); }
+        }
         saveState();
         renderTab2();
       } else if (act === 'state') {
         var st = Number(el.getAttribute('data-state'));
         b.state = st === 0 ? null : st;
         if (b.state && !b.done) b.done = true;
+        if (b.done && b.carryId) {
+          var cc2 = carryFind(b.carryId);
+          if (cc2 && cc2.status === 'pending') { cc2.status = 'done'; cc2.doneAt = new Date().toISOString(); }
+        }
         rqOnCardState(b, findBlockDay(id));   /* 2·3번 → 누적 큐 등록/갱신 · 1번 → 자동 졸업 */
+        saveState();
+        renderTab2();
+      } else if (act === 'defer') {
+        deferBlock(b, bday);
+        saveState();
+        renderTab2();
+      } else if (act === 'undefer') {
+        undeferBlock(b);
+        saveState();
+        renderTab2();
+      } else if (act === 'edit-open') {
+        editBlockId = (editBlockId === id) ? null : id;
+        if (editBlockId) openBlocks[id] = true;
+        renderTab2();
+      } else if (act === 'edit-cancel') {
+        editBlockId = null;
+        renderTab2();
+      } else if (act === 'edit-apply') {
+        var eb = document.querySelector('.block[data-block="' + id + '"] .edit-min');
+        if (eb) {
+          applyBlockEdit(b, bday, eb.value);
+          editBlockId = null;
+          var ew = b.editWarn ? ('⚠️ ' + b.editWarn) : '';
+          saveState();
+          renderTab2();
+          showToast(ew || ('✎ ' + carryShortTitle(b) + ' ' + (b.endMin - b.startMin) + '분으로 수정했어요.'));
+        }
+      } else if (act === 'edit-undo') {
+        undoBlockEdit(b);
+        editBlockId = null;
         saveState();
         renderTab2();
       }
@@ -3091,20 +3523,40 @@
     } else if (migrationInfo && migrationInfo.migrated) {
       saveState();
     }
+    /* v2.4 — v2.3까지 저장된 계획표(일요일에 신규 과목 과제가 있던 구조)는 체크한 칸이 없을 때만
+       ‘월~토 본계획 + 일요일 보충 & 주간 복습 데이’ 구조로 다시 만든다. 진행 기록이 있으면 그대로 둔다. */
+    var upgraded24 = false;
+    if (state.profile && state.week && !(Number(state.week.ver) >= 2.4) && !weekHasProgress(state.week)) {
+      var wv = state.week;
+      state.week = buildWeek(state, {
+        no: wv.no || 1, startDate: wv.startDate || upcomingMonday(new Date()),
+        weights: wv.weights || { '공략': 4, '숙달': 4, '유지': 2 }, goal: wv.goal || '기본',
+        blocked: '', calm: null, calmRoutine: false,
+        notice: 'v2.4 — 월~토 본계획 · 일요일은 <b>보충 & 주간 복습 데이</b> 구조로 계획표를 다시 만들었습니다. 미룬 항목은 다음 날 <b>↩ 이월</b>로 자동 반영됩니다.'
+      });
+      saveState();
+      upgraded24 = true;
+    } else if (state.week) {
+      if (!Array.isArray(state.week.carry)) state.week.carry = [];
+    }
     renderTab2();
     renderTab3();
     activateTab(1);
     if (migrationInfo && migrationInfo.rebuildWeek) showToast('2028 수능 기준으로 자동 변환했습니다 — 이번 주 계획표를 2028 기준으로 다시 만들었습니다.');
     else if (migrationInfo && migrationInfo.migrated) showToast('2028 수능 기준으로 자동 변환했습니다.');
+    else if (upgraded24) showToast('v2.4 — 일요일 보충 & 주간 복습 데이 구조로 계획표를 다시 만들었습니다.');
   }
 
   window.MiraeinPlanner = {
-    version: 'v2.3',
+    version: 'v2.4',
     snapshot: function () { return JSON.parse(JSON.stringify(state)); },
     capacity: function () { return (state.week && state.profile) ? computeCapacity(state.week, state.profile) : []; },
     weakTrace: function () { return weakTraceRows(); },
     reviewQueue: function () { return JSON.parse(JSON.stringify(state.reviewQueue || [])); },
-    reviewTop: function () { return rqTop().map(function (e) { return Object.assign({}, e); }); }
+    reviewTop: function () { return rqTop().map(function (e) { return Object.assign({}, e); }); },
+    carry: function () { return JSON.parse(JSON.stringify(state.week ? (state.week.carry || []) : [])); },
+    carryPending: function () { return JSON.parse(JSON.stringify(carryPending())); },
+    carryTotals: function () { return carryTotals(); }
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

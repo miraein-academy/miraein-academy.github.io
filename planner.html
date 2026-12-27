@@ -472,11 +472,13 @@
       <span class="lg"><i class="ptag pt-유지">유지</i> 1번→1번 가벼운 점검</span>
       <span class="lg"><b class="rq-lg-b">🔁 누적 5분</b> 매일 첫 칸 · 2번·3번 자동 복습 → 1번이면 졸업</span>
       <span class="lg"><i class="ptag pt-고정">🔒 고정</i> 학교·학원 등 고정 일정</span>
+      <span class="lg"><i class="ptag pt-carry">↩ 이월</i> 오늘 못 한 것 — 다음 날 자동 이월 · 일요일 ‘최종 해야 할 일’</span>
       <span class="lg"><span class="st-dot st-1">1</span> 1번 = 책 덮고 바로 나옴</span>
       <span class="lg"><span class="st-dot st-2">2</span> 2번 = 겨우 아는 것</span>
       <span class="lg"><span class="st-dot st-3">3</span> 3번 = 모르는 것</span>
     </div>
 
+    <div class="carry-banner" id="carryBanner" hidden></div>
     <div class="week-list" id="weekList"></div>
   </div>
 </section>
@@ -497,6 +499,11 @@
   </div>
 
   <div id="reviewBody" hidden>
+    <section class="card final-summary-card" id="finalSummaryCard" hidden aria-labelledby="finalSumTitle">
+      <h3 class="card-title" id="finalSumTitle">일요일 · 최종 해야 할 일 <span class="fs-tag">토요일까지 못 끝낸 것</span></h3>
+      <div id="finalSummaryList"></div>
+    </section>
+
     <section class="card" aria-labelledby="revStatsTitle">
       <h3 class="card-title" id="revStatsTitle">이번 주 집계 <span class="w-chip" style="background:#eef2fb;color:var(--navy);box-shadow:inset 0 0 0 1px #dbe3f2" id="reviewWeekLabel"></span></h3>
       <div class="kpi-grid" id="kpiGrid"></div>
