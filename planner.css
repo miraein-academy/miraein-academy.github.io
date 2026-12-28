@@ -1182,3 +1182,97 @@ select.grade-input option{background:#14244a;color:#fff}
   .gr-chip{padding:9px 13px;font-size:.82rem}
   .grade-head h2{font-size:1.25rem}
 }
+
+/* ══════════════════════════════════════════════════════
+   v4 — 계획표 제목 · 접이식 표준 단원 서랍 · 인강 테마 카드
+   ══════════════════════════════════════════════════════ */
+.cloud-title-field{margin-top:10px}
+
+/* ── 계획표 제목 배너 (2 · 내 계획표 상단 · 제목을 적었을 때만) ── */
+.plan-title-banner{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:12px 16px;border-radius:16px;color:#f8eccd;background:
+  radial-gradient(360px 120px at 100% 0%, rgba(224,187,108,.28), transparent 62%),
+  linear-gradient(135deg,#0a1428 0%,#14244a 58%,#1d3463 100%);
+  box-shadow:0 12px 26px rgba(10,20,40,.18),inset 0 0 0 1.5px rgba(224,187,108,.45)}
+.ptb-kicker{flex:none;font-size:.64rem;font-weight:800;letter-spacing:.1em;color:#d9b76a;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(224,187,108,.3)}
+.ptb-text{font-size:1.06rem;font-weight:800;letter-spacing:-.03em;color:#f8eccd;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:620px){
+  .plan-title-banner{padding:11px 13px;border-radius:14px;margin-bottom:12px}
+  .ptb-text{font-size:.98rem}
+}
+
+/* ── 접이식 `+ 단원 고르기 (선택)` 서랍 (기본 닫힘) ── */
+.unit-drawer{background:linear-gradient(180deg,#fffdf8 0%,#ffffff 66%);box-shadow:inset 0 0 0 1.5px rgba(184,138,40,.34),0 8px 20px rgba(20,36,74,.05);margin-bottom:16px}
+.unit-drawer > summary{font-size:.92rem;padding:14px 16px}
+.unit-drawer > summary .acc-sub{display:block;width:100%;padding-left:16px}
+.unit-body{padding:4px 16px 16px}
+.unit-step-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:10px 0 7px}
+.unit-step-no{flex:none;width:22px;height:22px;border-radius:7px;background:var(--gold-soft);color:#7a5a12;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800}
+.unit-step-t{font-size:.86rem;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.unit-step-hint{font-size:.72rem;font-weight:600;color:#7a849a}
+.unit-subj-chips{display:flex;flex-wrap:wrap;gap:6px}
+.u-subj{padding:9px 15px;border:0;border-radius:999px;background:#eef2f8;color:#3d4860;font-size:.84rem;font-weight:800;letter-spacing:-.01em;box-shadow:inset 0 0 0 1px #dbe3f2;transition:background .15s,color .15s}
+.u-subj:hover{background:#e3e9f4}
+.u-subj.on{background:linear-gradient(180deg,#1c3260,#14244a);color:#fff;box-shadow:0 6px 14px rgba(20,36,74,.22)}
+.unit-courses{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.u-course{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border:0;border-radius:11px;background:#fff;color:var(--navy);font-size:.8rem;font-weight:800;letter-spacing:-.01em;box-shadow:inset 0 0 0 1px #d7deea;line-height:1.25}
+.u-course small{flex:none;font-size:.6rem;font-weight:800;color:#7a5a12;background:var(--gold-soft);padding:2px 6px;border-radius:999px;line-height:1.3}
+.u-course:hover{background:#f2f5fa}
+.u-course.on{background:#fff8e8;box-shadow:inset 0 0 0 1.6px var(--gold)}
+.unit-chips{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+.u-unitblock{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;border-radius:12px;background:#f7f9fd;box-shadow:inset 0 0 0 1px #e6eaf3}
+.u-chip{padding:7px 12px;border:0;border-radius:999px;background:#fff;color:#2c3a55;font-size:.79rem;font-weight:700;line-height:1.3;letter-spacing:-.01em;text-align:left;box-shadow:inset 0 0 0 1px #d7deea}
+.u-chip:hover{background:#f0f4fb}
+.u-chip-unit{font-weight:800;background:#eef2fb;color:var(--navy);box-shadow:inset 0 0 0 1px #dbe3f2}
+.u-chip-sub{font-size:.75rem;font-weight:600;color:#4a5670}
+.u-chip.on{background:linear-gradient(180deg,#1c3260,#14244a);color:#fff;box-shadow:0 6px 14px rgba(20,36,74,.22)}
+.u-chip.on.u-chip-sub{background:linear-gradient(180deg,#2f4d86,#1c3260)}
+.u-cn{margin-left:2px;font-size:.68rem;color:#8a94a8;cursor:help}
+.u-chip.on .u-cn{color:#e0bb6c}
+.u-cn-note{margin:2px 0 0;font-size:.68rem;font-weight:600;color:#8a94a8;line-height:1.5}
+.unit-picked{margin-top:14px;padding:12px 14px;border-radius:14px;background:#fffaf0;box-shadow:inset 0 0 0 1px rgba(184,138,40,.28)}
+.unit-picked-title{margin:0 0 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;font-size:.84rem;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.unit-picked-title small{font-size:.68rem;font-weight:600;color:#8a94a8}
+.unit-picked-list{display:flex;flex-direction:column;gap:6px}
+.unit-picked-empty{margin:0;padding:4px 2px;font-size:.76rem;font-weight:600;color:#8a94a8}
+.up-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:11px;background:#fff;box-shadow:inset 0 0 0 1px #e6eaf3}
+.up-no,.uc-no{flex:none;width:22px;height:22px;border-radius:7px;background:#eef2fb;color:var(--navy);font-size:.68rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.up-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.up-tag{font-size:.65rem;font-weight:800;color:var(--gold-600);letter-spacing:.01em;line-height:1.35}
+.up-tag.theme{display:inline-flex;align-self:flex-start;padding:1px 7px;border-radius:999px;background:var(--gold-soft);color:#7a5a12;font-size:.6rem}
+.up-name{font-size:.82rem;font-weight:800;color:var(--navy);line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.up-btns,.uc-btns{flex:none;display:inline-flex;gap:4px}
+.up-btn,.uc-btn{width:30px;height:30px;padding:0;border:0;border-radius:9px;background:#eef2fb;color:var(--navy);font-size:.82rem;font-weight:800;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.up-btn:hover,.uc-btn:hover{background:#dbe3f2}
+.up-btn:disabled,.uc-btn:disabled{opacity:.32;cursor:default}
+.up-btn.up-del,.uc-btn.uc-del{background:#fae6e2;color:#8a3a2e}
+.up-btn.up-del:hover,.uc-btn.uc-del:hover{background:#f3d2cb}
+.unit-theme-add{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.unit-theme-link{padding:4px 2px;border:0;background:none;color:var(--navy-500);font-size:.8rem;font-weight:800;letter-spacing:-.01em;text-decoration:underline;text-underline-offset:3px}
+.unit-theme-link:hover{color:var(--gold-600)}
+.unit-theme-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;gap:10px;align-items:end;margin-top:10px;padding:12px;border-radius:13px;background:#f7f9fd;box-shadow:inset 0 0 0 1px var(--line)}
+.unit-theme-form .btn{height:46px;white-space:nowrap;padding:0 16px}
+
+/* ── 2 · 내 계획표 — 이번 주 단원 · 인강 테마 카드 ── */
+.units-card{background:linear-gradient(180deg,#fffdf8 0%,#ffffff 62%);box-shadow:inset 0 0 0 1.5px rgba(184,138,40,.3),0 10px 26px rgba(20,36,74,.05);padding:18px 20px}
+.units-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.units-card-head .card-title{margin:0}
+.uc-count{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:var(--gold-soft);color:#7a5a12;font-size:.68rem;font-weight:800}
+.uc-edit{padding:7px 11px;border:0;border-radius:999px;background:#eef2fb;color:var(--navy);font-size:.73rem;font-weight:800;letter-spacing:-.01em;box-shadow:inset 0 0 0 1px #dbe3f2}
+.uc-edit:hover{background:#dbe3f2}
+.uc-list{display:flex;flex-direction:column;gap:6px}
+.uc-item{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;background:#f7f9fd;box-shadow:inset 0 0 0 1px #e6eaf3}
+.uc-item.uc-theme{background:linear-gradient(180deg,#fffaf0,#fffdf8);box-shadow:inset 0 0 0 1px rgba(184,138,40,.3)}
+.uc-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.uc-tag{font-size:.63rem;font-weight:800;color:var(--gold-600);letter-spacing:.01em;line-height:1.35}
+.uc-tag.theme{display:inline-flex;align-self:flex-start;padding:1px 7px;border-radius:999px;background:var(--gold-soft);color:#7a5a12;font-size:.6rem}
+.uc-name{font-size:.88rem;font-weight:800;color:var(--navy);line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.uc-note{margin:9px 0 0;font-size:.7rem;font-weight:600;color:#8a94a8;line-height:1.55}
+@media(max-width:680px){
+  .unit-drawer > summary{font-size:.86rem;padding:12px 13px}
+  .unit-drawer > summary .acc-sub{padding-left:0}
+  .unit-body{padding:2px 12px 13px}
+  .unit-theme-form{grid-template-columns:minmax(0,1fr);gap:8px}
+  .unit-theme-form .btn{width:100%}
+  .units-card{padding:15px 14px}
+  .uc-name{font-size:.82rem}
+}

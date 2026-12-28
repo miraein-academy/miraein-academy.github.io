@@ -2,6 +2,7 @@
    미래인 321 학습법 주간 계획표 — planner.js (v2)
    · 서버 없음: 모든 데이터는 이 브라우저의 localStorage에만 저장
    · 기준: 미래인 이성희 원장 321 모델(1번·완전 자동화·2번·3번 / 공략·숙달·유지)
+   · v4: 계획표 제목(선택) · 접이식 `+ 단원 고르기 (선택)`(2022 개정 표준 단원 칩 · 기본 닫힘) · `+ 테마 직접 적기 (인강용)`
    · v3.1: 창 최상단 메인 탭 2개(🎥 설명 영상 · 📖 사용설명서) · 사용설명서 100% 인라인(오프라인) · 버튼 문구 ‘🎥 영상 · 설명서’ · 여유 칸 배지 ‘여유 칸’
    · v3: 교차검증 반영(멀티과목형 보강 T>=85·상위권 유지 점검·일요일 여유·원래 시간 복원·JSON 백업/복원·
          오늘만 보기·요일 이동·원탭 완료·영상 미니 플레이어·2028 국어 영역·무료 안내 정비)
@@ -16,6 +17,8 @@
 
   var STORAGE_KEY = 'miraein-weekly-planner-v1';
   var CATALOG = window.MIRAEIN_CATALOG || { books: [], lectures: [], notice: '' };
+  /* v4 — 2022 개정 표준 단원 목차 경량 번들(catalog-units-v4.js · 오프라인 포함) */
+  var UNITS_CATALOG = window.MIRAEIN_UNITS || { subjects: [], cnNote: '' };
   var DAYS = [
     { key: 'mon', ko: '월' }, { key: 'tue', ko: '화' }, { key: 'wed', ko: '수' },
     { key: 'thu', ko: '목' }, { key: 'fri', ko: '금' }, { key: 'sat', ko: '토' }, { key: 'sun', ko: '일' }
@@ -309,6 +312,9 @@
           s.profile.areas = s.profile.areas || {};
           s.profile.weeklyGoals = s.profile.weeklyGoals || {};
           s.profile.subjectItems = s.profile.subjectItems || {};
+          /* v4 — 계획표 제목 · 고른 표준 단원/인강 테마 (없으면 빈 값으로 보정) */
+          s.profile.title = String(s.profile.title || '').trim().slice(0, 40);
+          s.profile.units = unitSanitize(s.profile.units);
           /* v2.2 — 예전 저장본(curriculum 없음·'2027', 계열, 탐구 1·2, 선택 과목)을 여는 즉시 2028 기준으로 변환 */
           var profChanged = migrateProfile2028(s.profile);
           var queueBefore = s.reviewQueue.length;
@@ -2409,6 +2415,10 @@
     updateSchedSummary();
     syncGradeUI();
     cloudSyncFromProfile();   /* v3.2 — 위 이름·학년 칸과 동기화 */
+    /* v4 — 계획표 제목 · 고른 표준 단원/인강 테마 복원 */
+    selectedUnits = unitSanitize((p && p.units) || []);
+    renderUnitDrawer();
+    renderUnitsCard();
   }
 
   function collectProfile() {
@@ -2426,6 +2436,8 @@
       name: $('f-name').value.trim() || '학생',
       grade: $('f-grade').value,
       track: '',
+      title: planTitleValue(),
+      units: unitSanitize(selectedUnits),
       goal: $('f-goal').value.trim(),
       curriculum: '2028',
       hope: $('f-hope').value.trim(), gpa: $('f-gpa').value.trim(),
@@ -2565,6 +2577,10 @@
     cloudNotify('계획저장', true);
     if (!cloudStudentName()) showToast('학생 이름을 입력하면 학원 담당 선생님께 자동 연결돼요.');
     grSyncTop();   /* v3.3 — 성적 기록 카드의 이름·학년도 함께 동기화 */
+    /* v4 — 계획표를 만들었으면 접이식 단원 서랍은 다시 닫아 다음 화면을 심플하게 유지 */
+    var udr = $('unitDrawer'); if (udr) udr.open = false;
+    var tform = $('themeForm'); if (tform) tform.hidden = true;
+    var tbtn = $('btnThemeOpen'); if (tbtn) tbtn.setAttribute('aria-expanded', 'false');
   }
 
   /* ══════════════════════════════════════════════════════
@@ -2847,6 +2863,12 @@
     $('planBody').hidden = !has;
     if (!has) return;
     var week = state.week, s = computeStats(week), p = state.profile, w = week.weights;
+    /* v4 — 계획표 제목 배너(제목을 적었을 때만 표시) */
+    var ptb = $('planTitleBanner'), ptt = $('planTitleBannerText');
+    var ptitleTxt = String(p.title || '').trim();
+    if (ptb && ptt) {
+      if (ptitleTxt) { ptt.textContent = ptitleTxt; ptb.hidden = false; } else { ptt.textContent = ''; ptb.hidden = true; }
+    }
     $('planTitle').textContent = week.label + ' (' + shortRange(week.startDate) + ') · 미래인 321 학습법 주간 계획표';
     var modeTxt = week.mode === 'daily' ? '① 요일별 과목 집중형' : '② 매일 시간대별 멀티과목형(오전·오후·야간 3블록)';
     $('planSub').textContent = p.name + ' · ' + rangeLabel(week.startDate) + ' — ' + modeTxt + ' · 2028 수능 기준(국어·수학 공통, 통합사회·통합과학 필수) · 점심 12:00~13:00 · 저녁 18:00~19:00 휴식은 비워 두고, 고정 일정(🔒)은 그대로 둔 채 월~토 빈 시간에만 배치합니다. 일요일은 보충 & 주간 복습 데이입니다.';
@@ -2854,6 +2876,7 @@
     if (week.notice) { notice.hidden = false; notice.innerHTML = week.notice; } else { notice.hidden = true; notice.innerHTML = ''; }
     $('headStrip').innerHTML = headStripHTML(p);
     $('headStrip').hidden = !$('headStrip').innerHTML;
+    renderUnitsCard();   /* v4 — 이번 주 단원 · 인강 테마 카드 */
     $('balanceWeek').textContent = week.no + '주차 · ' + week.label + ' · ' + rangeLabel(week.startDate) + ' · ' + p.name + (p.grade ? ' (' + p.grade + ')' : '');
     $('weightsChips').innerHTML = '<span class="w-chip">균형 목표</span>' +
       '<span class="w-chip c-gong">공략 <b>' + w['공략'] + '</b></span>' +
@@ -3178,7 +3201,7 @@
     if (!m) return '진단과 계획표를 먼저 만들어 주세요.';
     var p = m.p, week = m.week, s = m.s, rv = m.rv, adj = m.adj, L = [];
     L.push('[미래인 321 학습법 상담 요약]');
-    L.push('학생: ' + p.name + (p.grade ? ' (' + p.grade + ')' : '') + (p.goal ? ' · 목표: ' + p.goal : ''));
+    L.push('학생: ' + p.name + (p.grade ? ' (' + p.grade + ')' : '') + (p.goal ? ' · 목표: ' + p.goal : '') + (p.title ? ' · 계획표 제목: ' + p.title : ''));
     var head = [];
     if (p.hope) head.push('희망 ' + p.hope);
     if (p.gpa) head.push('내신 ' + p.gpa);
@@ -3194,6 +3217,8 @@
       if (its.length) itemLines.push((SUBJ_ROWS[id].name) + ': ' + its.map(function (it) { return (it.kind === '인강' ? '인강 ' : '') + it.title + (it.vol ? ' ' + it.vol + (it.unit || '') : ''); }).join(' / '));
     });
     if (itemLines.length) L.push('과목별 교재·인강: ' + itemLines.join(' || '));
+    var uarrS = (selectedUnits && selectedUnits.length) ? selectedUnits : ((p && p.units) || []);
+    if (uarrS.length) L.push('이번 주 단원 · 테마: ' + uarrS.map(unitItemFullText).join(' / '));
     L.push('배치: ' + modeLabel(week.mode) + ' · ' + scheduleText(p.schedule, p.after22) + (p.fixed && p.fixed.length ? ' · 고정: ' + fixedSummary(p) : ''));
     L.push('생활: 집중 ' + p.focus + '분');
     L.push('성향: ' + (TYPE_RX[p.type] ? TYPE_RX[p.type].shortName + ' → ' + TYPE_RX[p.type].line : '미선택'));
@@ -3563,6 +3588,16 @@
     renderChips('books'); renderChips('lectures'); renderRx();
     updateSchedSummary();
     syncGradeUI();
+    /* v4 — 계획표 제목 · 단원/테마 · 서랍 상태 초기화 */
+    cloudWrite(K_PLAN_TITLE, null);
+    cloudWrite(K_UNITS_DRAFT, null);
+    selectedUnits = [];
+    unitView = { subjectId: '', courseId: '' };
+    var udr = $('unitDrawer'); if (udr) udr.open = false;
+    var tform = $('themeForm'); if (tform) tform.hidden = true;
+    var tbtn = $('btnThemeOpen'); if (tbtn) tbtn.setAttribute('aria-expanded', 'false');
+    renderUnitDrawer();
+    renderUnitsCard();
     cloudSyncFromProfile();
     var detAll = $('detAll'); if (detAll) detAll.open = false;
     $('diagError').hidden = true;
@@ -3891,6 +3926,7 @@
     renderFixedList();
     renderFxDayButtons();
     bindEvents();
+    unitsInit();   /* v4 — 계획표 제목 · 접이식 표준 단원 서랍 · 인강 테마 */
     if (state.profile) {
       fillFormFromProfile(state.profile);
     } else {
@@ -4061,6 +4097,9 @@
       if (goal) txt += ' → 주간목표 ' + goal + unit;
       parts.push(txt);
     });
+    /* v4 — 고른 표준 단원 · 인강 테마도 주간 계획 요약에 포함(시트에 표준 단원으로 모임) */
+    var uarr = (selectedUnits && selectedUnits.length) ? selectedUnits : ((p && p.units) || []);
+    if (uarr.length) parts.push('단원·테마: ' + uarr.map(unitItemFullText).join(' / '));
     var head = [];
     if (p.goal) head.push('목표: ' + p.goal);
     var out = parts.join(' | ');
@@ -4078,6 +4117,10 @@
     var cond = [];
     if (rv.cond) cond.push(String(rv.cond));
     if (rv.crisis) cond.push(String(rv.crisis));
+    /* v4 — 계획표 제목은 시트의 기존 ‘주간 계획 요약’ 칸 앞에 [제목] prefix로 합친다(헤더 유지) */
+    var planTxt = cloudPlanSummary();
+    var ttl = planTitleValue();
+    if (ttl) planTxt = '[' + ttl + ']' + (planTxt ? ' ' + planTxt : '');
     return {
       event: event,
       name: name,
@@ -4089,7 +4132,7 @@
       s3: String(st ? st.states[3] : 0),
       calm: (rv.calm != null && rv.calm !== '') ? String(rv.calm) : '',
       blocked: String(rv.blocked || ''),
-      plan: cloudPlanSummary(),
+      plan: planTxt,
       cond: cond.join(' / '),
       at: new Date().toISOString(),
       device: cloudDeviceId()
@@ -4225,6 +4268,7 @@
       else if (cn.value && !fn.value) fn.value = cn.value;
     }
     if (cg && fg) cg.value = cloudGradeOf(fg.value || (p && p.grade) || '');
+    planTitleSyncFromProfile();   /* v4 — 계획표 제목 칸도 함께 동기화 */
     cloudRenderBadge();
   }
 
@@ -4249,6 +4293,348 @@
     cloudSyncFromProfile();
     /* 다음 앱 실행 시: 오프라인 큐에 남은 최근 1건이 있으면 자동 재전송 */
     cloudFlushQueue();
+  }
+
+  /* ══════════════════════════════════════════════════════
+     v4 — 계획표 제목(선택) · 접이식 `+ 단원 고르기 (선택)` · `+ 테마 직접 적기 (인강용)`
+     · 기본은 숨기고, 원할 때만 펼치기 — v3.3의 10초 설정은 그대로
+     · 표준 단원은 catalog-units-v4.js(window.MIRAEIN_UNITS) 번들 — 외부 fetch 0(오프라인 100%)
+     · 선택 결과는 profile.title / profile.units 에 저장(localStorage · JSON 백업 · 시트 자동 전송 포함)
+     ══════════════════════════════════════════════════════ */
+  var K_PLAN_TITLE = 'miraein-planner-plan-title-v1';
+  var K_UNITS_DRAFT = 'miraein-planner-units-draft-v1';
+  var selectedUnits = [];
+  var unitView = { subjectId: '', courseId: '' };
+
+  function unitCatalogSubjects() {
+    return (UNITS_CATALOG && Array.isArray(UNITS_CATALOG.subjects)) ? UNITS_CATALOG.subjects : [];
+  }
+  function unitCnNote() {
+    return (UNITS_CATALOG && UNITS_CATALOG.cnNote) || '2028학년도 수능 시행기본계획 공고 시 최종 확인 필요';
+  }
+  function unitCatalogCounts() {
+    var subs = unitCatalogSubjects(), c = 0, u = 0, s = 0;
+    subs.forEach(function (sj) {
+      (sj.courses || []).forEach(function (co) {
+        c++;
+        (co.units || []).forEach(function (un) { u++; s += (un.subs || []).length; });
+      });
+    });
+    return { subjects: subs.length, courses: c, units: u, subunits: s };
+  }
+  function unitSubjectById(id) {
+    var subs = unitCatalogSubjects();
+    for (var i = 0; i < subs.length; i++) if (subs[i].id === id) return subs[i];
+    return null;
+  }
+  function unitFindUnit(unitId) {
+    if (!unitId) return null;
+    var subs = unitCatalogSubjects();
+    for (var i = 0; i < subs.length; i++) {
+      var courses = subs[i].courses || [];
+      for (var j = 0; j < courses.length; j++) {
+        var units = courses[j].units || [];
+        for (var k = 0; k < units.length; k++) {
+          if (units[k].id === unitId) return { subject: subs[i], course: courses[j], unit: units[k] };
+        }
+      }
+    }
+    return null;
+  }
+  function unitSanitize(list) {
+    if (!Array.isArray(list)) return [];
+    var out = [], seen = {};
+    list.forEach(function (it) {
+      if (!it || typeof it !== 'object') return;
+      if (it.kind === 'theme') {
+        var nm = String(it.name || '').trim().slice(0, 40);
+        if (!nm) return;
+        var linkId = String(it.linkId || ''), linkLabel = '', linkCourse = '', linkSubject = '';
+        if (linkId) {
+          var cu = unitFindUnit(linkId);
+          if (cu) { linkLabel = cu.unit.name; linkCourse = cu.course.name; linkSubject = cu.subject.name; }
+          else linkId = '';
+        }
+        out.push({
+          kind: 'theme', id: String(it.id || ('th-' + Math.random().toString(36).slice(2, 10))),
+          name: nm, linkId: linkId, linkLabel: linkLabel, linkCourse: linkCourse, linkSubject: linkSubject
+        });
+        return;
+      }
+      var f = unitFindUnit(String(it.unitId || ''));
+      if (!f) return;
+      var sub = String(it.sub || '');
+      if (sub && (f.unit.subs || []).indexOf(sub) < 0) sub = '';
+      var key = 'u|' + f.subject.id + '|' + f.course.id + '|' + f.unit.id + '|' + sub;
+      if (seen[key]) return;
+      seen[key] = 1;
+      out.push({
+        kind: 'unit', subjectId: f.subject.id, subject: f.subject.name,
+        courseId: f.course.id, course: f.course.name,
+        unitId: f.unit.id, unit: f.unit.name, sub: sub
+      });
+    });
+    return out;
+  }
+  function unitItemTag(it) {
+    if (it.kind === 'theme') return '인강 테마';
+    return it.subject + ' · ' + it.course;
+  }
+  function unitItemName(it) {
+    if (it.kind === 'theme') return '[' + it.name + ']' + (it.linkLabel ? ' · ' + it.linkLabel : '');
+    return it.sub ? (it.unit + ' › ' + it.sub) : it.unit;
+  }
+  function unitItemFullText(it) {
+    if (it.kind === 'theme') return '[' + it.name + ']' + (it.linkLabel ? ' · ' + it.linkLabel : '');
+    return it.subject + ' · ' + it.course + ' · ' + (it.sub ? (it.unit + ' › ' + it.sub) : it.unit);
+  }
+  function unitPickedIndex(courseId, unitId, sub) {
+    for (var i = 0; i < selectedUnits.length; i++) {
+      var it = selectedUnits[i];
+      if (it.kind === 'unit' && it.courseId === courseId && it.unitId === unitId && String(it.sub || '') === String(sub || '')) return i;
+    }
+    return -1;
+  }
+  function unitIsPicked(courseId, unitId, sub) {
+    return unitPickedIndex(courseId, unitId, sub) >= 0;
+  }
+
+  /* ── 계획표 제목 ── */
+  function planTitleValue() {
+    var el = $('cloud-plan-title');
+    var v = el ? String(el.value || '').trim() : '';
+    if (!v && state.profile && state.profile.title) v = String(state.profile.title).trim();
+    return v.slice(0, 40);
+  }
+  function planTitleSyncFromProfile() {
+    var el = $('cloud-plan-title');
+    if (!el) return;
+    var v = '';
+    if (state.profile) v = String(state.profile.title || '').trim();
+    else v = String(cloudRead(K_PLAN_TITLE) || '');
+    if (el.value !== v) el.value = v;
+  }
+  function onPlanTitleInput() {
+    var el = $('cloud-plan-title');
+    if (!el) return;
+    var v = String(el.value || '').trim().slice(0, 40);
+    cloudWrite(K_PLAN_TITLE, v || null);
+    if (state.profile) { state.profile.title = v; saveState(); }
+    cloudRenderBadge();
+  }
+
+  /* ── 선택한 단원 · 테마 저장 ── */
+  function unitPersist() {
+    if (state.profile) {
+      state.profile.units = unitSanitize(selectedUnits);
+      selectedUnits = state.profile.units.slice();
+      saveState();
+    }
+    cloudWrite(K_UNITS_DRAFT, selectedUnits.length ? JSON.stringify(selectedUnits) : null);
+    renderUnitDrawer();
+    renderUnitsCard();
+  }
+  function unitToggleChip(unitId, sub) {
+    var f = unitFindUnit(unitId);
+    if (!f) return;
+    sub = String(sub || '');
+    if (sub && (f.unit.subs || []).indexOf(sub) < 0) sub = '';
+    var idx = unitPickedIndex(f.course.id, f.unit.id, sub);
+    if (idx >= 0) selectedUnits.splice(idx, 1);
+    else selectedUnits.push({
+      kind: 'unit', subjectId: f.subject.id, subject: f.subject.name,
+      courseId: f.course.id, course: f.course.name,
+      unitId: f.unit.id, unit: f.unit.name, sub: sub
+    });
+    unitPersist();
+  }
+  function unitMove(idx, dir) {
+    var j = idx + dir;
+    if (idx < 0 || idx >= selectedUnits.length || j < 0 || j >= selectedUnits.length) return;
+    var t = selectedUnits[idx]; selectedUnits[idx] = selectedUnits[j]; selectedUnits[j] = t;
+    unitPersist();
+  }
+  function unitRemove(idx) {
+    if (idx < 0 || idx >= selectedUnits.length) return;
+    selectedUnits.splice(idx, 1);
+    unitPersist();
+  }
+  function unitAddTheme() {
+    var nameEl = $('theme-name'), linkEl = $('theme-link');
+    var nm = String((nameEl && nameEl.value) || '').trim().slice(0, 40);
+    if (!nm) { showToast('테마 이름을 적어 주세요. 예: 뉴런 Theme 04'); if (nameEl) nameEl.focus(); return false; }
+    var linkId = linkEl ? String(linkEl.value || '') : '';
+    var cu = linkId ? unitFindUnit(linkId) : null;
+    selectedUnits.push({
+      kind: 'theme', id: 'th-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+      name: nm,
+      linkId: cu ? cu.unit.id : '', linkLabel: cu ? cu.unit.name : '',
+      linkCourse: cu ? cu.course.name : '', linkSubject: cu ? cu.subject.name : ''
+    });
+    if (nameEl) nameEl.value = '';
+    unitPersist();
+    showToast('테마 ‘[' + nm + ']' + (cu ? ' · ' + cu.unit.name : '') + '’를 추가했어요.');
+    return true;
+  }
+
+  /* ── 그리기 ── */
+  function unitItemRowHTML(it, i, total, p) {
+    var isTheme = it.kind === 'theme';
+    var delCls = (p === 'up') ? 'up-del' : 'uc-del';
+    return '<li class="' + p + '-item' + (isTheme ? ' ' + p + '-theme' : '') + '" data-uidx="' + i + '">' +
+      '<span class="' + p + '-no">' + (i + 1) + '</span>' +
+      '<span class="' + p + '-main"><span class="' + p + '-tag' + (isTheme ? ' theme' : '') + '">' + esc(unitItemTag(it)) + '</span>' +
+      '<span class="' + p + '-name">' + esc(unitItemName(it)) + '</span></span>' +
+      '<span class="' + p + '-btns">' +
+        '<button type="button" class="' + p + '-btn" data-uact="up" data-uidx="' + i + '" aria-label="위로"' + (i === 0 ? ' disabled' : '') + '>↑</button>' +
+        '<button type="button" class="' + p + '-btn" data-uact="down" data-uidx="' + i + '" aria-label="아래로"' + (i === total - 1 ? ' disabled' : '') + '>↓</button>' +
+        '<button type="button" class="' + p + '-btn ' + delCls + '" data-uact="del" data-uidx="' + i + '" aria-label="삭제">✕</button>' +
+      '</span></li>';
+  }
+  function renderUnitPicked() {
+    var list = $('unitPickedList'), empty = $('unitPickedEmpty');
+    if (!list) return;
+    if (!selectedUnits.length) { list.innerHTML = ''; if (empty) empty.hidden = false; return; }
+    if (empty) empty.hidden = true;
+    list.innerHTML = selectedUnits.map(function (it, i) { return unitItemRowHTML(it, i, selectedUnits.length, 'up'); }).join('');
+  }
+  function renderUnitsCard() {
+    var card = $('unitsCard'), list = $('unitsCardList'), cnt = $('unitsCount');
+    if (!card || !list) return;
+    if (!selectedUnits.length) { card.hidden = true; list.innerHTML = ''; if (cnt) cnt.textContent = ''; return; }
+    card.hidden = false;
+    if (cnt) cnt.textContent = selectedUnits.length + '개';
+    list.innerHTML = selectedUnits.map(function (it, i) { return unitItemRowHTML(it, i, selectedUnits.length, 'uc'); }).join('');
+  }
+  function renderUnitDrawer() {
+    var subjHost = $('unitSubjChips'), courseHost = $('unitCourseChips'), chipHost = $('unitChipList');
+    if (!subjHost || !courseHost || !chipHost) return;
+    var subs = unitCatalogSubjects();
+    if (!subs.length) { chipHost.innerHTML = '<p class="u-cn-note">표준 단원 목록을 불러오지 못했어요.</p>'; return; }
+    var sj = unitSubjectById(unitView.subjectId) || subs[0];
+    unitView.subjectId = sj.id;
+    var co = null, courses = sj.courses || [];
+    for (var i = 0; i < courses.length; i++) if (courses[i].id === unitView.courseId) co = courses[i];
+    if (!co) co = courses[0] || null;
+    unitView.courseId = co ? co.id : '';
+
+    subjHost.innerHTML = subs.map(function (s) {
+      var on = s.id === sj.id;
+      return '<button type="button" class="u-subj' + (on ? ' on' : '') + '" data-usubj="' + esc(s.id) + '" aria-pressed="' + on + '">' + esc(s.name) + '</button>';
+    }).join('');
+
+    courseHost.innerHTML = courses.map(function (c) {
+      var on = !!(co && c.id === co.id);
+      var tag = c.exam ? '2028 수능' : (c.level || '공통');
+      return '<button type="button" class="u-course' + (on ? ' on' : '') + '" data-ucourse="' + esc(c.id) + '" aria-pressed="' + on + '">' + esc(c.name) + ' <small>' + esc(tag) + '</small></button>';
+    }).join('');
+
+    var cnNote = unitCnNote(), anyCn = false, html = '';
+    if (co) {
+      (co.units || []).forEach(function (u) {
+        var pu = unitIsPicked(co.id, u.id, '');
+        var tip = u.cn ? (' title="' + esc(cnNote) + '"') : '';
+        var mark = u.cn ? (' <span class="u-cn"' + tip + ' aria-label="확인 필요">ⓘ</span>') : '';
+        if (u.cn) anyCn = true;
+        html += '<div class="u-unitblock" data-unit="' + esc(u.id) + '">' +
+          '<button type="button" class="u-chip u-chip-unit' + (pu ? ' on' : '') + '" data-unit-chip="' + esc(u.id) + '" data-usub="" aria-pressed="' + pu + '"' + tip + '>' + esc(u.name) + mark + '</button>';
+        (u.subs || []).forEach(function (sub) {
+          var p = unitIsPicked(co.id, u.id, sub);
+          html += '<button type="button" class="u-chip u-chip-sub' + (p ? ' on' : '') + '" data-unit-chip="' + esc(u.id) + '" data-usub="' + esc(sub) + '" aria-pressed="' + p + '"' + tip + '>' + esc(sub) + (u.cn ? ' <span class="u-cn">ⓘ</span>' : '') + '</button>';
+        });
+        html += '</div>';
+      });
+    }
+    chipHost.innerHTML = (html || '<p class="u-cn-note">이 코스에는 표시할 단원이 없어요.</p>') +
+      (anyCn ? '<p class="u-cn-note">ⓘ 표시가 있는 단원은 2028학년도 수능 시행기본계획 공고 시 최종 확인 예정인 항목이에요.</p>' : '');
+
+    renderUnitPicked();
+  }
+  function unitFillThemeLink() {
+    var sel = $('theme-link');
+    if (!sel) return;
+    var cur = sel.value;
+    var html = '<option value="">선택 안 함</option>';
+    unitCatalogSubjects().forEach(function (s) {
+      html += '<optgroup label="' + esc(s.name) + '">';
+      (s.courses || []).forEach(function (c) {
+        (c.units || []).forEach(function (u) {
+          html += '<option value="' + esc(u.id) + '">' + esc(s.name + ' · ' + c.name + ' — ' + u.name) + '</option>';
+        });
+      });
+      html += '</optgroup>';
+    });
+    sel.innerHTML = html;
+    if (cur) sel.value = cur;
+  }
+  function bindUnits() {
+    var dr = $('unitDrawer');
+    if (dr) {
+      var body = dr.querySelector('.unit-body') || dr;
+      body.addEventListener('click', function (e) {
+        var el = e.target.closest ? e.target.closest('button') : null;
+        if (!el) return;
+        if (el.id === 'btnThemeOpen') {
+          var f = $('themeForm'); if (!f) return;
+          f.hidden = !f.hidden;
+          el.setAttribute('aria-expanded', String(!f.hidden));
+          if (!f.hidden) { var ni = $('theme-name'); if (ni) { try { ni.focus({ preventScroll: true }); } catch (err) { ni.focus(); } } }
+          return;
+        }
+        if (el.id === 'btnThemeAdd') { unitAddTheme(); return; }
+        if (el.getAttribute('data-usubj')) {
+          unitView.subjectId = el.getAttribute('data-usubj');
+          var sj = unitSubjectById(unitView.subjectId);
+          unitView.courseId = (sj && sj.courses && sj.courses[0]) ? sj.courses[0].id : '';
+          renderUnitDrawer();
+          return;
+        }
+        if (el.getAttribute('data-ucourse')) { unitView.courseId = el.getAttribute('data-ucourse'); renderUnitDrawer(); return; }
+        if (el.hasAttribute('data-unit-chip')) { unitToggleChip(el.getAttribute('data-unit-chip'), el.getAttribute('data-usub') || ''); return; }
+        var act = el.getAttribute('data-uact');
+        if (act) {
+          var idx = Number(el.getAttribute('data-uidx'));
+          if (act === 'up') unitMove(idx, -1);
+          else if (act === 'down') unitMove(idx, 1);
+          else if (act === 'del') unitRemove(idx);
+        }
+      });
+      var tn = $('theme-name');
+      if (tn) tn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); unitAddTheme(); } });
+    }
+    var cardList = $('unitsCardList');
+    if (cardList) cardList.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-uact]') : null;
+      if (!btn) return;
+      var idx = Number(btn.getAttribute('data-uidx'));
+      var act = btn.getAttribute('data-uact');
+      if (act === 'up') unitMove(idx, -1);
+      else if (act === 'down') unitMove(idx, 1);
+      else if (act === 'del') unitRemove(idx);
+    });
+    var editBtn = $('btnUnitsEdit');
+    if (editBtn) editBtn.addEventListener('click', function () {
+      activateTab(1);
+      var d = $('unitDrawer');
+      if (d) {
+        d.open = true;
+        setTimeout(function () { try { d.scrollIntoView({ block: 'start' }); } catch (e) { d.scrollIntoView(); } }, 60);
+      }
+    });
+    var cpt = $('cloud-plan-title');
+    if (cpt) cpt.addEventListener('input', onPlanTitleInput);
+  }
+  function unitsInit() {
+    if (state.profile && Array.isArray(state.profile.units)) selectedUnits = unitSanitize(state.profile.units);
+    else {
+      var raw = cloudRead(K_UNITS_DRAFT);
+      selectedUnits = [];
+      if (raw) { try { selectedUnits = unitSanitize(JSON.parse(raw)); } catch (e) { selectedUnits = []; } }
+    }
+    unitFillThemeLink();
+    bindUnits();
+    renderUnitDrawer();
+    renderUnitsCard();
   }
 
   /* ══════════════════════════════════════════════════════
@@ -4617,7 +5003,14 @@
   }
 
   window.MiraeinPlanner = {
-    version: 'v3.3',
+    version: 'v4.0',
+    title: planTitleValue,
+    units: {
+      catalog: function () { return { version: (UNITS_CATALOG && UNITS_CATALOG.version) || '', cnNote: unitCnNote(), counts: unitCatalogCounts() }; },
+      selected: function () { return JSON.parse(JSON.stringify(selectedUnits)); },
+      itemText: unitItemFullText,
+      addTheme: unitAddTheme
+    },
     grade: {
       formAction: GRADE.FORM_ACTION,
       entries: GRADE.ENTRIES,

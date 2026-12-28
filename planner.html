@@ -107,6 +107,7 @@
         <ol class="vg-list">
           <li><b>고1 · 고2 · 고3 · N수생</b> 중 내 학년을 누르면 학년에 맞는 시간표가 자동으로 채워집니다.</li>
           <li>과목별 <b>현재 등급 → 목표 등급</b>(2028 수능 기준 · 국어·수학·영어·통합사회·통합과학)을 고릅니다. 비워 두어도 괜찮습니다.</li>
+          <li>(선택) 맨 위 <b>계획표 제목</b>을 적거나 <b>+ 단원 고르기 (선택)</b>을 펼쳐 표준 단원·인강 테마를 골라 두면 <b>2 · 내 계획표</b>와 상담 요약에 그대로 표시됩니다. 비워 두어도 10초 만에 계획표가 만들어집니다.</li>
           <li>(선택) <b>세부 설정 열기</b>에서 <b>교재·인강·주간 목표량</b>을 과목 카드마다 한 번에 입력합니다. 국어 목표량은 <b>독서+문학 합산 지문 수</b>로 적습니다.</li>
           <li>맨 아래 <b>내 321 계획표 만들기</b>를 누르면 바로 <b>2 · 내 계획표</b> 탭이 열립니다.</li>
         </ol>
@@ -175,11 +176,56 @@
           </select>
         </div>
       </div>
+      <!-- v4 · 계획표 제목 (선택 입력) -->
+      <div class="field cloud-title-field">
+        <label for="cloud-plan-title">계획표 제목 <span class="sub">(선택)</span></label>
+        <input class="input" id="cloud-plan-title" type="text" maxlength="40" placeholder="예: 2027 겨울방학 1주차" autocomplete="off">
+      </div>
       <div class="cloud-row">
         <span class="cloud-badge on" id="cloudBadge" aria-live="polite">☁️ 저장됨</span>
       </div>
       <p class="cloud-privacy">입력한 기록은 성적 향상 조언(익명 통계 포함)에 사용됩니다</p>
     </section>
+
+    <!-- ── v4 · 접이식 `+ 단원 고르기 (선택)` 서랍 (기본 닫힘 — 원할 때만 펼치기) ── -->
+    <details class="acc acc-card unit-drawer" id="unitDrawer">
+      <summary>+ 단원 고르기 (선택) <span class="acc-sub">2022 개정 표준 단원 칩 · 인강 테마 직접 적기 — 안 골라도 계획표는 그대로 만들어져요</span></summary>
+      <div class="acc-body unit-body">
+        <div class="unit-step-row">
+          <span class="unit-step-no">1</span><strong class="unit-step-t">과목 · 코스</strong>
+          <span class="unit-step-hint">과목을 누르고, 그 과목에서 배우는 코스를 고르세요.</span>
+        </div>
+        <div class="unit-subj-chips" id="unitSubjChips" role="group" aria-label="과목 선택"></div>
+        <div class="unit-courses" id="unitCourseChips" role="group" aria-label="코스 선택"></div>
+
+        <div class="unit-step-row">
+          <span class="unit-step-no">2</span><strong class="unit-step-t">단원 · 소단원 칩</strong>
+          <span class="unit-step-hint">톡톡 누르면 아래 ‘내 단원 · 테마 순서’에 차례대로 담겨요.</span>
+        </div>
+        <div class="unit-chips" id="unitChipList"></div>
+
+        <div class="unit-picked">
+          <h4 class="unit-picked-title">내 단원 · 테마 순서 <small>↑ ↓ 로 순서를 바꿔요 · ‘2 · 내 계획표’에 그대로 표시</small></h4>
+          <ul class="unit-picked-list" id="unitPickedList"></ul>
+          <p class="unit-picked-empty" id="unitPickedEmpty">아직 고른 단원이 없어요. 위에서 칩을 눌러 보세요.</p>
+        </div>
+
+        <div class="unit-theme-add">
+          <button type="button" class="unit-theme-link" id="btnThemeOpen" aria-expanded="false" aria-controls="themeForm">+ 테마 직접 적기 (인강용)</button>
+          <div class="unit-theme-form" id="themeForm" hidden>
+            <div class="field">
+              <label for="theme-name">테마 이름 <span class="sub">(인강 강사님만의 제목 OK)</span></label>
+              <input class="input" id="theme-name" type="text" maxlength="40" placeholder="예: 뉴런 Theme 04" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="theme-link">연결할 표준 단원 <span class="sub">(선택)</span></label>
+              <select class="input" id="theme-link"><option value="">선택 안 함</option></select>
+            </div>
+            <button type="button" class="btn btn-navy btn-sm" id="btnThemeAdd">+ 테마 추가</button>
+          </div>
+        </div>
+      </div>
+    </details>
 
     <!-- ── 1단계 · 학년 · 배치 방식 ─────────────────────────── -->
     <fieldset class="card step-card" id="stepGrade">
@@ -512,6 +558,11 @@
 <!-- ══════════════ 탭 2 · 주간 계획표 ══════════════ -->
 <section class="panel" id="panel2" role="tabpanel" aria-labelledby="tabBtn2" hidden>
   <div class="panel-head">
+    <!-- v4 · 계획표 제목 배너 (제목을 적었을 때만 표시) -->
+    <div class="plan-title-banner" id="planTitleBanner" hidden>
+      <span class="ptb-kicker">계획표 제목</span>
+      <strong class="ptb-text" id="planTitleBannerText"></strong>
+    </div>
     <p class="kicker">STEP 2 · 나의 미래인 321 학습법 주간 계획표</p>
     <h2 id="planTitle">주간 계획표</h2>
     <p id="planSub">배치 방식에 따라 오전·오후·야간 블록 또는 요일별 과목에 맞춰 학습 카드가 자동 배치됩니다.</p>
@@ -528,6 +579,16 @@
     <p class="notice-bar" id="planNotice" hidden></p>
     <div class="rq-wrap" id="rqHost" hidden></div>
     <div class="head-strip" id="headStrip"></div>
+
+    <!-- v4 · 이번 주 단원 · 인강 테마 카드 (고른 항목이 있을 때만 표시) -->
+    <section class="card units-card" id="unitsCard" hidden aria-labelledby="unitsCardTitle">
+      <div class="units-card-head">
+        <h3 class="card-title" id="unitsCardTitle">이번 주 단원 · 인강 테마 <span class="uc-count" id="unitsCount"></span></h3>
+        <button type="button" class="uc-edit" id="btnUnitsEdit">+ 단원 고르기 (선택)</button>
+      </div>
+      <ol class="uc-list" id="unitsCardList"></ol>
+      <p class="uc-note">인강 진도 순서대로 <b>↑ ↓</b> 로 순서를 바꿀 수 있어요. 고른 표준 단원은 주간 계획 요약과 함께 학원으로 자동 전달됩니다.</p>
+    </section>
 
     <section class="balance-card" aria-label="공략·숙달·유지 진행률">
       <div class="balance-top">
@@ -878,6 +939,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="print-sheet" id="printSheet" aria-hidden="true"></div>
 
+<script src="catalog-units-v4.js"></script>
 <script src="catalog-sample.js"></script>
 <script src="planner.js"></script>
 </body>
