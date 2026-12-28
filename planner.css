@@ -1056,3 +1056,129 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:34px;backgrou
   .cloud-row{align-items:flex-start}
   .cloud-badge{font-size:.72rem}
 }
+
+/* ══════════════════════════════════════════════════════
+   v3.3 — 초간단 이름·학년 카드 + 📈 내 성적 변화 기록 (딥네이비 · 샴페인골드)
+   ══════════════════════════════════════════════════════ */
+.grid-2.cloud-fields{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}
+.vg-privacy{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:rgba(20,36,74,.05);color:#3d4860;font-size:.74rem;font-weight:700;line-height:1.5}
+
+/* ── 상단 진입 카드 — 딥네이비 · 샴페인골드 ── */
+.grade-entry-wrap{width:min(1140px,100% - 32px);margin:14px auto 0}
+.grade-entry{width:100%;display:flex;align-items:center;gap:14px;padding:15px 20px;border:0;border-radius:18px;text-align:left;color:#f7f2e4;background:
+  radial-gradient(420px 160px at 92% 0%, rgba(224,187,108,.30), transparent 62%),
+  linear-gradient(135deg,#0a1428 0%,#14244a 55%,#1d3463 100%);
+  box-shadow:0 14px 32px rgba(10,20,40,.22),inset 0 0 0 1.5px rgba(224,187,108,.45);
+  transition:transform .16s,box-shadow .16s}
+.grade-entry:hover{transform:translateY(-1px);box-shadow:0 18px 38px rgba(10,20,40,.28),inset 0 0 0 1.5px rgba(224,187,108,.65)}
+.grade-entry .ge-ico{flex:none;width:46px;height:46px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;font-size:1.35rem;background:linear-gradient(180deg,#f3e2b8,#c9a24a);box-shadow:0 6px 16px rgba(184,138,40,.35)}
+.grade-entry .ge-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.grade-entry .ge-text strong{font-size:1.06rem;font-weight:800;letter-spacing:-.03em;color:#f6e7c4}
+.grade-entry .ge-text small{font-size:.76rem;font-weight:600;color:#b9c6de;letter-spacing:-.01em}
+.grade-entry .ge-go{flex:none;display:inline-flex;align-items:center;gap:5px;padding:9px 14px;border-radius:999px;background:linear-gradient(180deg,#f0dcae,#c9a24a);color:#101c36;font-size:.82rem;font-weight:800;white-space:nowrap}
+.grade-entry .ge-go i{font-style:normal}
+.grade-fab{position:fixed;left:16px;bottom:18px;z-index:95;padding:13px 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#0a1428,#1c3260);color:#f3e2b8;font-weight:800;font-size:.88rem;letter-spacing:-.02em;box-shadow:0 14px 30px rgba(10,20,40,.32),inset 0 0 0 1.5px rgba(224,187,108,.6);line-height:1.2;white-space:nowrap}
+.grade-fab:hover{filter:brightness(1.08)}
+.grade-fab:focus-visible{outline:3px solid #b88a28;outline-offset:2px}
+@media(max-width:680px){
+  .grade-entry-wrap{width:calc(100% - 20px);margin-top:10px}
+  .grade-entry{gap:10px;padding:12px 13px;border-radius:16px}
+  .grade-entry .ge-ico{width:38px;height:38px;border-radius:12px;font-size:1.1rem}
+  .grade-entry .ge-text strong{font-size:.95rem}
+  .grade-entry .ge-text small{font-size:.68rem}
+  .grade-entry .ge-go{padding:8px 10px;font-size:.74rem}
+  .grade-fab{left:10px;bottom:12px;padding:12px 15px;font-size:.82rem}
+}
+
+/* ── 📈 성적 변화 기록 — 딥네이비·샴페인골드 30초 화면 ── */
+body.grade-open{overflow:hidden}
+.grade-modal{position:fixed;inset:0;z-index:200;display:flex;justify-content:center;align-items:flex-start;padding:24px 14px 40px;overflow-y:auto;-webkit-overflow-scrolling:touch;background:
+  radial-gradient(720px 380px at 85% 0%, rgba(184,138,40,.28), transparent 62%),
+  radial-gradient(620px 360px at 0% 100%, rgba(64,104,190,.30), transparent 64%),
+  linear-gradient(160deg,#070f20 0%,#0e1a36 46%,#14244a 100%)}
+.grade-sheet{position:relative;width:min(680px,100%);margin:auto;padding:26px 26px 30px;border-radius:26px;color:#f5efdf;background:linear-gradient(180deg,rgba(16,30,58,.92),rgba(8,17,36,.96));box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 0 0 1px rgba(224,187,108,.38),inset 0 1px 0 rgba(255,255,255,.08)}
+.grade-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid rgba(224,187,108,.22)}
+.grade-kicker{margin:0 0 6px;font-size:.68rem;font-weight:800;letter-spacing:.14em;color:#d9b76a}
+.grade-head h2{margin:0 0 4px;font-size:clamp(1.3rem,2.6vw,1.6rem);font-weight:800;letter-spacing:-.04em;color:#f8eccd;line-height:1.3}
+.grade-sub{margin:0;font-size:.8rem;font-weight:600;color:#aab8d2;line-height:1.55}
+.grade-sub b{color:#e6c171}
+.grade-close{flex:none;width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#f3e2b8;font-size:1.4rem;line-height:1;box-shadow:inset 0 0 0 1px rgba(224,187,108,.35)}
+.grade-close:hover{background:rgba(255,255,255,.15)}
+.grade-form{display:flex;flex-direction:column;gap:14px}
+.grade-row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grade-row2.tight{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:10px;margin-top:2px}
+.grade-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.grade-field > span{font-size:.74rem;font-weight:800;color:#c9b98e;letter-spacing:.01em}
+.grade-field > span em{font-style:normal;font-weight:700;color:#8fa0c0;font-size:.66rem;margin-left:4px}
+.grade-input{width:100%;height:46px;padding:0 13px;border-radius:12px;border:1px solid rgba(224,187,108,.32);background:rgba(255,255,255,.06);color:#f7f2e4;font-size:.94rem;font-weight:700;letter-spacing:-.01em;color-scheme:dark}
+.grade-input::placeholder{color:#7f8fb0;font-weight:600}
+.grade-input:focus{outline:none;border-color:#e0bb6c;box-shadow:0 0 0 3px rgba(224,187,108,.22);background:rgba(255,255,255,.09)}
+.grade-input.invalid{border-color:#e08a6c;box-shadow:0 0 0 3px rgba(224,120,90,.22)}
+select.grade-input{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23e0bb6c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+select.grade-input option{background:#14244a;color:#fff}
+.grade-chips{display:flex;flex-wrap:wrap;gap:8px}
+.gr-chip{padding:10px 16px;border:0;border-radius:999px;background:rgba(255,255,255,.06);color:#d9e2f3;font-size:.86rem;font-weight:800;letter-spacing:-.01em;box-shadow:inset 0 0 0 1px rgba(224,187,108,.28);transition:background .15s,box-shadow .15s}
+.gr-chip:hover{background:rgba(255,255,255,.11)}
+.gr-chip[aria-pressed="true"]{background:linear-gradient(180deg,#f0dcae,#c9a24a);color:#101c36;box-shadow:0 8px 18px rgba(184,138,40,.32)}
+.grade-type-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.gt-label{font-size:.74rem;font-weight:800;color:#c9b98e}
+.grade-type-chips{display:inline-flex;gap:6px;padding:4px;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(224,187,108,.25)}
+.gr-type{padding:8px 14px;border:0;border-radius:999px;background:transparent;color:#b9c6de;font-size:.82rem;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.gr-type small{font-size:.68rem;font-weight:700;opacity:.85;margin-left:2px}
+.gr-type[aria-pressed="true"]{background:linear-gradient(180deg,#f0dcae,#c9a24a);color:#101c36;box-shadow:0 6px 14px rgba(184,138,40,.3)}
+.grade-type-note{margin:-8px 0 0;font-size:.74rem;font-weight:600;color:#9fb0cf;line-height:1.5}
+.grade-type-note b{color:#e6c171}
+.grade-compare{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch}
+.grade-box{margin:0;padding:14px 14px 16px;border:0;border-radius:16px;background:rgba(255,255,255,.045);box-shadow:inset 0 0 0 1px rgba(224,187,108,.2);min-width:0}
+.grade-box legend{display:flex;align-items:center;gap:7px;padding:0 4px;font-size:.86rem;font-weight:800;color:#f3e2b8;letter-spacing:-.02em}
+.gb-tag{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.1);color:#cdd8ec;font-size:.66rem;font-weight:800}
+.gb-tag.gold{background:linear-gradient(180deg,#f0dcae,#c9a24a);color:#101c36}
+.grade-box .grade-field{gap:4px;margin-top:8px}
+.grade-box .grade-field > span{font-size:.68rem;color:#a9b8d2}
+.grade-arrow{align-self:center;font-size:1.25rem;color:#e0bb6c;font-weight:800}
+.grade-scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.gr-gbtn{height:36px;border:0;border-radius:9px;background:rgba(255,255,255,.06);color:#dbe4f4;font-size:.82rem;font-weight:800;box-shadow:inset 0 0 0 1px rgba(224,187,108,.22);padding:0}
+.gr-gbtn:hover{background:rgba(255,255,255,.12)}
+.gr-gbtn[aria-pressed="true"]{background:linear-gradient(180deg,#f0dcae,#c9a24a);color:#101c36;box-shadow:0 6px 14px rgba(184,138,40,.3)}
+.grade-preview{display:flex;align-items:center;justify-content:center;min-height:54px;padding:12px 16px;border-radius:16px;text-align:center;font-size:1.02rem;font-weight:800;letter-spacing:-.02em;line-height:1.4;transition:background .18s,color .18s}
+.grade-preview.idle{background:rgba(255,255,255,.045);color:#8fa0c0;font-size:.82rem;font-weight:700;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.grade-preview.up{background:linear-gradient(180deg,#f6e7bd,#d3ab57);color:#101c36;box-shadow:0 12px 26px rgba(184,138,40,.32),inset 0 1px 0 rgba(255,255,255,.55);font-size:1.16rem}
+.grade-preview.down{background:linear-gradient(180deg,rgba(224,170,110,.22),rgba(184,138,40,.12));color:#f6dfb4;box-shadow:inset 0 0 0 1px rgba(224,187,108,.45);font-size:.92rem}
+.grade-preview.same{background:rgba(255,255,255,.07);color:#dbe4f4;box-shadow:inset 0 0 0 1px rgba(224,187,108,.28);font-size:.86rem}
+.grade-notice{margin:0;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.05);color:#a9b8d2;font-size:.72rem;font-weight:600;line-height:1.5;text-align:center}
+.grade-error{margin:0;padding:9px 12px;border-radius:10px;background:rgba(224,120,90,.16);color:#ffd3c4;font-size:.78rem;font-weight:700;line-height:1.5}
+.grade-save{width:100%;height:54px;border:0;border-radius:15px;background:linear-gradient(180deg,#f3e2b8,#c9a24a 70%,#b88a28);color:#101c36;font-size:1.02rem;font-weight:800;letter-spacing:-.02em;box-shadow:0 14px 30px rgba(184,138,40,.35),inset 0 1px 0 rgba(255,255,255,.55);transition:transform .15s,filter .15s}
+.grade-save:hover{filter:brightness(1.03)}
+.grade-save:active{transform:translateY(1px)}
+.grade-save:disabled{opacity:.6;cursor:default}
+.grade-history{margin-top:22px;padding-top:18px;border-top:1px solid rgba(224,187,108,.22)}
+.grade-history h3{margin:0 0 10px;display:flex;align-items:baseline;gap:8px;font-size:.92rem;font-weight:800;color:#f3e2b8;letter-spacing:-.02em}
+.grade-history h3 small{font-size:.7rem;font-weight:700;color:#93a4c3}
+.grade-hist-list{display:flex;flex-direction:column;gap:9px}
+.gh-empty{margin:0;padding:14px;border-radius:12px;background:rgba(255,255,255,.04);color:#8fa0c0;font-size:.78rem;font-weight:600;text-align:center}
+.gh-card{padding:13px 14px;border-radius:14px;background:rgba(255,255,255,.055);box-shadow:inset 0 0 0 1px rgba(224,187,108,.24)}
+.gh-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:7px}
+.gh-subj{display:inline-flex;padding:3px 9px;border-radius:999px;background:linear-gradient(180deg,#f0dcae,#c9a24a);color:#101c36;font-size:.7rem;font-weight:800}
+.gh-type{display:inline-flex;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.09);color:#cdd8ec;font-size:.66rem;font-weight:800}
+.gh-date{margin-left:auto;font-size:.68rem;font-weight:700;color:#8fa0c0}
+.gh-flow{display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px;margin:0 0 7px;font-size:.8rem;font-weight:700;color:#dbe4f4;line-height:1.5}
+.gh-flow b{color:#f6e7c4;font-weight:800}
+.gh-flow i{font-style:normal;color:#e0bb6c}
+.gh-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.gh-delta{display:inline-flex;padding:4px 10px;border-radius:999px;font-size:.76rem;font-weight:800}
+.gh-delta.up{background:linear-gradient(180deg,#f0dcae,#c9a24a);color:#101c36}
+.gh-delta.down{background:rgba(224,170,110,.2);color:#f6dfb4;box-shadow:inset 0 0 0 1px rgba(224,187,108,.4)}
+.gh-delta.same{background:rgba(255,255,255,.08);color:#dbe4f4}
+.gh-meta{font-size:.7rem;font-weight:600;color:#93a4c3}
+.gh-pending{color:#f0c987;font-weight:800;font-size:.68rem}
+@media(max-width:620px){
+  .grade-modal{padding:0;align-items:stretch}
+  .grade-sheet{width:100%;min-height:100%;margin:0;border-radius:0;padding:18px 16px 34px;box-shadow:none}
+  .grade-row2{grid-template-columns:minmax(0,1fr);gap:12px}
+  .grade-row2.tight{grid-template-columns:minmax(0,1fr);gap:12px}
+  .grade-compare{grid-template-columns:minmax(0,1fr);gap:8px}
+  .grade-arrow{justify-self:center;transform:rotate(90deg);line-height:1}
+  .grade-chips{gap:6px}
+  .gr-chip{padding:9px 13px;font-size:.82rem}
+  .grade-head h2{font-size:1.25rem}
+}

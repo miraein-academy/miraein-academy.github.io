@@ -24,7 +24,7 @@
         <small>자기주도학습관리 · 미래인 321 학습법</small>
       </div>
     </div>
-    <span class="cloud-topbadge on" id="cloudTopBadge" aria-live="polite" title="학원 자동 연결 상태">☁️ 학원 연결됨 · 아직 전송 전</span>
+    <span class="cloud-topbadge on" id="cloudTopBadge" aria-live="polite" title="학원 자동 연결 상태">☁️ 저장됨</span>
     <a class="phone" href="tel:010-2506-9391" aria-label="상담 전화 010-2506-9391"><span class="ph-prefix">상담 </span>010-2506-9391</a>
   </div>
 </header>
@@ -54,8 +54,18 @@
   </div>
 </nav>
 
+<!-- ══════════════ v3.3 · 📈 내 성적 변화 기록 진입 카드 (딥네이비·샴페인골드 · 30초) ══════════════ -->
+<div class="grade-entry-wrap">
+  <button type="button" class="grade-entry js-grade-open" id="btnGradeEntry" aria-haspopup="dialog" aria-controls="gradeModal">
+    <span class="ge-ico" aria-hidden="true">📈</span>
+    <span class="ge-text"><strong>내 성적 변화 기록</strong><small>시험 본 뒤 30초면 끝 — 점수·등급만 톡톡</small></span>
+    <span class="ge-go">기록하기 <i aria-hidden="true">→</i></span>
+  </button>
+</div>
+
 <!-- ══════════════ 🎥 321 설명 영상 · 📖 사용설명서 — 고정 플로팅 버튼 + 미니 창 (영상 iframe은 누를 때만 지연 로드 · 사용설명서는 100% 인라인·오프라인) ══════════════ -->
 <button type="button" class="video-fab js-video-open" id="btnVideoFab" aria-controls="videoPlayer" aria-expanded="false">🎥 영상 · 설명서</button>
+<button type="button" class="grade-fab js-grade-open" id="btnGradeFab" aria-haspopup="dialog" aria-controls="gradeModal" aria-label="내 성적 변화 기록 열기">📈 성적 기록</button>
 <div class="video-player" id="videoPlayer" role="dialog" aria-modal="false" aria-label="321 설명 영상 · 사용설명서" hidden>
   <div class="vp-head">
     <strong id="vpTitle">🎥 321 설명 영상</strong>
@@ -117,16 +127,18 @@
           <li><b>일요일 · 최종 해야 할 일</b>을 먼저 끝냅니다. 토요일까지 못 끝낸 것이 여기 모입니다.</li>
           <li><b>필수 2칸</b>(<b>평정심</b> · <b>가장 막힌 단원</b>)만 적어도 <b>다음 주 계획표 자동 생성 →</b>을 누를 수 있습니다.</li>
           <li><b>📤 상담 요약 공유 (카톡·문자)</b>로 보내고, <b>인쇄 (상담용 A4 점검표)</b>로 뽑습니다.</li>
+          <li>시험을 본 뒤에는 <b>📈 내 성적 변화 기록</b>에서 점수·등급만 적으면 <b>30초</b> 만에 기록됩니다.</li>
         </ol>
       </section>
       <section class="vg-sec vg-safe">
         <h3>🔒 데이터 안전 · 학원 자동 연결</h3>
-        <p>계획표는 <b>이 기기에</b> 저장되고, 학생 이름·학년·완료율·321 개수·점검 내용은 <b>학원 자동 연결</b>(1 · 3단계 설정 맨 위, 기본 ON)로 미래인독학재수학원 원장님께 전달됩니다.</p>
+        <p>계획표는 <b>이 기기에</b> 저장되고, 학생 이름·학년·완료율·321 개수·점검 내용은 <b>학원 자동 연결</b>로 미래인독학재수학원 원장님께 전달됩니다.</p>
         <ul class="vg-list">
-          <li>원치 않으면 <b>자동 전송</b>을 끄면 이 기기에서는 아무것도 보내지 않습니다.</li>
+          <li>시험을 본 뒤 <b>📈 내 성적 변화 기록</b>에 점수·등급을 적으면 저장과 함께 학원으로 자동 전달됩니다. (고등학생 내신은 5등급제, 모의고사·수능은 9등급제)</li>
           <li>매주 1번 <b>내 데이터 백업 (.json)</b>을 눌러 백업 파일을 받아 둡니다.</li>
           <li>기기를 옮길 땐 새 기기에서 <b>백업 불러오기</b>로 그대로 되돌립니다.</li>
         </ul>
+        <p class="vg-privacy">입력한 기록은 성적 향상 조언(익명 통계 포함)에 사용됩니다</p>
       </section>
       <p class="vg-tip">💡 <b>작은 팁</b> — 인터넷이 없을 때 <b>🎥 설명 영상</b> 탭은 “인터넷 연결 시 재생됩니다”만 뜨고, <b>계획표와 이 사용설명서는 인터넷 없이도 100%</b> 그대로 작동해요.</p>
       <p class="vg-foot">미래인독학재수학원 · 자기주도학습관리 · 상담 010-2506-9391</p>
@@ -144,11 +156,10 @@
   </div>
 
   <form id="diagForm" novalidate>
-    <!-- ── v3.2 · 학생 이름·학년 + 학원 실시간 자동 연결 (맨 위 고정) ── -->
+    <!-- ── v3.3 · 학생 이름·학년 (초간단 · 항상 자동 저장) ── -->
     <section class="card step-card cloud-card" id="stepCloud" aria-labelledby="cloudTitle">
-      <h3 class="cloud-title" id="cloudTitle"><span class="step-no">☁️</span>학생 이름 · 학원 자동 연결</h3>
-      <p class="hint">이름과 학년을 적어 두면 계획을 저장하거나 체크할 때 진행상황이 <b>학원으로 자동 전달</b>돼요.</p>
-      <div class="grid-2">
+      <h3 class="cloud-title" id="cloudTitle"><span class="step-no">☁️</span>학생 이름 · 학년</h3>
+      <div class="grid-2 cloud-fields">
         <div class="field">
           <label for="cloud-name">학생 이름</label>
           <input class="input" id="cloud-name" type="text" maxlength="20" placeholder="예: 채민" autocomplete="off">
@@ -164,13 +175,10 @@
           </select>
         </div>
       </div>
-      <p class="cloud-guide" id="cloudGuide">이름을 입력하면 학원 담당 선생님께 자동 연결돼요.</p>
       <div class="cloud-row">
-        <span class="cloud-badge on" id="cloudBadge" aria-live="polite">☁️ 학원 연결됨 · 아직 전송 전</span>
-        <button type="button" class="btn btn-line btn-sm" id="btnCloudSend">☁️ 지금 바로 학원 전송</button>
+        <span class="cloud-badge on" id="cloudBadge" aria-live="polite">☁️ 저장됨</span>
       </div>
-      <label class="cloud-toggle" for="cloudAuto"><input type="checkbox" id="cloudAuto" checked> <span id="cloudAutoText"><b>자동 전송 ON</b></span> <span class="sub">— 끄면 이 기기에서는 아무것도 보내지 않아요.</span></label>
-      <p class="cloud-privacy">입력한 이름·학년·완료율·321 개수는 학습 관리 목적으로 미래인독학재수학원 원장님께 전달됩니다.</p>
+      <p class="cloud-privacy">입력한 기록은 성적 향상 조언(익명 통계 포함)에 사용됩니다</p>
     </section>
 
     <!-- ── 1단계 · 학년 · 배치 방식 ─────────────────────────── -->
@@ -752,7 +760,7 @@
             <span>자기주도학습관리 · 고등부 국·수·영 · 대입 논술</span>
           </div>
         </div>
-        <p>‘미래인 321 학습법(3번→2번→1번 · 공략·숙달·유지)’ 주간 계획표 도구입니다. 입력한 내용은 이 브라우저에 저장되고, 학생 이름·학년·진행상황은 학원 자동 연결(기본 ON · 끄기 가능)로 미래인독학재수학원 원장님께 전달됩니다.</p>
+        <p>‘미래인 321 학습법(3번→2번→1번 · 공략·숙달·유지)’ 주간 계획표 도구입니다. 입력한 내용은 이 브라우저에 저장되고, 학생 이름·학년·진행상황은 학원 자동 연결로 미래인독학재수학원 원장님께 전달됩니다. 입력한 기록은 성적 향상 조언(익명 통계 포함)에 사용됩니다.</p>
       </div>
       <div>
         <h4>상담 · 오시는 길</h4>
@@ -771,10 +779,101 @@
     </div>
     <div class="footer-bottom">
       <p>미래인독학재수학원 · 자기주도학습관리 · 상담 010-2506-9391</p>
-      <p>무료 학습 도구 · 이 기기에 저장 · 학원 자동 연결(끄기 가능) · 브라우저 기록 삭제 시 초기화될 수 있어요</p>
+      <p>무료 학습 도구 · 이 기기에 저장 · 학원 자동 연결 · 브라우저 기록 삭제 시 초기화될 수 있어요</p>
     </div>
   </div>
 </footer>
+
+<!-- ══════════════ v3.3 · 📈 내 성적 변화 기록 — 딥네이비·샴페인골드 30초 입력 화면 ══════════════ -->
+<div class="grade-modal" id="gradeModal" role="dialog" aria-modal="true" aria-labelledby="gradeModalTitle" hidden>
+  <div class="grade-sheet" role="document">
+    <div class="grade-head">
+      <div class="grade-head-text">
+        <p class="grade-kicker">MIRAEIN 321 · SCORE LOG</p>
+        <h2 id="gradeModalTitle">📈 내 성적 변화 기록</h2>
+        <p class="grade-sub">예전 시험과 이번 시험을 고르면 <b>30초</b>면 끝나요.</p>
+      </div>
+      <button type="button" class="grade-close" id="gradeClose" aria-label="닫기">×</button>
+    </div>
+
+    <form class="grade-form" id="gradeForm" novalidate>
+      <div class="grade-row2">
+        <label class="grade-field"><span>학생 이름</span><input class="grade-input" id="gr-name" type="text" maxlength="20" placeholder="예: 채민" autocomplete="off"></label>
+        <label class="grade-field"><span>학년</span>
+          <select class="grade-input" id="gr-grade">
+            <option value="">선택</option>
+            <option value="고1">고1</option>
+            <option value="고2">고2</option>
+            <option value="고3">고3</option>
+            <option value="N수생">N수생</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grade-field">
+        <span>과목 <em>탭 1번</em></span>
+        <div class="grade-chips" id="gr-subjects" role="group" aria-label="과목 선택">
+          <button type="button" class="gr-chip" data-subject="국어" aria-pressed="false">국어</button>
+          <button type="button" class="gr-chip" data-subject="수학" aria-pressed="false">수학</button>
+          <button type="button" class="gr-chip" data-subject="영어" aria-pressed="false">영어</button>
+          <button type="button" class="gr-chip" data-subject="탐구" aria-pressed="false">탐구</button>
+          <button type="button" class="gr-chip" data-subject="논술" aria-pressed="false">논술</button>
+          <button type="button" class="gr-chip" data-subject="전과목 평균" aria-pressed="false">전과목 평균</button>
+        </div>
+      </div>
+
+      <div class="grade-type-row" id="grTypeRow">
+        <span class="gt-label">시험 유형</span>
+        <div class="grade-type-chips" id="grTypeChips" role="group" aria-label="시험 유형 선택">
+          <button type="button" class="gr-type" data-type="내신" aria-pressed="true">내신 <small>5등급제</small></button>
+          <button type="button" class="gr-type" data-type="모의고사" aria-pressed="false">모의고사 <small>9등급제</small></button>
+        </div>
+      </div>
+      <p class="grade-type-note" id="grTypeNote">고등학생 내신은 <b>5등급제</b>(1~5등급)예요.</p>
+
+      <div class="grade-compare">
+        <fieldset class="grade-box">
+          <legend><span class="gb-tag">예전</span> 성적</legend>
+          <label class="grade-field"><span>시험 이름</span><input class="grade-input" id="gr-prev-exam" type="text" maxlength="40" placeholder="예: 2026 2학기 중간고사"></label>
+          <div class="grade-row2 tight">
+            <label class="grade-field"><span>점수</span><input class="grade-input" id="gr-prev-score" type="number" inputmode="numeric" min="0" max="100" placeholder="예: 68"></label>
+            <div class="grade-field"><span>등급 <em id="gr-grade-scheme-1">5등급제</em></span>
+              <div class="grade-scale" id="gr-prev-grade" role="group" aria-label="예전 등급"></div>
+            </div>
+          </div>
+        </fieldset>
+        <span class="grade-arrow" aria-hidden="true">→</span>
+        <fieldset class="grade-box">
+          <legend><span class="gb-tag gold">이번</span> 성적</legend>
+          <label class="grade-field"><span>시험 이름</span><input class="grade-input" id="gr-cur-exam" type="text" maxlength="40" placeholder="예: 2026 2학기 기말고사"></label>
+          <div class="grade-row2 tight">
+            <label class="grade-field"><span>점수</span><input class="grade-input" id="gr-cur-score" type="number" inputmode="numeric" min="0" max="100" placeholder="예: 82"></label>
+            <div class="grade-field"><span>등급 <em id="gr-grade-scheme-2">5등급제</em></span>
+              <div class="grade-scale" id="gr-cur-grade" role="group" aria-label="이번 등급"></div>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="grade-preview idle" id="grPreview" aria-live="polite">점수·등급을 입력하면 변화가 바로 보여요</div>
+
+      <div class="grade-row2">
+        <label class="grade-field"><span>321 계획표 진행 주차</span><input class="grade-input" id="gr-week" type="text" maxlength="20" placeholder="예: 4주차"></label>
+        <label class="grade-field"><span>한 줄 소감 또는 막혔던 점 <em>선택</em></span><input class="grade-input" id="gr-note" type="text" maxlength="120" placeholder="예: 실수 줄이기 / 미적분에서 막혔어요"></label>
+      </div>
+
+      <p class="grade-notice">입력한 기록은 성적 향상 조언(익명 통계 포함)에 사용됩니다</p>
+      <p class="grade-error" id="grError" role="alert" hidden></p>
+
+      <button type="submit" class="grade-save" id="btnGradeSave"><span>✨ 기록 저장하기</span></button>
+    </form>
+
+    <section class="grade-history" aria-labelledby="grHistTitle">
+      <h3 id="grHistTitle">내가 남긴 성적 변화 <small id="grHistCount"></small></h3>
+      <div class="grade-hist-list" id="grHistory"></div>
+    </section>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="print-sheet" id="printSheet" aria-hidden="true"></div>
