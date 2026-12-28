@@ -24,6 +24,7 @@
         <small>자기주도학습관리 · 미래인 321 학습법</small>
       </div>
     </div>
+    <span class="cloud-topbadge on" id="cloudTopBadge" aria-live="polite" title="학원 자동 연결 상태">☁️ 학원 연결됨 · 아직 전송 전</span>
     <a class="phone" href="tel:010-2506-9391" aria-label="상담 전화 010-2506-9391"><span class="ph-prefix">상담 </span>010-2506-9391</a>
   </div>
 </header>
@@ -119,9 +120,10 @@
         </ol>
       </section>
       <section class="vg-sec vg-safe">
-        <h3>🔒 데이터 안전 약속</h3>
-        <p>계획표는 <b>이 기기에만</b> 저장되고 밖으로 보내지 않습니다.</p>
+        <h3>🔒 데이터 안전 · 학원 자동 연결</h3>
+        <p>계획표는 <b>이 기기에</b> 저장되고, 학생 이름·학년·완료율·321 개수·점검 내용은 <b>학원 자동 연결</b>(1 · 3단계 설정 맨 위, 기본 ON)로 미래인독학재수학원 원장님께 전달됩니다.</p>
         <ul class="vg-list">
+          <li>원치 않으면 <b>자동 전송</b>을 끄면 이 기기에서는 아무것도 보내지 않습니다.</li>
           <li>매주 1번 <b>내 데이터 백업 (.json)</b>을 눌러 백업 파일을 받아 둡니다.</li>
           <li>기기를 옮길 땐 새 기기에서 <b>백업 불러오기</b>로 그대로 되돌립니다.</li>
         </ul>
@@ -142,6 +144,35 @@
   </div>
 
   <form id="diagForm" novalidate>
+    <!-- ── v3.2 · 학생 이름·학년 + 학원 실시간 자동 연결 (맨 위 고정) ── -->
+    <section class="card step-card cloud-card" id="stepCloud" aria-labelledby="cloudTitle">
+      <h3 class="cloud-title" id="cloudTitle"><span class="step-no">☁️</span>학생 이름 · 학원 자동 연결</h3>
+      <p class="hint">이름과 학년을 적어 두면 계획을 저장하거나 체크할 때 진행상황이 <b>학원으로 자동 전달</b>돼요.</p>
+      <div class="grid-2">
+        <div class="field">
+          <label for="cloud-name">학생 이름</label>
+          <input class="input" id="cloud-name" type="text" maxlength="20" placeholder="예: 채민" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="cloud-grade">학년</label>
+          <select class="input" id="cloud-grade">
+            <option value="">선택</option>
+            <option value="고1">고1</option>
+            <option value="고2">고2</option>
+            <option value="고3">고3</option>
+            <option value="N수생">N수생</option>
+          </select>
+        </div>
+      </div>
+      <p class="cloud-guide" id="cloudGuide">이름을 입력하면 학원 담당 선생님께 자동 연결돼요.</p>
+      <div class="cloud-row">
+        <span class="cloud-badge on" id="cloudBadge" aria-live="polite">☁️ 학원 연결됨 · 아직 전송 전</span>
+        <button type="button" class="btn btn-line btn-sm" id="btnCloudSend">☁️ 지금 바로 학원 전송</button>
+      </div>
+      <label class="cloud-toggle" for="cloudAuto"><input type="checkbox" id="cloudAuto" checked> <span id="cloudAutoText"><b>자동 전송 ON</b></span> <span class="sub">— 끄면 이 기기에서는 아무것도 보내지 않아요.</span></label>
+      <p class="cloud-privacy">입력한 이름·학년·완료율·321 개수는 학습 관리 목적으로 미래인독학재수학원 원장님께 전달됩니다.</p>
+    </section>
+
     <!-- ── 1단계 · 학년 · 배치 방식 ─────────────────────────── -->
     <fieldset class="card step-card" id="stepGrade">
       <legend><span class="step-no">1</span>학년 · 배치 방식</legend>
@@ -721,7 +752,7 @@
             <span>자기주도학습관리 · 고등부 국·수·영 · 대입 논술</span>
           </div>
         </div>
-        <p>‘미래인 321 학습법(3번→2번→1번 · 공략·숙달·유지)’ 주간 계획표 도구입니다. 입력한 내용은 이 브라우저에만 저장되며, 밖으로 전송되지 않습니다.</p>
+        <p>‘미래인 321 학습법(3번→2번→1번 · 공략·숙달·유지)’ 주간 계획표 도구입니다. 입력한 내용은 이 브라우저에 저장되고, 학생 이름·학년·진행상황은 학원 자동 연결(기본 ON · 끄기 가능)로 미래인독학재수학원 원장님께 전달됩니다.</p>
       </div>
       <div>
         <h4>상담 · 오시는 길</h4>
@@ -740,7 +771,7 @@
     </div>
     <div class="footer-bottom">
       <p>미래인독학재수학원 · 자기주도학습관리 · 상담 010-2506-9391</p>
-      <p>무료 학습 도구 · 데이터는 이 기기에만 저장 · 브라우저 기록 삭제 시 초기화될 수 있어요</p>
+      <p>무료 학습 도구 · 이 기기에 저장 · 학원 자동 연결(끄기 가능) · 브라우저 기록 삭제 시 초기화될 수 있어요</p>
     </div>
   </div>
 </footer>

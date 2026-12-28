@@ -1029,3 +1029,30 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:34px;backgrou
   .sun-overload-note{margin:8px 13px 10px}
   .review-form .field{margin-bottom:12px}
 }
+
+/* ══════════════════════════════════════════════════════
+   v3.2 — 학원 자동 연결(Google 시트 실시간) · 상태 배지
+   ══════════════════════════════════════════════════════ */
+.cloud-card{background:linear-gradient(180deg,#fffdf8 0%,#ffffff 62%);box-shadow:inset 0 0 0 1.5px rgba(184,138,40,.38),0 10px 26px rgba(20,36,74,.06)}
+.cloud-title{margin:0 0 6px;font-size:1.02rem;font-weight:800;color:var(--navy);letter-spacing:-.03em;line-height:1.4;display:flex;align-items:center;gap:8px}
+.cloud-title .step-no{flex:none;width:24px;height:24px;border-radius:8px;background:var(--gold-soft);color:#7a5a12;display:inline-flex;align-items:center;justify-content:center;font-size:.76rem;font-weight:800}
+.cloud-guide{margin:10px 0 0;font-size:.8rem;font-weight:700;color:#3d4860;line-height:1.5}
+.cloud-guide.warn{color:#7a4a12}
+.cloud-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.cloud-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font-size:.74rem;font-weight:800;line-height:1.35;letter-spacing:-.01em}
+.cloud-badge.on{background:#eaf5ec;color:#1f5b2c;box-shadow:inset 0 0 0 1px #b9dcc0}
+.cloud-badge.wait{background:#fff2e0;color:#8a4a12;box-shadow:inset 0 0 0 1px #e3b877}
+.cloud-badge.off{background:#eef0f4;color:#5b6478;box-shadow:inset 0 0 0 1px #cfd5e0}
+.cloud-toggle{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:.78rem;font-weight:700;color:#3d4860;cursor:pointer}
+.cloud-toggle input{flex:none;width:18px;height:18px;accent-color:var(--navy)}
+.cloud-toggle .sub{font-weight:600;color:#8a94a8;font-size:.7rem}
+.cloud-privacy{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#f4f6fa;color:#5b6478;font-size:.72rem;font-weight:600;line-height:1.55}
+.cloud-topbadge{flex:0 0 auto;display:inline-flex;align-items:center;max-width:230px;padding:6px 10px;border-radius:999px;font-size:.7rem;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cloud-topbadge.on{background:#eaf5ec;color:#1f5b2c}
+.cloud-topbadge.wait{background:#fff2e0;color:#8a4a12}
+.cloud-topbadge.off{background:#eef0f4;color:#5b6478}
+@media(max-width:860px){.cloud-topbadge{display:none}}
+@media(max-width:680px){
+  .cloud-row{align-items:flex-start}
+  .cloud-badge{font-size:.72rem}
+}

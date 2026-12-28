@@ -2408,6 +2408,7 @@
     renderChips('books'); renderChips('lectures'); renderRx();
     updateSchedSummary();
     syncGradeUI();
+    cloudSyncFromProfile();   /* v3.2 — 위 이름·학년 칸과 동기화 */
   }
 
   function collectProfile() {
@@ -2527,6 +2528,7 @@
       return;
     }
     err.hidden = true;
+    cloudPushName();
     var p = collectProfile();
     var first = !state.week;
     state.profile = p;
@@ -2559,6 +2561,9 @@
       activateTab(2);
       showToast('진단을 저장했습니다. 바뀐 등급으로 다시 배치하려면 ‘이번 주 계획 다시 만들기’를 누르세요.');
     }
+    /* v3.2 — 계획 저장 → 학원 자동 연결로 즉시 전송 */
+    cloudNotify('계획저장', true);
+    if (!cloudStudentName()) showToast('학생 이름을 입력하면 학원 담당 선생님께 자동 연결돼요.');
   }
 
   /* ══════════════════════════════════════════════════════
@@ -3122,6 +3127,8 @@
     saveState();
     renderTab3();
     showToast(nextNo + '주차 계획표가 만들어졌습니다 — “' + nextNo + '주차 계획표 보기”를 눌러 확인하세요.');
+    /* v3.2 — 일요일 점검 저장 → 학원 자동 연결로 즉시 전송 */
+    cloudNotify('일요일점검', true);
   }
 
   function viewPreview() {
@@ -3555,6 +3562,8 @@
     renderChips('books'); renderChips('lectures'); renderRx();
     updateSchedSummary();
     syncGradeUI();
+    if ($('cloudAuto')) $('cloudAuto').checked = cloudAutoOn();
+    cloudSyncFromProfile();
     var detAll = $('detAll'); if (detAll) detAll.open = false;
     $('diagError').hidden = true;
     renderAll();
@@ -3673,30 +3682,30 @@
           var qc = carryFind(qb.carryId);
           if (qc && qc.status === 'pending') { qc.status = 'done'; qc.doneAt = new Date().toISOString(); }
         }
-        saveState(); renderTab2(); return;
+        saveState(); cloudNotify('체크갱신'); renderTab2(); return;
       }
       /* 🔁 누적 5분 카드 — [1번 졸업!] / [아직 2번] */
       if (act === 'rq-grad') {
-        if (rqGradByKey(el.getAttribute('data-key'))) { saveState(); renderTab2(); }
+        if (rqGradByKey(el.getAttribute('data-key'))) { saveState(); cloudNotify('체크갱신'); renderTab2(); }
         return;
       }
       if (act === 'rq-again') {
-        if (rqAgainByKey(el.getAttribute('data-key'))) { saveState(); renderTab2(); }
+        if (rqAgainByKey(el.getAttribute('data-key'))) { saveState(); cloudNotify('체크갱신'); renderTab2(); }
         return;
       }
       /* v2.4 — ↩ 이월 카드 · 일요일 최종 해야 할 일 카드 동작 */
       if (cid) {
         if (act === 'carry-toggle') { if (openCarry[cid]) delete openCarry[cid]; else openCarry[cid] = true; renderTab2(); return; }
-        if (act === 'carry-done') { carryDone(cid); saveState(); renderTab2(); return; }
-        if (act === 'carry-defer') { carryDefer(cid); saveState(); renderTab2(); return; }
+        if (act === 'carry-done') { carryDone(cid); saveState(); cloudNotify('체크갱신'); renderTab2(); return; }
+        if (act === 'carry-defer') { carryDefer(cid); saveState(); cloudNotify('체크갱신'); renderTab2(); return; }
         if (act === 'carry-edit-open') { editCarryId = (editCarryId === cid) ? null : cid; renderTab2(); return; }
         if (act === 'carry-edit-cancel') { editCarryId = null; renderTab2(); return; }
         if (act === 'carry-edit-apply') {
           var cbox = document.querySelector('.block-carry[data-carry="' + cid + '"] .edit-min');
-          if (cbox) { applyCarryEdit(carryFind(cid), cbox.value); editCarryId = null; saveState(); renderTab2(); }
+          if (cbox) { applyCarryEdit(carryFind(cid), cbox.value); editCarryId = null; saveState(); cloudNotify('체크갱신'); renderTab2(); }
           return;
         }
-        if (act === 'carry-edit-undo') { undoCarryEdit(carryFind(cid)); saveState(); renderTab2(); return; }
+        if (act === 'carry-edit-undo') { undoCarryEdit(carryFind(cid)); saveState(); cloudNotify('체크갱신'); renderTab2(); return; }
       }
       var b = findBlock(id);
       if (!b || b.kind === 'fixed') return;
@@ -3712,6 +3721,7 @@
           if (cc && cc.status === 'pending') { cc.status = 'done'; cc.doneAt = new Date().toISOString(); }
         }
         saveState();
+        cloudNotify('체크갱신');
         renderTab2();
       } else if (act === 'state') {
         var st = Number(el.getAttribute('data-state'));
@@ -3723,14 +3733,17 @@
         }
         rqOnCardState(b, findBlockDay(id));   /* 2·3번 → 누적 큐 등록/갱신 · 1번 → 자동 졸업 */
         saveState();
+        cloudNotify('체크갱신');
         renderTab2();
       } else if (act === 'defer') {
         deferBlock(b, bday);
         saveState();
+        cloudNotify('체크갱신');
         renderTab2();
       } else if (act === 'undefer') {
         undeferBlock(b);
         saveState();
+        cloudNotify('체크갱신');
         renderTab2();
       } else if (act === 'edit-open') {
         editBlockId = (editBlockId === id) ? null : id;
@@ -3746,6 +3759,7 @@
           editBlockId = null;
           var ew = b.editWarn ? ('⚠️ ' + b.editWarn) : '';
           saveState();
+          cloudNotify('체크갱신');
           renderTab2();
           showToast(ew || ('✎ ' + carryShortTitle(b) + ' ' + (b.endMin - b.startMin) + '분으로 수정했어요.'));
         }
@@ -3753,11 +3767,13 @@
         undoBlockEdit(b);
         editBlockId = null;
         saveState();
+        cloudNotify('체크갱신');
         renderTab2();
       } else if (act === 'edit-restore') {
         restoreBlockOrig(b);
         editBlockId = null;
         saveState();
+        cloudNotify('체크갱신');
         renderTab2();
       }
     });
@@ -3920,6 +3936,7 @@
     renderTab2();
     renderTab3();
     detectInApp();
+    cloudInit();   /* v3.2 — 학원 자동 연결 초기화 · 오프라인 큐 재전송 */
     /* v3 — 재방문 시 저장된 주간 계획표가 있으면 2번 ‘내 계획표’ 탭의 오늘 요일로 자동 진입 */
     if (state.profile && state.week) {
       tab2View = 'today'; tab2FocusDay = null;
@@ -3932,8 +3949,387 @@
     else if (upgraded24) showToast('v2.4 — 일요일 보충 & 주간 복습 데이 구조로 계획표를 다시 만들었습니다.');
   }
 
+  /* ══════════════════════════════════════════════════════
+     v3.2 — Google 시트 실시간 자동 연결 (학원 진행상황)
+     · 계획저장 · 일요일점검 · 수동전송 → 즉시 전송
+     · 체크갱신(완료 체크 · 1·2·3번 · 이월) → 15초 디바운스로 묶어 1행만 전송
+     · 오프라인·실패 시 최근 스냅샷 1건만 localStorage 큐에 보관 → online/다음 실행 때 자동 재전송
+     · 서버 비용 0원: Google Form formResponse POST → 연결된 Google 시트 탭으로 자동 적재
+     ══════════════════════════════════════════════════════ */
+  var CLOUD = {
+    FORM_ID: '163eZXGU4QvELl-rhibrr2HPPGyBAiCnfR69ZG0eLWPc',
+    VIEW_URL: 'https://docs.google.com/forms/d/e/1FAIpQLSfxEXvxxT175VEojvZ8V7oubFNNW2TJsmH_UaA24Q06o3-NZA/viewform',
+    FORM_ACTION: 'https://docs.google.com/forms/d/e/1FAIpQLSfxEXvxxT175VEojvZ8V7oubFNNW2TJsmH_UaA24Q06o3-NZA/formResponse',
+    ENTRIES: {
+      name: 'entry.673692093',
+      grade: 'entry.1599647523',
+      event: 'entry.1004909877',
+      week: 'entry.910707264',
+      pct: 'entry.1592371597',
+      s1: 'entry.1081604285',
+      s2: 'entry.1940784470',
+      s3: 'entry.1977843549',
+      calm: 'entry.1357810683',
+      blocked: 'entry.2022811324',
+      plan: 'entry.784093120',
+      cond: 'entry.1929329235',
+      at: 'entry.1182532180',
+      device: 'entry.365804250'
+    },
+    DEBOUNCE_MS: 15000,
+    K_AUTO: 'miraein-planner-cloud-auto',
+    K_DEVICE: 'miraein-planner-device-id',
+    K_QUEUE: 'miraein-planner-cloud-queue',
+    K_LAST: 'miraein-planner-cloud-last',
+    BADGE: {
+      sent: '☁️ 학원 연결됨 · 방금 전송',
+      idle: '☁️ 학원 연결됨 · 아직 전송 전',
+      wait: '📴 오프라인 대기 중 (연결되면 자동 전송)',
+      off: '⏸️ 자동 전송 꺼짐'
+    }
+  };
+  var cloudTimer = null;
+  var cloudPendingEvent = null;
+  var cloudSending = false;
+  var cloudBadgeTick = null;
+
+  function cloudRead(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function cloudWrite(key, val) { try { if (val == null) localStorage.removeItem(key); else localStorage.setItem(key, val); } catch (e) {} }
+  function cloudAutoOn() { return cloudRead(CLOUD.K_AUTO) !== '0'; }
+  function cloudReadQueue() {
+    var raw = cloudRead(CLOUD.K_QUEUE);
+    if (!raw) return null;
+    try { var q = JSON.parse(raw); return (q && typeof q === 'object' && q.payload) ? q : null; } catch (e) { return null; }
+  }
+  function cloudEnqueue(payload) { cloudWrite(CLOUD.K_QUEUE, JSON.stringify({ payload: payload, queuedAt: new Date().toISOString() })); }
+  function cloudClearQueue() { cloudWrite(CLOUD.K_QUEUE, null); }
+  function cloudReadLast() {
+    var raw = cloudRead(CLOUD.K_LAST);
+    if (!raw) return null;
+    try { return JSON.parse(raw); } catch (e) { return null; }
+  }
+  function cloudDeviceId() {
+    var id = cloudRead(CLOUD.K_DEVICE);
+    if (id && /^[a-z0-9-]{8,}$/i.test(id)) return id;
+    id = '';
+    /* 랜덤 UUID(동명이인 구분용) — 한 번 만든 뒤 이 기기에 localStorage로 보관 */
+    try { if (window.crypto && typeof window.crypto.randomUUID === 'function') id = window.crypto.randomUUID(); } catch (e) {}
+    if (!id) {
+      id = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+        var r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8);
+        return v.toString(16);
+      });
+    }
+    cloudWrite(CLOUD.K_DEVICE, id);
+    return id;
+  }
+
+  function cloudGradeOf(gradeRaw) {
+    var g = String(gradeRaw || '').trim();
+    if (g === '고1' || g === '고2' || g === '고3' || g === 'N수생') return g;
+    if (/1학년/.test(g)) return '고1';
+    if (/2학년/.test(g)) return '고2';
+    if (/3학년/.test(g)) return '고3';
+    if (/N수/.test(g)) return 'N수생';
+    return '';
+  }
+  function cloudStudentName() {
+    var el = $('cloud-name'), f = $('f-name');
+    var v = String((el && el.value) || (f && f.value) || '').trim();
+    if (!v || v === '학생') return '';
+    return v;
+  }
+  function cloudGradeValue() {
+    var sel = $('cloud-grade');
+    var v = sel ? cloudGradeOf(sel.value) : '';
+    if (!v && state.profile) v = cloudGradeOf(state.profile.grade);
+    return v;
+  }
+
+  /* 주간 계획 요약 — 과목 · 교재 · 주간 목표량 */
+  function cloudPlanSummary() {
+    var p = state.profile;
+    if (!p) return '';
+    var wg = p.weeklyGoals || {}, parts = [];
+    SUBJ_IDS.forEach(function (id) {
+      var nm = SUBJ_ROWS[id].name, unit = SUBJ_ROWS[id].unit || '';
+      var goal = wg[nm];
+      var its = subjItemsOf(p, id);
+      if (!goal && !its.length) return;
+      var txt = nm + ': ' + (its.length
+        ? its.map(function (it) { return (it.kind === '인강' ? '인강 ' : '') + it.title + (it.vol ? ' ' + it.vol + (it.unit || '') : ''); }).join(', ')
+        : '교재 미입력');
+      if (goal) txt += ' → 주간목표 ' + goal + unit;
+      parts.push(txt);
+    });
+    var head = [];
+    if (p.goal) head.push('목표: ' + p.goal);
+    var out = parts.join(' | ');
+    if (head.length) out = head.join(' · ') + (out ? ' || ' + out : '');
+    return out;
+  }
+
+  function cloudSnapshot(event) {
+    if (!state.profile) return null;
+    var name = cloudStudentName();
+    if (!name) return null;   /* 이름 미입력 → ‘미입력’으로 보내지 않고 전송하지 않음 */
+    var w = state.week;
+    var st = w ? computeStats(w) : null;
+    var rv = (w && w.review) || {};
+    var cond = [];
+    if (rv.cond) cond.push(String(rv.cond));
+    if (rv.crisis) cond.push(String(rv.crisis));
+    return {
+      event: event,
+      name: name,
+      grade: cloudGradeValue(),
+      week: ((w && w.no) || 1) + '주차',
+      pct: String(pct(st ? st.done : 0, st ? st.total : 0)),
+      s1: String(st ? st.states[1] : 0),
+      s2: String(st ? st.states[2] : 0),
+      s3: String(st ? st.states[3] : 0),
+      calm: (rv.calm != null && rv.calm !== '') ? String(rv.calm) : '',
+      blocked: String(rv.blocked || ''),
+      plan: cloudPlanSummary(),
+      cond: cond.join(' / '),
+      at: new Date().toISOString(),
+      device: cloudDeviceId()
+    };
+  }
+
+  function cloudPayloadBody(snap) {
+    var E = CLOUD.ENTRIES;
+    var kv = [
+      [E.name, snap.name], [E.grade, snap.grade], [E.event, snap.event], [E.week, snap.week],
+      [E.pct, snap.pct], [E.s1, snap.s1], [E.s2, snap.s2], [E.s3, snap.s3],
+      [E.calm, snap.calm], [E.blocked, snap.blocked], [E.plan, snap.plan], [E.cond, snap.cond],
+      [E.at, snap.at], [E.device, snap.device]
+    ];
+    return kv.map(function (p) {
+      return encodeURIComponent(p[0]) + '=' + encodeURIComponent(p[1] == null ? '' : String(p[1]));
+    }).join('&');
+  }
+
+  function cloudPost(snap) {
+    if (navigator.onLine === false) { cloudEnqueue(snap); cloudRenderBadge(); return Promise.resolve(false); }
+    cloudSending = true;
+    return fetch(CLOUD.FORM_ACTION, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+      body: cloudPayloadBody(snap)
+    }).then(function () {
+      cloudSending = false;
+      cloudClearQueue();
+      cloudWrite(CLOUD.K_LAST, JSON.stringify({ at: Date.now(), event: snap.event }));
+      cloudRenderBadge();
+      return true;
+    }).catch(function () {
+      cloudSending = false;
+      cloudEnqueue(snap);   /* 최근 스냅샷 1건만 보관(덮어쓰기) */
+      cloudRenderBadge();
+      return false;
+    });
+  }
+
+  function cloudSend(event, force) {
+    if (!force && !cloudAutoOn()) { cloudRenderBadge(); return Promise.resolve(false); }
+    var snap = cloudSnapshot(event);
+    if (!snap) { cloudRenderBadge(); return Promise.resolve(false); }
+    return cloudPost(snap);
+  }
+
+  /* 체크박스 연타 → 15초 디바운스(마지막 1회만 전송) */
+  function cloudNotify(event, immediate) {
+    if (!cloudAutoOn()) { cloudRenderBadge(); return; }
+    if (!state.profile) { cloudRenderBadge(); return; }
+    if (immediate) {
+      if (cloudTimer) { clearTimeout(cloudTimer); cloudTimer = null; cloudPendingEvent = null; }
+      cloudSend(event, false);
+      return;
+    }
+    cloudPendingEvent = event;
+    if (cloudTimer) clearTimeout(cloudTimer);
+    cloudTimer = setTimeout(function () {
+      cloudTimer = null;
+      var ev = cloudPendingEvent || event;
+      cloudPendingEvent = null;
+      cloudSend(ev, false);
+    }, CLOUD.DEBOUNCE_MS);
+    cloudRenderBadge();
+  }
+
+  /* 오프라인 큐 재전송 — window.online 이벤트 · 다음 앱 실행 시 */
+  function cloudFlushQueue() {
+    if (cloudSending) return Promise.resolve(false);
+    var q = cloudReadQueue();
+    if (!q || !cloudAutoOn()) return Promise.resolve(false);
+    if (!state.profile || !cloudStudentName()) return Promise.resolve(false);
+    if (navigator.onLine === false) return Promise.resolve(false);
+    var snap = cloudSnapshot((q.payload && q.payload.event) || '체크갱신');
+    if (!snap) return Promise.resolve(false);
+    return cloudPost(snap);
+  }
+
+  function cloudAgoText(ms) {
+    var m = Math.floor(ms / 60000);
+    if (m < 1) return '방금';
+    if (m < 60) return m + '분 전';
+    return Math.floor(m / 60) + '시간 전';
+  }
+
+  function cloudRenderBadge() {
+    var b = $('cloudBadge'), tb = $('cloudTopBadge'), g = $('cloudGuide'), at = $('cloudAutoText'), cb = $('cloudAuto');
+    var auto = cloudAutoOn(), q = cloudReadQueue(), name = cloudStudentName(), cls, text;
+    if (!auto) { cls = 'off'; text = CLOUD.BADGE.off; }
+    else if (q) { cls = 'wait'; text = CLOUD.BADGE.wait; }
+    else {
+      cls = 'on';
+      var last = cloudReadLast();
+      if (last && last.at) {
+        var diff = Date.now() - last.at;
+        text = diff < 60000 ? CLOUD.BADGE.sent : ('☁️ 학원 연결됨 · ' + cloudAgoText(diff) + ' 전송');
+      } else text = CLOUD.BADGE.idle;
+    }
+    if (b) { b.textContent = text; b.className = 'cloud-badge ' + cls; }
+    if (tb) { tb.textContent = text; tb.className = 'cloud-topbadge ' + cls; }
+    if (cb) cb.checked = auto;
+    if (at) at.innerHTML = auto ? '<b>자동 전송 ON</b>' : '<b>자동 전송 OFF</b>';
+    if (g) {
+      if (!name) { g.textContent = '이름을 입력하면 학원 담당 선생님께 자동 연결돼요.'; g.className = 'cloud-guide warn'; }
+      else {
+        var gr = cloudGradeValue();
+        g.textContent = '☁️ ' + name + (gr ? ' · ' + gr : '') + ' — 계획을 저장하거나 체크하면 학원으로 자동 전달돼요.';
+        g.className = 'cloud-guide';
+      }
+    }
+  }
+
+  /* 이름·학년 칸 양방향 동기화 (맨 위 칸 ↔ 세부 설정 칸) */
+  function cloudPushName() {
+    var cn = $('cloud-name'), fn = $('f-name');
+    if (!cn || !fn) return;
+    var v = String(cn.value || '').trim();
+    if (v && fn.value !== v) fn.value = v;
+  }
+  function cloudOnNameInput() {
+    var cn = $('cloud-name'), fn = $('f-name');
+    if (!cn || !fn) return;
+    if (fn.value !== cn.value) fn.value = cn.value;
+    cloudRenderBadge();
+  }
+  function cloudOnNameDetailInput() {
+    var cn = $('cloud-name'), fn = $('f-name');
+    if (!cn || !fn) return;
+    var v = String(fn.value || '').trim();
+    if (v === '학생') v = '';
+    if (cn.value !== v) cn.value = v;
+    cloudRenderBadge();
+  }
+  function cloudOnGradeChange(from) {
+    var cg = $('cloud-grade'), fg = $('f-grade');
+    if (!cg || !fg) return;
+    if (from === 'cloud') {
+      var v = cg.value;
+      if (v === '고1') fg.value = '고등학교 1학년';
+      else if (v === '고2') fg.value = '고등학교 2학년';
+      else if (v === '고3') fg.value = '고등학교 3학년';
+      else if (v === 'N수생') { if (!/N수/.test(fg.value)) fg.value = 'N수 (재수)'; }
+      else fg.value = '';
+      try { syncGradeUI(); } catch (e) {}
+    } else {
+      cg.value = cloudGradeOf(fg.value);
+    }
+    cloudRenderBadge();
+  }
+  function cloudSyncFromProfile() {
+    var p = state.profile;
+    var cn = $('cloud-name'), cg = $('cloud-grade'), fn = $('f-name'), fg = $('f-grade');
+    if (cn && fn) {
+      var nm = String(fn.value || '').trim();
+      if (nm === '학생') nm = '';
+      if (!nm && p && p.name && p.name !== '학생') nm = p.name;
+      if (nm) cn.value = nm;
+      else if (cn.value && !fn.value) fn.value = cn.value;
+    }
+    if (cg && fg) cg.value = cloudGradeOf(fg.value || (p && p.grade) || '');
+    cloudRenderBadge();
+  }
+
+  function cloudSetAuto(on) {
+    cloudWrite(CLOUD.K_AUTO, on ? '1' : '0');
+    if (!on) {
+      if (cloudTimer) { clearTimeout(cloudTimer); cloudTimer = null; cloudPendingEvent = null; }
+      cloudClearQueue();
+    } else {
+      cloudFlushQueue();
+    }
+    cloudRenderBadge();
+  }
+
+  function cloudManualSend() {
+    if (!cloudStudentName()) {
+      showToast('이름을 입력하면 학원 담당 선생님께 자동 연결돼요.');
+      var g = $('cloudGuide');
+      if (g) { g.className = 'cloud-guide warn'; try { g.scrollIntoView({ block: 'center' }); } catch (e) {} }
+      cloudRenderBadge();
+      return;
+    }
+    if (!state.profile) { showToast('먼저 3단계 설정으로 계획표를 만들어 주세요.'); return; }
+    showToast('☁️ 학원으로 전송 중…');
+    cloudSend('수동전송', true).then(function (ok) {
+      if (ok) showToast('☁️ 학원으로 전송했어요.');
+      else if (navigator.onLine === false) showToast('📴 오프라인 — 연결되면 자동으로 전송돼요.');
+      else showToast('전송하지 못했어요 — 연결되면 다시 시도할게요.');
+      cloudRenderBadge();
+    });
+  }
+
+  function bindCloud() {
+    var cn = $('cloud-name'), cg = $('cloud-grade'), ca = $('cloudAuto'), bs = $('btnCloudSend');
+    if (cn) cn.addEventListener('input', cloudOnNameInput);
+    if (cg) cg.addEventListener('change', function () { cloudOnGradeChange('cloud'); });
+    var fn = $('f-name'), fg = $('f-grade');
+    if (fn) fn.addEventListener('input', cloudOnNameDetailInput);
+    if (fg) fg.addEventListener('change', function () { cloudOnGradeChange('detail'); });
+    if (ca) ca.addEventListener('change', function () { cloudSetAuto(!!ca.checked); });
+    if (bs) bs.addEventListener('click', cloudManualSend);
+    window.addEventListener('online', function () {
+      cloudFlushQueue().then(function () { cloudRenderBadge(); });
+      cloudRenderBadge();
+    });
+    window.addEventListener('offline', function () { cloudRenderBadge(); });
+    if (cloudBadgeTick) clearInterval(cloudBadgeTick);
+    cloudBadgeTick = setInterval(function () { if (!cloudTimer) cloudRenderBadge(); }, 30000);
+  }
+
+  function cloudInit() {
+    bindCloud();
+    cloudSyncFromProfile();
+    /* 다음 앱 실행 시: 오프라인 큐에 남은 최근 1건이 있으면 자동 재전송 */
+    cloudFlushQueue();
+  }
+
   window.MiraeinPlanner = {
-    version: 'v3.1',
+    version: 'v3.2',
+    cloud: {
+      formId: CLOUD.FORM_ID,
+      viewUrl: CLOUD.VIEW_URL,
+      snapshot: function (ev) { return cloudSnapshot(ev || '수동전송'); },
+      send: function (ev) { return cloudSend(ev || '수동전송', true); },
+      notify: cloudNotify,
+      flush: cloudFlushQueue,
+      setAuto: cloudSetAuto,
+      autoOn: cloudAutoOn,
+      state: function () {
+        var b = $('cloudBadge'), tb = $('cloudTopBadge');
+        return {
+          auto: cloudAutoOn(), online: navigator.onLine !== false, queue: cloudReadQueue(),
+          last: cloudReadLast(), sending: cloudSending, timer: !!cloudTimer,
+          deviceId: cloudDeviceId(), badge: b ? b.textContent : '', topBadge: tb ? tb.textContent : ''
+        };
+      }
+    },
     snapshot: function () { return JSON.parse(JSON.stringify(state)); },
     viewState: function () { return { view: tab2View, focusDay: tab2FocusDay }; },
     videoState: function () { var fr = $('vpIframe'), pg = $('vpPaneGuide'); return { open: videoOpen, key: videoKey, main: videoMain, src: (fr && fr.getAttribute('src')) || '', hidden: !!(fr && fr.hidden), guideVisible: !!(pg && !pg.hidden) }; },
