@@ -1020,7 +1020,9 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:34px;backgrou
 .edit-btn.restore-btn{background:#fffaf0;box-shadow:inset 0 0 0 1.5px #d9b25a;color:#7a5a12}
 
 @media(max-width:680px){
-  .footer-grid{gap:18px}
+  .footer-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+  .footer-grid > *{min-width:0}
+  .btn-footer{white-space:normal;text-align:left}
   .view-bar{align-items:stretch}
   .view-seg{flex:1 1 100%}
   .vb-btn{flex:1 1 0}
@@ -1275,4 +1277,35 @@ select.grade-input option{background:#14244a;color:#fff}
   .unit-theme-form .btn{width:100%}
   .units-card{padding:15px 14px}
   .uc-name{font-size:.82rem}
+}
+
+/* ══════════════════════════════════════════════════════
+   v4.1 — 기준점 1회(기준 성적 → 이번 시험만) · 모바일 390px 잘림 0 · 통합사회·통합과학
+   ══════════════════════════════════════════════════════ */
+/* 모바일에서도 모달·시트가 절대 화면 밖으로 밀리지 않게 */
+#gradeModal{overflow-x:hidden}
+.grade-sheet{min-width:0;max-width:100%;word-break:keep-all;overflow-wrap:anywhere}
+.grade-chips{min-width:0;max-width:100%}
+.gr-chip{max-width:100%;white-space:normal;line-height:1.25}
+.grade-type-row{min-width:0}
+.grade-type-chips{max-width:100%;flex-wrap:wrap}
+.grade-baseline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 12px;border-radius:13px;background:rgba(224,187,108,.1);box-shadow:inset 0 0 0 1px rgba(224,187,108,.38);font-size:.84rem;font-weight:700;color:#f3e2b8;line-height:1.45}
+.gbb-label{flex:none;font-weight:800;color:#d9b76a;letter-spacing:.02em}
+.gbb-text{flex:1 1 auto;min-width:0;color:#f8eccd;font-weight:800}
+.gbb-dot{flex:none;color:#c9a24a;font-weight:800}
+.gbb-edit{flex:none;padding:5px 11px;border:0;border-radius:999px;background:rgba(255,255,255,.1);color:#f3e2b8;font-size:.74rem;font-weight:800;box-shadow:inset 0 0 0 1px rgba(224,187,108,.45)}
+.gbb-edit:hover{background:rgba(255,255,255,.18)}
+.grade-step-hint{margin:0;padding:14px 14px;border-radius:14px;background:rgba(255,255,255,.045);box-shadow:inset 0 0 0 1px rgba(224,187,108,.22);font-size:.82rem;font-weight:700;color:#c3cfe4;line-height:1.6;text-align:center}
+.grade-step-hint b{color:#f3e2b8}
+.grade-baseline-box .gbb-hint{margin:0 0 4px;font-size:.74rem;font-weight:600;color:#a9b8d2;line-height:1.55}
+.grade-baseline-box .gbb-hint b{color:#e6c171}
+.grade-baseline-box .grade-field{margin-top:8px}
+.gbb-cancel{display:inline-flex;margin-top:10px;padding:7px 13px;border:0;border-radius:999px;background:rgba(255,255,255,.08);color:#cdd8ec;font-size:.76rem;font-weight:800;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.gbb-cancel:hover{background:rgba(255,255,255,.15)}
+@media(max-width:620px){
+  .grade-sheet{padding:16px 14px 30px}
+  .grade-chips{gap:6px}
+  .gr-chip{padding:8px 12px;font-size:.8rem}
+  .grade-baseline{font-size:.8rem;padding:9px 11px}
+  .grade-compare{gap:8px}
 }

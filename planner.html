@@ -128,14 +128,14 @@
           <li><b>일요일 · 최종 해야 할 일</b>을 먼저 끝냅니다. 토요일까지 못 끝낸 것이 여기 모입니다.</li>
           <li><b>필수 2칸</b>(<b>평정심</b> · <b>가장 막힌 단원</b>)만 적어도 <b>다음 주 계획표 자동 생성 →</b>을 누를 수 있습니다.</li>
           <li><b>📤 상담 요약 공유 (카톡·문자)</b>로 보내고, <b>인쇄 (상담용 A4 점검표)</b>로 뽑습니다.</li>
-          <li>시험을 본 뒤에는 <b>📈 내 성적 변화 기록</b>에서 점수·등급만 적으면 <b>30초</b> 만에 기록됩니다.</li>
+          <li>시험을 본 뒤에는 <b>📈 내 성적 변화 기록</b>에서 과목별 <b>기준 성적</b>을 처음 딱 1번 저장하고, 그다음부터는 <b>이번 시험 점수·등급</b>만 적으면 <b>30초</b> 만에 기록됩니다.</li>
         </ol>
       </section>
       <section class="vg-sec vg-safe">
         <h3>🔒 데이터 안전 · 학원 자동 연결</h3>
         <p>계획표는 <b>이 기기에</b> 저장되고, 학생 이름·학년·완료율·321 개수·점검 내용은 <b>학원 자동 연결</b>로 미래인독학재수학원 원장님께 전달됩니다.</p>
         <ul class="vg-list">
-          <li>시험을 본 뒤 <b>📈 내 성적 변화 기록</b>에 점수·등급을 적으면 저장과 함께 학원으로 자동 전달됩니다. (고등학생 내신은 5등급제, 모의고사·수능은 9등급제)</li>
+          <li>시험을 본 뒤 <b>📈 내 성적 변화 기록</b>에 이번 시험 점수·등급을 적으면 기준 대비 변화(<b>+점수 · ▲등급</b>)와 함께 저장되고 학원으로 자동 전달됩니다. (고등학생 내신은 5등급제, 모의고사·수능은 9등급제)</li>
           <li>매주 1번 <b>내 데이터 백업 (.json)</b>을 눌러 백업 파일을 받아 둡니다.</li>
           <li>기기를 옮길 땐 새 기기에서 <b>백업 불러오기</b>로 그대로 되돌립니다.</li>
         </ul>
@@ -852,7 +852,7 @@
       <div class="grade-head-text">
         <p class="grade-kicker">MIRAEIN 321 · SCORE LOG</p>
         <h2 id="gradeModalTitle">📈 내 성적 변화 기록</h2>
-        <p class="grade-sub">예전 시험과 이번 시험을 고르면 <b>30초</b>면 끝나요.</p>
+        <p class="grade-sub">기준 성적은 처음 딱 1번, 그다음부터는 이번 시험 성적만 적으면 <b>30초</b>면 끝나요.</p>
       </div>
       <button type="button" class="grade-close" id="gradeClose" aria-label="닫기">×</button>
     </div>
@@ -877,8 +877,8 @@
           <button type="button" class="gr-chip" data-subject="국어" aria-pressed="false">국어</button>
           <button type="button" class="gr-chip" data-subject="수학" aria-pressed="false">수학</button>
           <button type="button" class="gr-chip" data-subject="영어" aria-pressed="false">영어</button>
-          <button type="button" class="gr-chip" data-subject="탐구" aria-pressed="false">탐구</button>
-          <button type="button" class="gr-chip" data-subject="논술" aria-pressed="false">논술</button>
+          <button type="button" class="gr-chip" data-subject="통합사회" aria-pressed="false">통합사회</button>
+          <button type="button" class="gr-chip" data-subject="통합과학" aria-pressed="false">통합과학</button>
           <button type="button" class="gr-chip" data-subject="전과목 평균" aria-pressed="false">전과목 평균</button>
         </div>
       </div>
@@ -892,31 +892,44 @@
       </div>
       <p class="grade-type-note" id="grTypeNote">고등학생 내신은 <b>5등급제</b>(1~5등급)예요.</p>
 
-      <div class="grade-compare">
-        <fieldset class="grade-box">
-          <legend><span class="gb-tag">예전</span> 성적</legend>
-          <label class="grade-field"><span>시험 이름</span><input class="grade-input" id="gr-prev-exam" type="text" maxlength="40" placeholder="예: 2026 2학기 중간고사"></label>
-          <div class="grade-row2 tight">
-            <label class="grade-field"><span>점수</span><input class="grade-input" id="gr-prev-score" type="number" inputmode="numeric" min="0" max="100" placeholder="예: 68"></label>
-            <div class="grade-field"><span>등급 <em id="gr-grade-scheme-1">5등급제</em></span>
-              <div class="grade-scale" id="gr-prev-grade" role="group" aria-label="예전 등급"></div>
-            </div>
-          </div>
-        </fieldset>
-        <span class="grade-arrow" aria-hidden="true">→</span>
-        <fieldset class="grade-box">
-          <legend><span class="gb-tag gold">이번</span> 성적</legend>
-          <label class="grade-field"><span>시험 이름</span><input class="grade-input" id="gr-cur-exam" type="text" maxlength="40" placeholder="예: 2026 2학기 기말고사"></label>
-          <div class="grade-row2 tight">
-            <label class="grade-field"><span>점수</span><input class="grade-input" id="gr-cur-score" type="number" inputmode="numeric" min="0" max="100" placeholder="예: 82"></label>
-            <div class="grade-field"><span>등급 <em id="gr-grade-scheme-2">5등급제</em></span>
-              <div class="grade-scale" id="gr-cur-grade" role="group" aria-label="이번 등급"></div>
-            </div>
-          </div>
-        </fieldset>
+      <!-- v4.1 · 과목을 먼저 고르면 기준점이 있는지에 따라 아래가 바뀝니다 -->
+      <p class="grade-step-hint" id="grSubjHint">① <b>과목을 먼저 고르세요.</b><br>과목마다 <b>기준 성적</b>을 처음 딱 1번 저장하면, 그다음부터는 <b>이번 시험 성적</b>만 적으면 돼요.</p>
+
+      <!-- v4.1 · 두 번째부터 — 기준 성적 한 줄 요약 (조용히) -->
+      <div class="grade-baseline" id="grBaselineBar" hidden>
+        <span class="gbb-label">기준:</span>
+        <span class="gbb-text" id="grBaselineText"></span>
+        <span class="gbb-dot" aria-hidden="true">·</span>
+        <button type="button" class="gbb-edit" id="grBaselineEdit">수정</button>
       </div>
 
-      <div class="grade-preview idle" id="grPreview" aria-live="polite">점수·등급을 입력하면 변화가 바로 보여요</div>
+      <!-- v4.1 · 첫 기록 — 기준 성적 (처음 딱 1번) -->
+      <fieldset class="grade-box grade-baseline-box" id="grBaselineBox" hidden>
+        <legend id="grBaselineLegend"><span class="gb-tag gold">처음 1번</span> 기준 성적</legend>
+        <p class="gbb-hint" id="grBaselineHint">앞으로 이 점수·등급을 <b>기준점</b>으로 변화폭을 계산해요. 다음 시험부터는 이번 성적만 적으면 돼요.</p>
+        <label class="grade-field"><span>기준 시험 이름</span><input class="grade-input" id="gr-base-exam" type="text" maxlength="40" placeholder="예: 2026 2학기 중간고사"></label>
+        <div class="grade-row2 tight">
+          <label class="grade-field"><span>점수</span><input class="grade-input" id="gr-base-score" type="number" inputmode="numeric" min="0" max="100" placeholder="예: 68"></label>
+          <div class="grade-field"><span>등급 <em id="gr-grade-scheme-0">5등급제</em></span>
+            <div class="grade-scale" id="gr-base-grade" role="group" aria-label="기준 등급"></div>
+          </div>
+        </div>
+        <button type="button" class="gbb-cancel" id="grBaselineCancel" hidden>취소</button>
+      </fieldset>
+
+      <!-- v4.1 · 두 번째부터 — 이번 시험 성적 딱 1개 -->
+      <fieldset class="grade-box" id="grCurBox" hidden>
+        <legend><span class="gb-tag gold">이번</span> 시험 성적</legend>
+        <label class="grade-field"><span>시험 이름</span><input class="grade-input" id="gr-cur-exam" type="text" maxlength="40" placeholder="예: 2026 2학기 기말고사"></label>
+        <div class="grade-row2 tight">
+          <label class="grade-field"><span>점수</span><input class="grade-input" id="gr-cur-score" type="number" inputmode="numeric" min="0" max="100" placeholder="예: 82"></label>
+          <div class="grade-field"><span>등급 <em id="gr-grade-scheme-2">5등급제</em></span>
+            <div class="grade-scale" id="gr-cur-grade" role="group" aria-label="이번 등급"></div>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="grade-preview idle" id="grPreview" aria-live="polite">이번 점수·등급을 입력하면 기준 대비 변화가 바로 보여요</div>
 
       <div class="grade-row2">
         <label class="grade-field"><span>321 계획표 진행 주차</span><input class="grade-input" id="gr-week" type="text" maxlength="20" placeholder="예: 4주차"></label>

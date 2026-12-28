@@ -4644,9 +4644,20 @@
      · 시트 예전·이번 시험 값 앞에 [내신] / [모의고사] / [수능] 자동 prefix (중복 금지)
      · 성공하면 이 기기 localStorage 히스토리에도 카드로 남김 · 오프라인이면 다음에 자동 재전송
      ══════════════════════════════════════════════════════ */
+  /* ══════════════════════════════════════════════════════
+     v3.3 — 📈 내 성적 변화 기록 (30초 · Google Form → 성적변화_응답)
+     v4.1 — 기준점 1회(과목·시험유형별): 처음 딱 1번 '기준 성적'을 저장하면
+            그다음부터는 '이번 시험 성적'만 입력 → 기준 대비 변화 즉시 계산
+     · 고1·고2·고3: 내신(5등급제 1~5) ↔ 모의고사(9등급제 1~9) 토글
+     · N수생: 9등급제(1~9) — 기준점: 이전 수능/최근 시험 → 이후: 최근 모의고사/수능
+     · 시트 예전·이번 시험 값 앞에 [내신] / [모의고사] / [수능] 자동 prefix (중복 금지)
+     · 기준점(localStorage miraein-planner-grade-baselines-v1)은 '예전' 칸에 자동 채워져
+       기존 성적변화_응답 시트 구조와 100% 호환
+     ══════════════════════════════════════════════════════ */
   var GRADE = {
     FORM_ACTION: 'https://docs.google.com/forms/d/e/1FAIpQLSdZ7LV2ltSQMEEU7ZeOBbNI6VC1Bd_Q-uWc5PKNBPW2ds86-g/formResponse',
     K_HIST: 'miraein-planner-grade-history-v1',
+    K_BASE: 'miraein-planner-grade-baselines-v1',
     ENTRIES: {
       name: 'entry.940699964',
       grade: 'entry.1913182917',
@@ -4667,7 +4678,7 @@
       '수능': { prev: '이전 수능 (또는 최근 시험)', cur: '최근 모의고사 / 수능' }
     }
   };
-  var grDraft = { subject: '', prevGrade: '', curGrade: '', type: '내신', _effType: '' };
+  var grDraft = { subject: '', baseGrade: '', curGrade: '', type: '내신', _effType: '', base: null, editingBase: false };
   var grBusy = false;
   var grLastFocus = null;
 
@@ -4678,6 +4689,65 @@
     try { var a = JSON.parse(raw); return Array.isArray(a) ? a : []; } catch (e) { return []; }
   }
   function grWriteHist(arr) { cloudWrite(GRADE.K_HIST, JSON.stringify(arr.slice(0, 60))); }
+
+  /* v4.1 — 과목별(×시험 유형) 기준점 저장 */
+  function grReadBases() {
+    var raw = cloudRead(GRADE.K_BASE);
+    if (!raw) return {};
+    try { var o = JSON.parse(raw); return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {}; } catch (e) { return {}; }
+  }
+  function grWriteBases(o) { cloudWrite(GRADE.K_BASE, JSON.stringify(o)); }
+  function grBaseKey(subject, type) { return subject + '|' + type; }
+  function grBaseGet(subject, type) {
+    if (!subject) return null;
+    var o = grReadBases(), b = o[grBaseKey(subject, type)];
+    if (!b || typeof b !== 'object') return null;
+    if (b.exam == null || b.score == null || b.grade == null || b.exam === '' || b.score === '' || b.grade === '') return null;
+    return b;
+  }
+  function grBaseSet(subject, type, exam, score, grade) {
+    var o = grReadBases();
+    var b = { subject: subject, type: type, exam: String(exam).trim(), score: Number(score), grade: Number(grade), at: new Date().toISOString() };
+    o[grBaseKey(subject, type)] = b;
+    grWriteBases(o);
+    return b;
+  }
+  /* v4.0 이하 히스토리가 있던 학생: 그 과목 마지막 기록의 '이번 성적'을 기준점으로 자동 이어받기 */
+  function grSeedBaseFromHistory(subject, type) {
+    var hist = grReadHist();
+    for (var i = 0; i < hist.length; i++) {
+      var r = hist[i];
+      if (!r || r.subject !== subject || r.type !== type) continue;
+      if (r.curExam == null || r.curScore == null || r.curGrade == null || r.curExam === '' || r.curScore === '' || r.curGrade === '') continue;
+      if (isNaN(Number(r.curScore)) || isNaN(Number(r.curGrade))) continue;
+      var b = { subject: subject, type: type, exam: String(r.curExam), score: Number(r.curScore), grade: Number(r.curGrade), at: new Date().toISOString(), seeded: true };
+      var o = grReadBases(); o[grBaseKey(subject, type)] = b; grWriteBases(o);
+      return b;
+    }
+    return null;
+  }
+  function grSyncBase() {
+    var type = grEffectiveType();
+    var base = grBaseGet(grDraft.subject, type);
+    if (!base && grDraft.subject) base = grSeedBaseFromHistory(grDraft.subject, type);
+    grDraft.base = base;
+    if (!base) grDraft.editingBase = false;
+  }
+  function grMode() {
+    if (!grDraft.subject) return 'none';
+    if (grDraft.editingBase) return 'editbase';
+    if (!grDraft.base) return 'baseline';
+    return 'followup';
+  }
+  function grBaseText(b) {
+    if (!b) return '';
+    var out = [];
+    if (b.exam) out.push(String(b.exam));
+    out.push(String(b.score) + '점');
+    if (b.grade !== '' && b.grade != null) out.push(String(b.grade) + '등급');
+    return out.join(' ');
+  }
+
   function grIsNsu() { var g = $('gr-grade'); return !!g && g.value === 'N수생'; }
   function grEffectiveType() { return grIsNsu() ? '수능' : (grDraft.type === '모의고사' ? '모의고사' : '내신'); }
   function grGradeCount() { return grEffectiveType() === '내신' ? 5 : 9; }
@@ -4723,7 +4793,7 @@
   }
   function grBuildScale() {
     var n = grGradeCount();
-    [['gr-prev-grade', grDraft.prevGrade], ['gr-cur-grade', grDraft.curGrade]].forEach(function (pair) {
+    [['gr-base-grade', grDraft.baseGrade], ['gr-cur-grade', grDraft.curGrade]].forEach(function (pair) {
       var host = $(pair[0]); if (!host) return;
       var html = '';
       for (var i = 1; i <= n; i++) {
@@ -4734,10 +4804,32 @@
   }
   function grUpdatePreview() {
     var box = $('grPreview'); if (!box) return;
-    var d = grDelta(grVal('gr-prev-score'), grDraft.prevGrade, grVal('gr-cur-score'), grDraft.curGrade);
-    if (!d.text) { box.textContent = '점수·등급을 입력하면 변화가 바로 보여요'; box.className = 'grade-preview idle'; return; }
+    var idle = '이번 점수·등급을 입력하면 기준 대비 변화가 바로 보여요';
+    if (grMode() !== 'followup' || !grDraft.base) { box.textContent = idle; box.className = 'grade-preview idle'; return; }
+    var d = grDelta(grDraft.base.score, grDraft.base.grade, grVal('gr-cur-score'), grDraft.curGrade);
+    if (!d.text) { box.textContent = idle; box.className = 'grade-preview idle'; return; }
     box.textContent = d.text;
     box.className = 'grade-preview ' + d.kind;
+  }
+  function grRefreshUI() {
+    var mode = grMode();
+    var hint = $('grSubjHint'), bar = $('grBaselineBar'), box = $('grBaselineBox'), cur = $('grCurBox'), prev = $('grPreview'), cancel = $('grBaselineCancel'), save = $('btnGradeSave');
+    if (hint) hint.hidden = mode !== 'none';
+    if (bar) bar.hidden = mode !== 'followup';
+    if (box) box.hidden = !(mode === 'baseline' || mode === 'editbase');
+    if (cur) cur.hidden = mode !== 'followup';
+    if (prev) prev.hidden = mode !== 'followup';
+    if (cancel) cancel.hidden = mode !== 'editbase';
+    if (bar && grDraft.base) { var t = $('grBaselineText'); if (t) t.textContent = grBaseText(grDraft.base); }
+    var lg = $('grBaselineLegend');
+    if (lg) lg.innerHTML = mode === 'editbase' ? '<span class="gb-tag">수정</span> 기준 성적 바꾸기' : '<span class="gb-tag gold">처음 1번</span> 기준 성적';
+    var bh = $('grBaselineHint');
+    if (bh) bh.innerHTML = mode === 'editbase' ? '기준 성적을 바꾸면 앞으로의 변화폭도 이 기준으로 다시 계산돼요.' : '앞으로 이 점수·등급을 <b>기준점</b>으로 변화폭을 계산해요. 다음 시험부터는 이번 성적만 적으면 돼요.';
+    if (save) {
+      var sp = save.querySelector('span') || save;
+      sp.textContent = mode === 'followup' ? '✨ 이번 성적 기록하기' : (mode === 'editbase' ? '✨ 기준 성적 수정 저장' : (mode === 'baseline' ? '✨ 기준 성적 저장하기' : '✨ 저장하기'));
+    }
+    grUpdatePreview();
   }
 
   function grApplyTypeUI(resetGrades) {
@@ -4749,28 +4841,29 @@
       for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-type') === type ? 'true' : 'false');
     }
     var ph = GRADE.PH[type] || GRADE.PH['내신'];
-    var pe = $('gr-prev-exam'), ce = $('gr-cur-exam');
-    if (pe) pe.placeholder = ph.prev;
+    var be = $('gr-base-exam'), ce = $('gr-cur-exam');
+    if (be) be.placeholder = ph.prev;
     if (ce) ce.placeholder = ph.cur;
     var label = type === '내신' ? '5등급제' : '9등급제';
-    var s1 = $('gr-grade-scheme-1'), s2 = $('gr-grade-scheme-2');
-    if (s1) s1.textContent = label;
+    var s0 = $('gr-grade-scheme-0'), s2 = $('gr-grade-scheme-2');
+    if (s0) s0.textContent = label;
     if (s2) s2.textContent = label;
     var note = $('grTypeNote');
     if (note) {
-      if (nsu) note.innerHTML = 'N수생은 <b>이전 수능(또는 최근 시험)</b>과 <b>최근 모의고사 / 수능</b>을 <b>9등급제(1~9등급)</b>로 남겨요.';
+      if (nsu) note.innerHTML = 'N수생은 <b>기준 성적</b>을 <b>이전 수능(또는 최근 시험)</b>으로 처음 딱 1번 저장하고, 그다음부터 <b>최근 모의고사 / 수능</b> 성적만 9등급제로 남겨요.';
       else if (type === '내신') note.innerHTML = '고등학생 <b>내신은 5등급제</b>(1~5등급)예요.';
       else note.innerHTML = '고등학생 <b>모의고사는 9등급제</b>(1~9등급)예요.';
     }
     var cnt = type === '내신' ? 5 : 9;
-    if (resetGrades) { grDraft.prevGrade = ''; grDraft.curGrade = ''; }
+    if (resetGrades) { grDraft.baseGrade = ''; grDraft.curGrade = ''; grDraft.editingBase = false; }
     else {
-      if (Number(grDraft.prevGrade) > cnt) grDraft.prevGrade = '';
+      if (Number(grDraft.baseGrade) > cnt) grDraft.baseGrade = '';
       if (Number(grDraft.curGrade) > cnt) grDraft.curGrade = '';
     }
     grDraft._effType = type;
+    grSyncBase();
     grBuildScale();
-    grUpdatePreview();
+    grRefreshUI();
   }
 
   function grSyncTop() {
@@ -4814,12 +4907,45 @@
     if (grLastFocus && grLastFocus.focus) { try { grLastFocus.focus(); } catch (e) {} }
   }
 
-  function grResetInputs() {
-    ['gr-prev-exam', 'gr-prev-score', 'gr-cur-exam', 'gr-cur-score', 'gr-note'].forEach(function (id) {
+  function grSelectSubject(subj) {
+    grDraft.subject = subj;
+    grDraft.baseGrade = ''; grDraft.curGrade = ''; grDraft.editingBase = false;
+    ['gr-base-exam', 'gr-base-score', 'gr-cur-exam', 'gr-cur-score'].forEach(function (id) {
       var el = $(id); if (el) { el.value = ''; el.classList.remove('invalid'); }
     });
-    grDraft.prevGrade = ''; grDraft.curGrade = '';
-    grMarkScale('gr-prev-grade', ''); grMarkScale('gr-cur-grade', '');
+    grShowError('');
+    grSyncBase();
+    grBuildScale();
+    grRefreshUI();
+  }
+  function grStartEditBase() {
+    if (!grDraft.base) return;
+    grDraft.editingBase = true;
+    grDraft.baseGrade = String(grDraft.base.grade || '');
+    var e = $('gr-base-exam'), s = $('gr-base-score');
+    if (e) { e.value = grDraft.base.exam || ''; e.classList.remove('invalid'); }
+    if (s) { s.value = grDraft.base.score == null ? '' : String(grDraft.base.score); s.classList.remove('invalid'); }
+    grShowError('');
+    grBuildScale();
+    grRefreshUI();
+    if (e) { try { e.focus({ preventScroll: true }); } catch (err) {} }
+  }
+  function grCancelEditBase() {
+    grDraft.editingBase = false;
+    grDraft.baseGrade = '';
+    var e = $('gr-base-exam'), s = $('gr-base-score');
+    if (e) { e.value = ''; e.classList.remove('invalid'); }
+    if (s) { s.value = ''; s.classList.remove('invalid'); }
+    grShowError('');
+    grBuildScale();
+    grRefreshUI();
+  }
+  function grResetInputs() {
+    ['gr-cur-exam', 'gr-cur-score', 'gr-note'].forEach(function (id) {
+      var el = $(id); if (el) { el.value = ''; el.classList.remove('invalid'); }
+    });
+    grDraft.curGrade = '';
+    grMarkScale('gr-cur-grade', '');
     grUpdatePreview();
   }
 
@@ -4892,23 +5018,44 @@
     host.innerHTML = html;
   }
 
+  /* v4.1 — 첫 기록: 기준 성적 저장 (Google 시트에는 이번 시험 기록이 들어올 때 기준점이 '예전' 칸에 자동으로 채워져 전송) */
+  function grSaveBaseline(name, grade, subject, type) {
+    var exam = grVal('gr-base-exam'), score = grVal('gr-base-score'), g = String(grDraft.baseGrade || '');
+    var bad = [];
+    var badName = !name, badGrade = !grade, badBE = !exam, badBS = (score === '' || isNaN(Number(score)));
+    grMarkInvalid('gr-name', badName); if (badName) bad.push('학생 이름');
+    grMarkInvalid('gr-grade', badGrade); if (badGrade) bad.push('학년');
+    grMarkInvalid('gr-base-exam', badBE); if (badBE) bad.push('기준 시험 이름');
+    grMarkInvalid('gr-base-score', badBS); if (badBS) bad.push('기준 점수');
+    if (!g) bad.push('기준 등급');
+    if (bad.length) { grShowError('빠진 칸을 채워 주세요: ' + bad.join(', ')); return; }
+    grShowError('');
+    var wasEdit = grDraft.editingBase;
+    grDraft.base = grBaseSet(subject, type, exam, Number(score), g);
+    grDraft.editingBase = false;
+    grDraft.baseGrade = '';
+    var be = $('gr-base-exam'), bs = $('gr-base-score');
+    if (be) be.value = '';
+    if (bs) bs.value = '';
+    grSyncTop();
+    grBuildScale();
+    grRefreshUI();
+    showToast(wasEdit ? '✨ 기준 성적을 바꿨어요.' : '✨ 기준 성적을 저장했어요 — 이제 시험 볼 때마다 이번 성적만 적으면 돼요.');
+  }
+
   function gradeSubmit(e) {
     if (e && e.preventDefault) e.preventDefault();
     if (grBusy) return;
-    var name = grVal('gr-name'), grade = grVal('gr-grade'), subject = grDraft.subject;
-    var prevExam = grVal('gr-prev-exam'), prevScore = grVal('gr-prev-score');
-    var curExam = grVal('gr-cur-exam'), curScore = grVal('gr-cur-score');
-    var prevGrade = String(grDraft.prevGrade || ''), curGrade = String(grDraft.curGrade || '');
+    var name = grVal('gr-name'), grade = grVal('gr-grade'), subject = grDraft.subject, type = grEffectiveType();
+    if (!subject) { grShowError('과목을 먼저 골라 주세요.'); return; }
+    if (grDraft.editingBase || !grDraft.base) { grSaveBaseline(name, grade, subject, type); return; }
+    var base = grDraft.base;
+    var curExam = grVal('gr-cur-exam'), curScore = grVal('gr-cur-score'), curGrade = String(grDraft.curGrade || '');
     var week = grVal('gr-week'), note = grVal('gr-note');
     var bad = [];
-    var badName = !name, badGrade = !grade, badPE = !prevExam, badPS = (prevScore === '' || isNaN(Number(prevScore)));
-    var badCE = !curExam, badCS = (curScore === '' || isNaN(Number(curScore)));
+    var badName = !name, badGrade = !grade, badCE = !curExam, badCS = (curScore === '' || isNaN(Number(curScore)));
     grMarkInvalid('gr-name', badName); if (badName) bad.push('학생 이름');
     grMarkInvalid('gr-grade', badGrade); if (badGrade) bad.push('학년');
-    if (!subject) bad.push('과목');
-    grMarkInvalid('gr-prev-exam', badPE); if (badPE) bad.push('예전 시험 이름');
-    grMarkInvalid('gr-prev-score', badPS); if (badPS) bad.push('예전 점수');
-    if (!prevGrade) bad.push('예전 등급');
     grMarkInvalid('gr-cur-exam', badCE); if (badCE) bad.push('이번 시험 이름');
     grMarkInvalid('gr-cur-score', badCS); if (badCS) bad.push('이번 점수');
     if (!curGrade) bad.push('이번 등급');
@@ -4917,8 +5064,8 @@
     var rec = {
       id: 'g' + Date.now() + '-' + Math.floor(Math.random() * 1000),
       at: new Date().toISOString(),
-      name: name, grade: grade, type: grEffectiveType(), subject: subject,
-      prevExam: prevExam, prevScore: String(Number(prevScore)), prevGrade: prevGrade,
+      name: name, grade: grade, type: type, subject: subject,
+      prevExam: base.exam, prevScore: String(Number(base.score)), prevGrade: String(base.grade),
       curExam: curExam, curScore: String(Number(curScore)), curGrade: curGrade,
       week: week, note: note, sent: false, device: cloudDeviceId()
     };
@@ -4942,9 +5089,9 @@
     var host = $('gr-subjects');
     if (host) host.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('.gr-chip') : null; if (!b) return;
-      grDraft.subject = b.getAttribute('data-subject');
       var all = host.querySelectorAll('.gr-chip');
       for (var i = 0; i < all.length; i++) all[i].setAttribute('aria-pressed', all[i] === b ? 'true' : 'false');
+      grSelectSubject(b.getAttribute('data-subject'));
     });
     var tr = $('grTypeChips');
     if (tr) tr.addEventListener('click', function (e) {
@@ -4952,12 +5099,13 @@
       grDraft.type = b.getAttribute('data-type') === '모의고사' ? '모의고사' : '내신';
       grApplyTypeUI(true);
     });
-    [['gr-prev-grade', 'prevGrade'], ['gr-cur-grade', 'curGrade']].forEach(function (pair) {
+    [['gr-base-grade', 'baseGrade'], ['gr-cur-grade', 'curGrade']].forEach(function (pair) {
       var h = $(pair[0]); if (!h) return;
       h.addEventListener('click', function (e) {
         var b = e.target.closest ? e.target.closest('.gr-gbtn') : null; if (!b) return;
         grDraft[pair[1]] = b.getAttribute('data-grade');
         grMarkScale(pair[0], grDraft[pair[1]]);
+        grShowError('');
         grUpdatePreview();
       });
     });
@@ -4966,12 +5114,14 @@
       grMarkInvalid('gr-grade', false);
       grApplyTypeUI(grEffectiveType() !== grDraft._effType);
     });
-    ['gr-prev-score', 'gr-cur-score'].forEach(function (id) {
+    ['gr-base-score', 'gr-cur-score'].forEach(function (id) {
       var el = $(id); if (el) el.addEventListener('input', function () { el.classList.remove('invalid'); grShowError(''); grUpdatePreview(); });
     });
-    ['gr-prev-exam', 'gr-cur-exam', 'gr-name'].forEach(function (id) {
+    ['gr-base-exam', 'gr-cur-exam', 'gr-name'].forEach(function (id) {
       var el = $(id); if (el) el.addEventListener('input', function () { el.classList.remove('invalid'); grShowError(''); });
     });
+    var beBtn = $('grBaselineEdit'); if (beBtn) beBtn.addEventListener('click', grStartEditBase);
+    var bcBtn = $('grBaselineCancel'); if (bcBtn) bcBtn.addEventListener('click', grCancelEditBase);
     var form = $('gradeForm'); if (form) form.addEventListener('submit', gradeSubmit);
     var opens = document.querySelectorAll('.js-grade-open');
     for (var i = 0; i < opens.length; i++) opens[i].addEventListener('click', gradeOpen);
@@ -4986,7 +5136,6 @@
     if (!$('gradeModal')) return;
     bindGrade();
     grApplyTypeUI(false);
-    grUpdatePreview();
     grRenderHistory();
     grRetryPending();   /* 이전에 오프라인으로 남긴 성적 기록 자동 재전송 */
     /* 상단 진입 카드가 화면에 보이면 고정 버튼은 숨김 (안내 문구 가림 방지) */
@@ -5003,7 +5152,7 @@
   }
 
   window.MiraeinPlanner = {
-    version: 'v4.0',
+    version: 'v4.1',
     title: planTitleValue,
     units: {
       catalog: function () { return { version: (UNITS_CATALOG && UNITS_CATALOG.version) || '', cnNote: unitCnNote(), counts: unitCatalogCounts() }; },
@@ -5017,15 +5166,20 @@
       open: gradeOpen,
       close: gradeClose,
       history: function () { return JSON.parse(JSON.stringify(grReadHist())); },
+      baselines: function () { return JSON.parse(JSON.stringify(grReadBases())); },
+      baseline: function (subject, type) { var b = grBaseGet(subject || grDraft.subject, type || grEffectiveType()); return b ? JSON.parse(JSON.stringify(b)) : null; },
       payload: function (rec) { return grPayloadBody(rec || grReadHist()[0] || {}); },
       delta: function (s1, g1, s2, g2) { return grDelta(s1, g1, s2, g2); },
       state: function () {
         var m = $('gradeModal');
         return {
-          open: !!(m && !m.hidden), subject: grDraft.subject, prevGrade: grDraft.prevGrade, curGrade: grDraft.curGrade,
-          type: grEffectiveType(), gradeCount: grGradeCount(),
+          open: !!(m && !m.hidden), subject: grDraft.subject, baseGrade: grDraft.baseGrade, curGrade: grDraft.curGrade,
+          type: grEffectiveType(), gradeCount: grGradeCount(), mode: grMode(), editingBase: !!grDraft.editingBase,
+          base: grDraft.base ? JSON.parse(JSON.stringify(grDraft.base)) : null,
+          baseText: $('grBaselineText') ? $('grBaselineText').textContent : '',
           preview: $('grPreview') ? $('grPreview').textContent : '',
           previewClass: $('grPreview') ? $('grPreview').className : '',
+          saveLabel: $('btnGradeSave') ? $('btnGradeSave').textContent.trim() : '',
           history: grReadHist().length
         };
       }
