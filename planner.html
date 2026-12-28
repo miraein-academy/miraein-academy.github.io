@@ -10,6 +10,11 @@
 </head>
 <body>
 
+<div class="inapp-banner" id="inappBanner" hidden role="alert">
+  <span>⚠️ 카카오톡 안에서는 파일 저장·캘린더 등록이 제한될 수 있어요. 오른쪽 위 <b>⋯</b> → <b>다른 브라우저로 열기</b>(Safari·Chrome)를 눌러 주세요.</span>
+  <button type="button" class="inapp-close" id="inappClose" aria-label="안내 닫기">×</button>
+</div>
+
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
@@ -25,6 +30,9 @@
 
 <section class="hero">
   <div class="hero-inner">
+    <div class="hero-video-row">
+      <button type="button" class="video-cta js-video-open" id="btnHeroVideo">🎥 영상 보며 따라 하기 <small>0편 입문 2:48 → 2편 사용법 1:46 → 1편 왜 예습·복습 4:34</small></button>
+    </div>
     <p class="kicker">미래인독학재수학원 · 자기주도학습관리 · 미래인 321 학습법</p>
     <h1>딱 3단계로 만드는 <span class="gold">미래인 321 주간 계획표</span></h1>
     <p class="hero-desc">학년과 등급만 알려 주시면 <b>미래인 321 학습법</b> 주간 계획표가 바로 나옵니다. 고정 일정(학교·학원)은 <b>🔒 그대로 두고</b>, 비어 있는 시간에만 학습 카드를 배치합니다.</p>
@@ -45,6 +53,28 @@
   </div>
 </nav>
 
+<!-- ══════════════ 🎥 321 설명 영상 — 고정 플로팅 버튼 + 미니 플레이어 (누를 때만 iframe 지연 로드 · 오프라인 안전) ══════════════ -->
+<button type="button" class="video-fab js-video-open" id="btnVideoFab" aria-controls="videoPlayer" aria-expanded="false">🎥 영상 보며 따라 하기</button>
+<div class="video-player" id="videoPlayer" role="dialog" aria-modal="false" aria-label="321 설명 영상 미니 플레이어" hidden>
+  <div class="vp-head">
+    <strong>🎥 321 설명 영상</strong>
+    <div class="vp-actions">
+      <a class="vp-ext" id="vpExtLink" href="https://www.youtube.com/watch?v=G8n9lRfembQ" target="_blank" rel="noopener">새 탭에서 열기 ↗</a>
+      <button type="button" class="vp-close" id="vpClose" aria-label="영상 창 닫기">×</button>
+    </div>
+  </div>
+  <div class="vp-tabs" role="tablist" aria-label="321 설명 영상 편수">
+    <button type="button" class="vp-tab on" data-vid="0" role="tab" aria-selected="true">0편 입문 <small>2:48</small></button>
+    <button type="button" class="vp-tab" data-vid="2" role="tab" aria-selected="false">2편 사용법 <small>1:46</small></button>
+    <button type="button" class="vp-tab" data-vid="1" role="tab" aria-selected="false">1편 왜 예습·복습 <small>4:34</small></button>
+  </div>
+  <div class="vp-frame" id="vpFrame">
+    <div class="vp-offline" id="vpOffline">인터넷 연결 시 재생됩니다</div>
+    <iframe id="vpIframe" class="vp-iframe" title="미래인 321 학습법 설명 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe>
+  </div>
+  <p class="vp-note">영상은 인터넷 연결 시 열립니다 · 계획표 기능은 오프라인에서도 그대로 작동해요.</p>
+</div>
+
 <main>
 <!-- ══════════════ 탭 1 · 3단계 설정 (초간단 첫 화면) ══════════════ -->
 <section class="panel" id="panel1" role="tabpanel" aria-labelledby="tabBtn1">
@@ -62,6 +92,7 @@
       <div class="grade-preset" role="group" aria-label="학년 프리셋">
         <button type="button" class="preset-btn" data-preset="g1" id="btnPresetG1" aria-pressed="false"><b>고1</b><small>고등학교 1학년</small></button>
         <button type="button" class="preset-btn" data-preset="g2" id="btnPresetG2" aria-pressed="false"><b>고2</b><small>고등학교 2학년</small></button>
+        <button type="button" class="preset-btn" data-preset="g3" id="btnPresetG3" aria-pressed="false"><b>고3</b><small>고등학교 3학년</small></button>
         <button type="button" class="preset-btn" data-preset="nsu" id="btnPresetNsu" aria-pressed="false"><b>N수생</b><small>재수 · 삼수</small></button>
       </div>
       <p class="grade-picked" id="gradePicked" aria-live="polite"></p>
@@ -142,7 +173,7 @@
 
     <!-- ── 세부 설정 하나로 모은 아코디언 (기본 접힘) ─────────── -->
     <details class="acc acc-card card detail-all" id="detAll">
-      <summary>⚙️ 세부 설정 열기 (선택) <span class="acc-sub">이름 · 공부 시간 · 교재·인강 · 고정 일정 · 성향 · 머리표</span></summary>
+      <summary>⚙️ 세부 설정 열기 (선택) <span class="acc-sub">이름 · 공부 시간 · 과목별 교재·인강 · 고정 일정 · 성향 · 머리표</span></summary>
       <div class="acc-body det-body">
 
         <section class="det-sec" id="secBasic">
@@ -248,15 +279,18 @@
         </section>
 
         <section class="det-sec" id="secSubjects">
-          <h3 class="det-title">과목별 주간 목표 분량 · 교재·인강</h3>
-          <p class="hint">비워 두어도 됩니다. 교재·인강을 넣으면 그 비율대로 과목 시간을 나눠 배치하고, 분량 초과도 <b>합계</b>로 계산합니다.</p>
+          <h3 class="det-title">과목별 주간 목표 분량 · 교재·인강 <span class="det-opt">한 곳에서 입력</span></h3>
+          <p class="hint">비워 두어도 됩니다. 각 과목 카드에서 <b>교재·인강 이름과 주간 목표 분량</b>을 한 번에 넣어요. 이름 칸을 누르면 <b>참고용 예시 목록</b>이 뜨고, 직접 적어도 됩니다. 넣은 비율대로 과목 시간을 나눠 배치하고, 분량 초과도 <b>합계</b>로 계산합니다.</p>
+          <p class="hint catalog-note"><span id="catalogNotice"></span></p>
           <div class="subj-rows" id="detSubjects">
             <div class="subj-card" data-sj="kor">
               <div class="srow book-head">
                 <span class="gname"><span class="gtext">국어</span><span class="gtag">공통</span></span>
                 <span class="goal-in"><input class="input" id="g-kor" type="number" min="0" max="999" inputmode="numeric" placeholder="목표량" aria-label="국어 주간 목표 분량"><em id="unit-kor">지문</em></span>
               </div>
+              <p class="goal-note">국어 목표량은 <b>독서+문학 합산 지문(세트) 수</b> 기준이에요.</p>
               <div class="bk-list" id="bk-kor" data-sj="kor"></div>
+              <datalist id="bkList-kor"></datalist>
               <button type="button" class="btn-add bk-add" data-sj="kor">＋ 교재·인강 추가</button>
             </div>
             <div class="subj-card" data-sj="math">
@@ -265,6 +299,7 @@
                 <span class="goal-in"><input class="input" id="g-math" type="number" min="0" max="999" inputmode="numeric" placeholder="목표량" aria-label="수학 주간 목표 분량"><em id="unit-math">문항</em></span>
               </div>
               <div class="bk-list" id="bk-math" data-sj="math"></div>
+              <datalist id="bkList-math"></datalist>
               <button type="button" class="btn-add bk-add" data-sj="math">＋ 교재·인강 추가</button>
             </div>
             <div class="subj-card" data-sj="eng">
@@ -273,6 +308,7 @@
                 <span class="goal-in"><input class="input" id="g-eng" type="number" min="0" max="999" inputmode="numeric" placeholder="목표량" aria-label="영어 주간 목표 분량"><em id="unit-eng">지문</em></span>
               </div>
               <div class="bk-list" id="bk-eng" data-sj="eng"></div>
+              <datalist id="bkList-eng"></datalist>
               <button type="button" class="btn-add bk-add" data-sj="eng">＋ 교재·인강 추가</button>
             </div>
             <div class="subj-card" data-sj="tam1">
@@ -281,6 +317,7 @@
                 <span class="goal-in"><input class="input" id="g-tam1" type="number" min="0" max="999" inputmode="numeric" placeholder="목표량" aria-label="통합사회 주간 목표 분량"><em id="unit-tam1">문항</em></span>
               </div>
               <div class="bk-list" id="bk-tam1" data-sj="tam1"></div>
+              <datalist id="bkList-tam1"></datalist>
               <button type="button" class="btn-add bk-add" data-sj="tam1">＋ 교재·인강 추가</button>
             </div>
             <div class="subj-card" data-sj="tam2">
@@ -289,10 +326,11 @@
                 <span class="goal-in"><input class="input" id="g-tam2" type="number" min="0" max="999" inputmode="numeric" placeholder="목표량" aria-label="통합과학 주간 목표 분량"><em id="unit-tam2">문항</em></span>
               </div>
               <div class="bk-list" id="bk-tam2" data-sj="tam2"></div>
+              <datalist id="bkList-tam2"></datalist>
               <button type="button" class="btn-add bk-add" data-sj="tam2">＋ 교재·인강 추가</button>
             </div>
           </div>
-          <p class="hint bk-hint">과목 카드의 교재·인강 목록에 <b>주간 목표 분량과 단위(문항·지문·강·쪽)</b>를 넣으면, 그 비율대로 과목 시간을 나눠 과목별로 따로 배치합니다.</p>
+          <p class="hint bk-hint">과목 카드의 교재·인강 목록에 <b>주간 목표 분량과 단위(문항·지문·강·쪽)</b>를 넣으면, 그 비율대로 과목 시간을 나눠 과목별로 따로 배치합니다. 예시 목록의 난도·단원 수·추천 등급대는 <b>참고용 예시값</b>이라 실제 교재와 다를 수 있어요.</p>
         </section>
 
         <section class="det-sec" id="detAreas">
@@ -339,41 +377,6 @@
           <div class="rx-box" id="typeRx" hidden aria-live="polite"></div>
         </section>
 
-        <section class="det-sec" id="secBookList">
-          <h3 class="det-title">지금 보는 교재 · 듣는 인강 <span class="det-opt">선택</span></h3>
-          <p class="hint">교재·인강 이름을 직접 적어도 되고, 아래 <b>샘플 목록</b>에서 골라도 됩니다. 목록에는 출판사·난도·단원 수·추천 등급대만 담았어요.
-            <br><span id="catalogNotice"></span></p>
-
-          <div class="sub-block">
-            <label class="flabel" for="book-input" style="display:block;margin-bottom:6px">교재 <span class="sub">(과목을 고르고 교재명을 검색·입력)</span></label>
-            <div class="add-row">
-              <select class="input" id="book-subject" aria-label="교재 과목">
-                <option>국어</option><option>수학</option><option>영어</option><option>통합사회</option><option>통합과학</option><option>기타</option>
-              </select>
-              <input class="input" id="book-input" type="text" list="bookList" placeholder="교재명 검색 또는 직접 입력" autocomplete="off">
-              <button type="button" class="btn-add" id="book-add">＋ 교재 추가</button>
-            </div>
-            <datalist id="bookList"></datalist>
-            <p class="meta-line" id="bookMeta"></p>
-            <ul class="chips" id="bookChips" aria-live="polite"></ul>
-            <p class="chip-empty" id="bookEmpty">아직 추가한 교재가 없습니다.</p>
-          </div>
-
-          <div class="sub-block">
-            <label class="flabel" for="lec-input" style="display:block;margin-bottom:6px">사설 인강 <span class="sub">(과목을 고르고 강좌명을 검색·입력)</span></label>
-            <div class="add-row">
-              <select class="input" id="lec-subject" aria-label="인강 과목">
-                <option>국어</option><option>수학</option><option>영어</option><option>통합사회</option><option>통합과학</option><option>기타</option>
-              </select>
-              <input class="input" id="lec-input" type="text" list="lecList" placeholder="인강 강좌명 검색 또는 직접 입력" autocomplete="off">
-              <button type="button" class="btn-add" id="lec-add">＋ 인강 추가</button>
-            </div>
-            <datalist id="lecList"></datalist>
-            <p class="meta-line" id="lecMeta"></p>
-            <ul class="chips" id="lecChips" aria-live="polite"></ul>
-            <p class="chip-empty" id="lecEmpty">아직 추가한 인강이 없습니다.</p>
-          </div>
-        </section>
 
         <section class="det-sec" id="detHead">
           <h3 class="det-title">머리표 4칸 <span class="det-opt">선택</span></h3>
@@ -427,6 +430,7 @@
 
   <div id="planBody" hidden>
     <p class="notice-bar" id="planNotice" hidden></p>
+    <div class="rq-wrap" id="rqHost" hidden></div>
     <div class="head-strip" id="headStrip"></div>
 
     <section class="balance-card" aria-label="공략·숙달·유지 진행률">
@@ -469,7 +473,8 @@
       <span class="lg"><i class="ptag pt-공략">공략 준비</i> 예습 5분 · 밑줄·한 줄</span>
       <span class="lg"><i class="ptag pt-공략">공략</i> 3번→2번 수업·덮고 설명</span>
       <span class="lg"><i class="ptag pt-숙달">숙달</i> 2번→1번 반복 복습·1초 떠올리기</span>
-      <span class="lg"><i class="ptag pt-유지">유지</i> 1번→1번 가벼운 점검</span>
+      <span class="lg"><i class="ptag pt-유지">유지</i> 1번→1번 가벼운 점검 (상위권도 주 2~3회 ‘실전 오답 점검’ 10분)</span>
+      <span class="lg"><b class="extra-lg">➕ 보강</b> 기본 칸 외 추가 보강 — 균형 목표만큼 덧붙임</span>
       <span class="lg"><b class="rq-lg-b">🔁 누적 5분</b> 매일 첫 칸 · 2번·3번 자동 복습 → 1번이면 졸업</span>
       <span class="lg"><i class="ptag pt-고정">🔒 고정</i> 학교·학원 등 고정 일정</span>
       <span class="lg"><i class="ptag pt-carry">↩ 이월</i> 오늘 못 한 것 — 다음 날 자동 이월 · 일요일 ‘최종 해야 할 일’</span>
@@ -479,6 +484,22 @@
     </div>
 
     <div class="carry-banner" id="carryBanner" hidden></div>
+    <div class="view-bar" id="weekViewBar" hidden>
+      <div class="view-seg" role="group" aria-label="보기 범위">
+        <button type="button" class="vb-btn" id="vbToday" data-view="today" aria-pressed="false">오늘만 보기</button>
+        <button type="button" class="vb-btn" id="vbAll" data-view="all" aria-pressed="true">전체 보기</button>
+      </div>
+      <div class="day-jump" id="dayJump" role="group" aria-label="요일 빠른 이동">
+        <button type="button" class="dj-btn" data-jump="mon">월</button>
+        <button type="button" class="dj-btn" data-jump="tue">화</button>
+        <button type="button" class="dj-btn" data-jump="wed">수</button>
+        <button type="button" class="dj-btn" data-jump="thu">목</button>
+        <button type="button" class="dj-btn" data-jump="fri">금</button>
+        <button type="button" class="dj-btn" data-jump="sat">토</button>
+        <button type="button" class="dj-btn" data-jump="sun">일</button>
+      </div>
+    </div>
+    <p class="view-note" id="viewNote" hidden></p>
     <div class="week-list" id="weekList"></div>
   </div>
 </section>
@@ -511,71 +532,11 @@
     </section>
 
     <form class="card review-form" id="reviewForm">
-      <h3 class="card-title">일요일 주간 평가 (1분)</h3>
-      <div class="field">
-        <label for="rBlocked">이번 주 가장 막힌 단원 · 문제 (3번)</label>
-        <input class="input" id="rBlocked" type="text" maxlength="60" placeholder="예: 수학 Ⅱ 미분계수의 정의">
-      </div>
+      <h3 class="card-title">일요일 주간 평가 <span class="rev-tag">핵심 1분 · 상세 3분</span></h3>
+      <p class="rev-lead">먼저 <b>핵심 2칸</b>(평정심 점수 · 가장 막힌 단원)만 골라도 다음 주 계획표가 만들어집니다. 나머지는 아래를 펼쳐 3분 안에 추가해 보세요.</p>
 
       <div class="field">
-        <label for="rCrisis">위기 – 극복 – 위대함 (이번 주 한 줄)</label>
-        <input class="input" id="rCrisis" type="text" maxlength="120" placeholder="예: 위기 — 수학 미분에서 막힘 / 극복 — 예제 3번 다시 풀기 / 위대함 — 모의고사 3점 상승">
-      </div>
-
-      <div class="field">
-        <span class="flabel" id="selfLabel">셀프체크 (1~4점) <span class="sub">이번 주 스스로를 4점 만점으로 채점해 보세요 · 4점이 가장 좋아요</span></span>
-        <div class="self-grid" id="selfCheck" role="group" aria-labelledby="selfLabel">
-          <div class="self-row" data-self="plan">
-            <span class="s-name">공부 계획 실천</span>
-            <div class="sc-seg" role="radiogroup" aria-label="셀프체크 공부 계획 실천">
-              <button type="button" class="sc-btn" data-self-val="1" role="radio" aria-checked="false">1</button>
-              <button type="button" class="sc-btn" data-self-val="2" role="radio" aria-checked="false">2</button>
-              <button type="button" class="sc-btn" data-self-val="3" role="radio" aria-checked="false">3</button>
-              <button type="button" class="sc-btn" data-self-val="4" role="radio" aria-checked="false">4</button>
-            </div>
-          </div>
-          <div class="self-row" data-self="focus">
-            <span class="s-name">집중 시간 확보</span>
-            <div class="sc-seg" role="radiogroup" aria-label="셀프체크 집중 시간 확보">
-              <button type="button" class="sc-btn" data-self-val="1" role="radio" aria-checked="false">1</button>
-              <button type="button" class="sc-btn" data-self-val="2" role="radio" aria-checked="false">2</button>
-              <button type="button" class="sc-btn" data-self-val="3" role="radio" aria-checked="false">3</button>
-              <button type="button" class="sc-btn" data-self-val="4" role="radio" aria-checked="false">4</button>
-            </div>
-          </div>
-          <div class="self-row" data-self="review">
-            <span class="s-name">오답 복습 수행</span>
-            <div class="sc-seg" role="radiogroup" aria-label="셀프체크 오답 복습 수행">
-              <button type="button" class="sc-btn" data-self-val="1" role="radio" aria-checked="false">1</button>
-              <button type="button" class="sc-btn" data-self-val="2" role="radio" aria-checked="false">2</button>
-              <button type="button" class="sc-btn" data-self-val="3" role="radio" aria-checked="false">3</button>
-              <button type="button" class="sc-btn" data-self-val="4" role="radio" aria-checked="false">4</button>
-            </div>
-          </div>
-          <div class="self-row" data-self="repeat">
-            <span class="s-name">교재 반복학습</span>
-            <div class="sc-seg" role="radiogroup" aria-label="셀프체크 교재 반복학습">
-              <button type="button" class="sc-btn" data-self-val="1" role="radio" aria-checked="false">1</button>
-              <button type="button" class="sc-btn" data-self-val="2" role="radio" aria-checked="false">2</button>
-              <button type="button" class="sc-btn" data-self-val="3" role="radio" aria-checked="false">3</button>
-              <button type="button" class="sc-btn" data-self-val="4" role="radio" aria-checked="false">4</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="field">
-        <span class="flabel">과목별 성취 (1~4점) <span class="sub">과목마다 이번 주 성취를 4·3·2·1로</span></span>
-        <div class="achieve-box" id="achieveBox"></div>
-      </div>
-
-      <div class="field">
-        <span class="flabel">약점 분석 및 성취도 <span class="sub">세부 영역마다 취약 유형 키워드 + 틀린 문항 번호 → 주간 ‘/’ 누적</span></span>
-        <div class="weak-editor" id="weakEditor"></div>
-      </div>
-
-      <div class="field">
-        <span class="flabel" id="calmLabel">평정심 점수 (1~5) <span class="sub">시험·모의고사에서 얼마나 침착했나요?</span></span>
+        <span class="flabel" id="calmLabel">평정심 점수 (1~5) <span class="req">필수</span> <span class="sub">시험·모의고사에서 얼마나 침착했나요?</span></span>
         <div class="calm-scale" id="calmScale" role="radiogroup" aria-labelledby="calmLabel">
           <button type="button" class="calm-btn" data-calm="1" role="radio" aria-checked="false"><b>1</b><small>많이 흔들림</small></button>
           <button type="button" class="calm-btn" data-calm="2" role="radio" aria-checked="false"><b>2</b><small>조금 흔들림</small></button>
@@ -584,10 +545,79 @@
           <button type="button" class="calm-btn" data-calm="5" role="radio" aria-checked="false"><b>5</b><small>아주 침착</small></button>
         </div>
       </div>
+
       <div class="field">
-        <label for="rCond">컨디션 한 줄</label>
-        <input class="input" id="rCond" type="text" maxlength="80" placeholder="예: 수면 7시간, 오후 집중 잘 됨">
+        <label for="rBlocked">이번 주 가장 막힌 단원 · 문제 (3번) <span class="req">필수</span></label>
+        <input class="input" id="rBlocked" type="text" maxlength="60" placeholder="예: 미적분 Ⅰ 미분계수의 정의">
       </div>
+
+      <details class="acc review-more" id="reviewMore">
+        <summary>상세 3분 — 셀프체크 · 과목별 성취 · 약점 분석 · 위기–극복–위대함 · 컨디션 <span class="acc-sub">선택 · 펼쳐서 적기</span></summary>
+        <div class="acc-body">
+          <div class="field">
+            <label for="rCrisis">위기 – 극복 – 위대함 (이번 주 한 줄)</label>
+            <input class="input" id="rCrisis" type="text" maxlength="120" placeholder="예: 위기 — 수학 미분에서 막힘 / 극복 — 예제 3번 다시 풀기 / 위대함 — 모의고사 3점 상승">
+          </div>
+
+          <div class="field">
+            <span class="flabel" id="selfLabel">셀프체크 (1~4점) <span class="sub">이번 주 스스로를 4점 만점으로 채점해 보세요 · 4점이 가장 좋아요</span></span>
+            <div class="self-grid" id="selfCheck" role="group" aria-labelledby="selfLabel">
+              <div class="self-row" data-self="plan">
+                <span class="s-name">공부 계획 실천</span>
+                <div class="sc-seg" role="radiogroup" aria-label="셀프체크 공부 계획 실천">
+                  <button type="button" class="sc-btn" data-self-val="1" role="radio" aria-checked="false">1</button>
+                  <button type="button" class="sc-btn" data-self-val="2" role="radio" aria-checked="false">2</button>
+                  <button type="button" class="sc-btn" data-self-val="3" role="radio" aria-checked="false">3</button>
+                  <button type="button" class="sc-btn" data-self-val="4" role="radio" aria-checked="false">4</button>
+                </div>
+              </div>
+              <div class="self-row" data-self="focus">
+                <span class="s-name">집중 시간 확보</span>
+                <div class="sc-seg" role="radiogroup" aria-label="셀프체크 집중 시간 확보">
+                  <button type="button" class="sc-btn" data-self-val="1" role="radio" aria-checked="false">1</button>
+                  <button type="button" class="sc-btn" data-self-val="2" role="radio" aria-checked="false">2</button>
+                  <button type="button" class="sc-btn" data-self-val="3" role="radio" aria-checked="false">3</button>
+                  <button type="button" class="sc-btn" data-self-val="4" role="radio" aria-checked="false">4</button>
+                </div>
+              </div>
+              <div class="self-row" data-self="review">
+                <span class="s-name">오답 복습 수행</span>
+                <div class="sc-seg" role="radiogroup" aria-label="셀프체크 오답 복습 수행">
+                  <button type="button" class="sc-btn" data-self-val="1" role="radio" aria-checked="false">1</button>
+                  <button type="button" class="sc-btn" data-self-val="2" role="radio" aria-checked="false">2</button>
+                  <button type="button" class="sc-btn" data-self-val="3" role="radio" aria-checked="false">3</button>
+                  <button type="button" class="sc-btn" data-self-val="4" role="radio" aria-checked="false">4</button>
+                </div>
+              </div>
+              <div class="self-row" data-self="repeat">
+                <span class="s-name">교재 반복학습</span>
+                <div class="sc-seg" role="radiogroup" aria-label="셀프체크 교재 반복학습">
+                  <button type="button" class="sc-btn" data-self-val="1" role="radio" aria-checked="false">1</button>
+                  <button type="button" class="sc-btn" data-self-val="2" role="radio" aria-checked="false">2</button>
+                  <button type="button" class="sc-btn" data-self-val="3" role="radio" aria-checked="false">3</button>
+                  <button type="button" class="sc-btn" data-self-val="4" role="radio" aria-checked="false">4</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="flabel">과목별 성취 (1~4점) <span class="sub">과목마다 이번 주 성취를 4·3·2·1로</span></span>
+            <div class="achieve-box" id="achieveBox"></div>
+          </div>
+
+          <div class="field">
+            <span class="flabel">약점 분석 및 성취도 <span class="sub">세부 영역마다 취약 유형 키워드 + 틀린 문항 번호 → 주간 ‘/’ 누적</span></span>
+            <div class="weak-editor" id="weakEditor"></div>
+          </div>
+
+          <div class="field">
+            <label for="rCond">컨디션 한 줄</label>
+            <input class="input" id="rCond" type="text" maxlength="80" placeholder="예: 수면 7시간, 오후 집중 잘 됨">
+          </div>
+        </div>
+      </details>
+
       <div class="form-actions">
         <button type="submit" class="btn btn-gold" id="btnNextWeek">다음 주 계획표 자동 생성 →</button>
       </div>
@@ -600,7 +630,11 @@
       <pre class="summary-pre" id="summaryPreview"></pre>
       <div class="btn-row">
         <button type="button" class="btn btn-navy btn-sm" id="btnCopy">요약 복사</button>
-        <button type="button" class="btn btn-line btn-sm" id="btnPrint">인쇄 (상담용 A4 1장 점검표)</button>
+        <button type="button" class="btn btn-line btn-sm" id="btnShare">📤 상담 요약 공유 (카톡·문자)</button>
+        <button type="button" class="btn btn-line btn-sm js-backup" id="btnBackup">내 데이터 백업 (.json)</button>
+        <button type="button" class="btn btn-line btn-sm js-restore" id="btnRestore">백업 불러오기</button>
+        <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+        <button type="button" class="btn btn-line btn-sm" id="btnPrint">인쇄 (상담용 A4 점검표)</button>
       </div>
     </section>
 
@@ -614,8 +648,8 @@
 
 <section class="review-banner" aria-label="후기 · 기능 개선 아이디어">
   <div class="review-banner-inner">
-    <p><b>이 계획표가 도움이 되었나요?</b> 후기와 기능 개선 아이디어를 남겨 주세요 — 매달 5명께 다음 달 무료 이용으로 보답합니다.<br><span class="rev-beta">베타 기간 동안 불편한 점이나 원하는 기능은 남겨 주시는 대로 계속 다듬어 드려요.</span></p>
-    <a class="btn btn-gold btn-sm" id="btnReviewForm" href="https://docs.google.com/forms/d/e/1FAIpQLScGFPCvT1YwkFWnvDDOzLhggwoVE_lfnOpa9BKr7CO5qjcIxg/viewform" target="_blank" rel="noopener">🎁 후기 · 기능 개선 아이디어 남기기 (매달 5명 다음 달 무료)</a>
+    <p><b>이 계획표가 도움이 되었나요?</b> 후기와 기능 개선 아이디어를 남겨 주세요 — 매달 5분께 감사의 선물(또는 1:1 학습 진단)을 드립니다.<br><span class="rev-beta">베타 기간 동안 불편한 점이나 원하는 기능은 남겨 주시는 대로 계속 다듬어 드려요.</span></p>
+    <a class="btn btn-gold btn-sm" id="btnReviewForm" href="https://docs.google.com/forms/d/e/1FAIpQLScGFPCvT1YwkFWnvDDOzLhggwoVE_lfnOpa9BKr7CO5qjcIxg/viewform" target="_blank" rel="noopener">🎁 후기 · 기능 개선 아이디어 남기기</a>
   </div>
 </section>
 
@@ -638,10 +672,18 @@
         <p><a href="tel:010-2506-9391">상담 010-2506-9391</a></p>
         <p><button type="button" class="link-btn" id="btnReset">저장된 시범 데이터 초기화</button></p>
       </div>
+      <div>
+        <h4>데이터 보관 · 백업</h4>
+        <p class="fb-warn">브라우저 기록 삭제 시 초기화될 수 있으니 매주 상담용 요약을 복사·보관하거나 JSON 백업하세요.</p>
+        <div class="fb-btns">
+          <button type="button" class="btn-footer js-backup" id="btnFooterBackup">내 데이터 백업 (.json)</button>
+          <button type="button" class="btn-footer js-restore" id="btnFooterRestore">백업 불러오기</button>
+        </div>
+      </div>
     </div>
     <div class="footer-bottom">
       <p>미래인독학재수학원 · 자기주도학습관리 · 상담 010-2506-9391</p>
-      <p>무료 학습 도구 · 데이터는 이 기기에만 저장</p>
+      <p>무료 학습 도구 · 데이터는 이 기기에만 저장 · 브라우저 기록 삭제 시 초기화될 수 있어요</p>
     </div>
   </div>
 </footer>

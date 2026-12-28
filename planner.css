@@ -880,3 +880,114 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:34px;backgrou
   .edit-btn{padding:8px 10px;font-size:.74rem}
   .carry-banner{padding:9px 11px;font-size:.76rem}
 }
+
+/* ══════════════════════════════════════════════════════════════
+   v3 — 교차검증 반영 · 영상 미니 플레이어 · 보기 토글 · 백업 · 문구 순화
+   ══════════════════════════════════════════════════════════════ */
+/* 카카오톡 인앱 브라우저 경고 배너 */
+.inapp-banner{position:sticky;top:0;z-index:90;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;background:#fff2cc;box-shadow:inset 0 -1px 0 #e6c766;color:#5a4310;font-size:.78rem;font-weight:700;line-height:1.5}
+.inapp-banner b{color:#3f2f08;font-weight:800}
+.inapp-close{flex:none;width:28px;height:28px;border:0;border-radius:8px;background:rgba(90,67,16,.12);color:#5a4310;font-size:1rem;font-weight:800;line-height:1}
+
+/* 히어로 상단 + 고정 플로팅 영상 버튼 */
+.hero-video-row{margin:0 0 10px}
+.video-cta{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 16px;border:0;border-radius:14px;background:linear-gradient(180deg,#d3a644,#b88a28);color:#101c36;font-weight:800;font-size:.92rem;letter-spacing:-0.02em;box-shadow:0 10px 22px rgba(184,138,40,.3);text-align:left;line-height:1.35}
+.video-cta small{font-size:.68rem;font-weight:700;color:#3d2f0c;opacity:.9}
+.video-cta:hover{box-shadow:0 14px 28px rgba(184,138,40,.42)}
+.video-fab{position:fixed;right:16px;bottom:18px;z-index:95;padding:13px 18px;border:0;border-radius:999px;background:linear-gradient(180deg,#d3a644,#b88a28);color:#101c36;font-weight:800;font-size:.88rem;letter-spacing:-0.02em;box-shadow:0 14px 30px rgba(16,28,54,.32),inset 0 0 0 2px rgba(255,255,255,.35);line-height:1.2;white-space:nowrap}
+.video-fab:hover{filter:brightness(1.04)}
+.video-fab:focus-visible{outline:3px solid #14244a;outline-offset:2px}
+
+/* 미니 플레이어 (지연 로드 iframe · 온라인에서만 재생) */
+.video-player{position:fixed;right:16px;bottom:76px;z-index:130;width:min(420px,calc(100% - 24px));background:#fff;border-radius:18px;box-shadow:0 22px 60px rgba(10,20,40,.38),inset 0 0 0 1.5px rgba(20,36,74,.14);overflow:hidden}
+.vp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;background:linear-gradient(135deg,#122043,#14244a 60%,#1d3566);color:#fff}
+.vp-head strong{font-size:.88rem;font-weight:800;letter-spacing:-0.02em}
+.vp-actions{display:flex;align-items:center;gap:6px}
+.vp-ext{font-size:.7rem;font-weight:700;color:#e0bb6c;text-decoration:none;padding:5px 8px;border-radius:8px;background:rgba(255,255,255,.1);white-space:nowrap}
+.vp-ext:hover{background:rgba(255,255,255,.2)}
+.vp-close{flex:none;width:30px;height:30px;border:0;border-radius:9px;background:rgba(255,255,255,.14);color:#fff;font-size:1.15rem;font-weight:800;line-height:1}
+.vp-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:8px 10px 4px;background:#f7f9fd}
+.vp-tab{padding:8px 4px;border:0;border-radius:10px;background:#e9edf5;color:#3d4860;font-size:.74rem;font-weight:800;line-height:1.3}
+.vp-tab small{display:block;font-size:.64rem;font-weight:700;color:#68738b}
+.vp-tab.on{background:var(--navy);color:#fff;box-shadow:0 4px 10px rgba(20,36,74,.2)}
+.vp-tab.on small{color:#cdd6e8}
+.vp-frame{position:relative;margin:6px 10px 8px;border-radius:12px;overflow:hidden;background:#0a1428;aspect-ratio:16 / 9}
+.vp-iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vp-offline{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;text-align:center;color:#e6ecf8;font-size:.82rem;font-weight:700;line-height:1.5;background:radial-gradient(circle at 50% 30%,#1d3566,#0a1428)}
+.vp-note{margin:0;padding:0 12px 10px;font-size:.68rem;color:#68738b;font-weight:600;line-height:1.5}
+@media(max-width:680px){
+  .hero-video-row{margin-bottom:8px}
+  .video-cta{width:100%;justify-content:center;text-align:center;padding:10px 12px;font-size:.86rem}
+  .video-cta small{display:block;width:100%}
+  .video-fab{right:10px;bottom:12px;padding:12px 15px;font-size:.82rem}
+  .video-player{left:8px;right:8px;top:calc(var(--topbar-h) + 58px);bottom:auto;width:auto}
+  .vp-ext{font-size:.66rem;padding:4px 6px}
+}
+
+/* 누적 5분 — 맨 위 1곳에만 표시 */
+.rq-wrap{margin:0 0 14px;border-radius:16px;overflow:hidden;box-shadow:0 8px 22px rgba(20,36,74,.05)}
+.rq-wrap .rq-card{border-top:0;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);border-left:4px solid var(--gold)}
+
+/* 탭 2 보기 토글 + 요일 빠른 이동 */
+.view-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.view-seg{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:#e9edf5}
+.vb-btn{padding:8px 14px;border:0;border-radius:9px;background:transparent;color:#4a5670;font-size:.8rem;font-weight:800;white-space:nowrap}
+.vb-btn.on{background:var(--navy);color:#fff;box-shadow:0 4px 10px rgba(20,36,74,.2)}
+.day-jump{display:flex;gap:4px;flex-wrap:wrap}
+.dj-btn{width:36px;height:36px;border:0;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);color:#3d4860;font-size:.8rem;font-weight:800}
+.dj-btn.today{box-shadow:inset 0 0 0 2px var(--gold);color:#7a5a12;background:#fffaf0}
+.dj-btn.on{background:var(--navy);color:#fff;box-shadow:none}
+.view-note{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:#eef2fb;color:#3d4860;font-size:.76rem;font-weight:700;line-height:1.5}
+
+/* 접힌 카드 원탭 완료 체크 */
+.block-main[role="button"]{cursor:pointer}
+.qchk{flex:none;width:30px;height:30px;border:0;border-radius:9px;background:#fff;box-shadow:inset 0 0 0 1.5px #c5cddb;color:transparent;font-size:.86rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;line-height:1;padding:0}
+.qchk:hover{background:#f1f5fc}
+.qchk.on{background:var(--ok);box-shadow:none;color:#fff}
+@media(max-width:680px){.qchk{width:32px;height:32px}}
+
+/* 추가 보강 범례 · 국어 단위 안내 · 교재 예시 목록 안내 */
+.extra-lg{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;background:#efe9f7;color:#5a3d8a;font-size:.68rem;font-weight:800}
+.goal-note{margin:0 0 6px;padding:6px 9px;border-radius:9px;background:#fffaf0;box-shadow:inset 0 0 0 1px rgba(184,138,40,.3);font-size:.72rem;font-weight:700;color:#6b5518;line-height:1.5}
+.goal-note b{color:#7a5a12;font-weight:800}
+.catalog-note{margin-top:6px;padding:8px 10px;border-radius:10px;background:#eef2fb;color:#3d4860;font-weight:600}
+.subj-card .bk-title{min-width:0}
+
+/* 일요일 과부하 안내 */
+.sun-overload-note{margin:10px 18px 12px;padding:10px 12px;border-radius:11px;background:#fff2e0;box-shadow:inset 0 0 0 1.5px #e3b877;color:#7a4a12;font-size:.78rem;font-weight:700;line-height:1.55}
+.sun-overload-note b{color:#8a3b12;font-weight:800}
+
+/* 탭 3 주간 평가 — 핵심 1분 · 상세 3분 아코디언 */
+.rev-tag{font-size:.68rem;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--gold-soft);color:#7a5a12;white-space:nowrap}
+.rev-lead{margin:0 0 14px;font-size:.82rem;color:#4a5670;font-weight:600;line-height:1.6}
+.rev-lead b{color:var(--navy);font-weight:800}
+.req{display:inline-block;font-size:.64rem;font-weight:800;color:#fff;background:var(--bad);padding:1px 6px;border-radius:999px;line-height:1.5;vertical-align:middle}
+.review-more{margin:6px 0 16px}
+.review-more > summary{padding:12px 15px}
+.review-more .acc-body{padding-top:8px}
+.review-more .field:last-child{margin-bottom:0}
+
+/* 푸터 데이터 백업 */
+.footer-grid{grid-template-columns:1.15fr .9fr 1fr}
+.fb-warn{margin:0 0 9px;font-size:.76rem;color:#e6ecf8;font-weight:600;line-height:1.6}
+.fb-btns{display:flex;flex-wrap:wrap;gap:6px}
+.btn-footer{padding:8px 12px;border:0;border-radius:9px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);color:#fff;font-size:.76rem;font-weight:800;white-space:nowrap}
+.btn-footer:hover{background:rgba(255,255,255,.2)}
+
+/* 1단계 학년 프리셋 4열 (고1·고2·고3·N수생) */
+.grade-preset{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:400px){.grade-preset{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 원래 시간으로 복원 버튼 */
+.edit-btn.restore-btn{background:#fffaf0;box-shadow:inset 0 0 0 1.5px #d9b25a;color:#7a5a12}
+
+@media(max-width:680px){
+  .footer-grid{gap:18px}
+  .view-bar{align-items:stretch}
+  .view-seg{flex:1 1 100%}
+  .vb-btn{flex:1 1 0}
+  .day-jump{flex:1 1 100%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+  .dj-btn{width:auto}
+  .sun-overload-note{margin:8px 13px 10px}
+  .review-form .field{margin-bottom:12px}
+}
