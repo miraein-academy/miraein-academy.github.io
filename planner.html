@@ -31,7 +31,7 @@
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-video-row">
-      <button type="button" class="video-cta js-video-open" id="btnHeroVideo">🎥 영상 보며 따라 하기 <small>0편 입문 2:48 → 2편 사용법 1:46 → 1편 왜 예습·복습 4:34</small></button>
+      <button type="button" class="video-cta js-video-open" id="btnHeroVideo">🎥 영상 · 설명서 <small>설명 영상 3편 · 📖 사용설명서(오프라인도 100%)</small></button>
     </div>
     <p class="kicker">미래인독학재수학원 · 자기주도학습관리 · 미래인 321 학습법</p>
     <h1>딱 3단계로 만드는 <span class="gold">미래인 321 주간 계획표</span></h1>
@@ -53,26 +53,83 @@
   </div>
 </nav>
 
-<!-- ══════════════ 🎥 321 설명 영상 — 고정 플로팅 버튼 + 미니 플레이어 (누를 때만 iframe 지연 로드 · 오프라인 안전) ══════════════ -->
-<button type="button" class="video-fab js-video-open" id="btnVideoFab" aria-controls="videoPlayer" aria-expanded="false">🎥 영상 보며 따라 하기</button>
-<div class="video-player" id="videoPlayer" role="dialog" aria-modal="false" aria-label="321 설명 영상 미니 플레이어" hidden>
+<!-- ══════════════ 🎥 321 설명 영상 · 📖 사용설명서 — 고정 플로팅 버튼 + 미니 창 (영상 iframe은 누를 때만 지연 로드 · 사용설명서는 100% 인라인·오프라인) ══════════════ -->
+<button type="button" class="video-fab js-video-open" id="btnVideoFab" aria-controls="videoPlayer" aria-expanded="false">🎥 영상 · 설명서</button>
+<div class="video-player" id="videoPlayer" role="dialog" aria-modal="false" aria-label="321 설명 영상 · 사용설명서" hidden>
   <div class="vp-head">
-    <strong>🎥 321 설명 영상</strong>
+    <strong id="vpTitle">🎥 321 설명 영상</strong>
     <div class="vp-actions">
       <a class="vp-ext" id="vpExtLink" href="https://www.youtube.com/watch?v=G8n9lRfembQ" target="_blank" rel="noopener">새 탭에서 열기 ↗</a>
-      <button type="button" class="vp-close" id="vpClose" aria-label="영상 창 닫기">×</button>
+      <button type="button" class="vp-close" id="vpClose" aria-label="창 닫기">×</button>
     </div>
   </div>
-  <div class="vp-tabs" role="tablist" aria-label="321 설명 영상 편수">
-    <button type="button" class="vp-tab on" data-vid="0" role="tab" aria-selected="true">0편 입문 <small>2:48</small></button>
-    <button type="button" class="vp-tab" data-vid="2" role="tab" aria-selected="false">2편 사용법 <small>1:46</small></button>
-    <button type="button" class="vp-tab" data-vid="1" role="tab" aria-selected="false">1편 왜 예습·복습 <small>4:34</small></button>
+  <div class="vp-main-tabs" role="tablist" aria-label="설명 영상과 사용설명서">
+    <button type="button" class="vp-main-tab on" data-vmain="video" id="vpMainVideo" role="tab" aria-selected="true" aria-controls="vpPaneVideo">🎥 설명 영상</button>
+    <button type="button" class="vp-main-tab" data-vmain="guide" id="vpMainGuide" role="tab" aria-selected="false" aria-controls="vpPaneGuide" tabindex="-1">📖 사용설명서</button>
   </div>
-  <div class="vp-frame" id="vpFrame">
-    <div class="vp-offline" id="vpOffline">인터넷 연결 시 재생됩니다</div>
-    <iframe id="vpIframe" class="vp-iframe" title="미래인 321 학습법 설명 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe>
+  <div class="vp-pane" id="vpPaneVideo" role="tabpanel" aria-labelledby="vpMainVideo">
+    <div class="vp-tabs" role="tablist" aria-label="321 설명 영상 편수">
+      <button type="button" class="vp-tab on" data-vid="0" role="tab" aria-selected="true">0편 입문 <small>2:48</small></button>
+      <button type="button" class="vp-tab" data-vid="2" role="tab" aria-selected="false">2편 사용법 <small>1:46</small></button>
+      <button type="button" class="vp-tab" data-vid="1" role="tab" aria-selected="false">1편 왜 예습·복습 <small>4:34</small></button>
+    </div>
+    <div class="vp-frame" id="vpFrame">
+      <div class="vp-offline" id="vpOffline">인터넷 연결 시 재생됩니다</div>
+      <iframe id="vpIframe" class="vp-iframe" title="미래인 321 학습법 설명 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe>
+    </div>
+    <p class="vp-note">영상은 인터넷 연결 시 열립니다 · 계획표 기능은 오프라인에서도 그대로 작동해요.</p>
   </div>
-  <p class="vp-note">영상은 인터넷 연결 시 열립니다 · 계획표 기능은 오프라인에서도 그대로 작동해요.</p>
+  <div class="vp-pane" id="vpPaneGuide" role="tabpanel" aria-labelledby="vpMainGuide" hidden>
+    <div class="vp-guide" id="vpGuide" tabindex="0">
+      <section class="vg-sec">
+        <h3><span class="vg-num">0</span>321 학습법 한눈에</h3>
+        <div class="vg-flow">
+          <div class="vg-step vg-3"><b>3번</b><span>모르는 것 · <em>공략</em></span><small>3번 → 2번</small></div>
+          <span class="vg-arrow" aria-hidden="true">→</span>
+          <div class="vg-step vg-2"><b>2번</b><span>겨우 아는 것 · <em>숙달</em></span><small>2번 → 1번</small></div>
+          <span class="vg-arrow" aria-hidden="true">→</span>
+          <div class="vg-step vg-1"><b>1번</b><span>완전 자동화 · <em>유지</em></span><small>1번 → 1번</small></div>
+        </div>
+      </section>
+      <section class="vg-sec">
+        <h3><span class="vg-num">1</span>1 · 3단계 설정<small>계획표 처음 만들기</small></h3>
+        <ol class="vg-list">
+          <li><b>고1 · 고2 · 고3 · N수생</b> 중 내 학년을 누르면 학년에 맞는 시간표가 자동으로 채워집니다.</li>
+          <li>과목별 <b>현재 등급 → 목표 등급</b>(2028 수능 기준 · 국어·수학·영어·통합사회·통합과학)을 고릅니다. 비워 두어도 괜찮습니다.</li>
+          <li>(선택) <b>세부 설정 열기</b>에서 <b>교재·인강·주간 목표량</b>을 과목 카드마다 한 번에 입력합니다. 국어 목표량은 <b>독서+문학 합산 지문 수</b>로 적습니다.</li>
+          <li>맨 아래 <b>내 321 계획표 만들기</b>를 누르면 바로 <b>2 · 내 계획표</b> 탭이 열립니다.</li>
+        </ol>
+      </section>
+      <section class="vg-sec">
+        <h3><span class="vg-num">2</span>2 · 내 계획표<small>매일 사용</small></h3>
+        <ol class="vg-list">
+          <li>다시 열면 <b>오늘 요일</b>이 자동으로 열립니다. 위의 <b>오늘만 보기</b> / <b>전체 보기</b>와 <b>월~일</b> 버튼으로 요일을 옮겨 다닙니다.</li>
+          <li>접힌 카드 오른쪽 <b>네모(✓)</b>를 한 번 누르면 완료! 카드를 펼치지 않아도 됩니다.</li>
+          <li>카드를 눌러 펼친 뒤 <b>1번 · 2번 · 3번</b> 중 솔직하게 체크합니다.</li>
+          <li>사정이 바뀌면 <b>✎ 시간·분량 수정</b>, 처음대로 되돌리려면 <b>↩ 원래 시간으로 복원</b>을 누릅니다.</li>
+          <li>매일 첫 칸의 <b>🔁 누적 5분</b>에서 어제의 2번·3번을 노트 없이 떠올립니다.</li>
+        </ol>
+      </section>
+      <section class="vg-sec">
+        <h3><span class="vg-num">3</span>3 · 일요일 점검<small>다음 주 조정</small></h3>
+        <ol class="vg-list">
+          <li><b>일요일 · 최종 해야 할 일</b>을 먼저 끝냅니다. 토요일까지 못 끝낸 것이 여기 모입니다.</li>
+          <li><b>필수 2칸</b>(<b>평정심</b> · <b>가장 막힌 단원</b>)만 적어도 <b>다음 주 계획표 자동 생성 →</b>을 누를 수 있습니다.</li>
+          <li><b>📤 상담 요약 공유 (카톡·문자)</b>로 보내고, <b>인쇄 (상담용 A4 점검표)</b>로 뽑습니다.</li>
+        </ol>
+      </section>
+      <section class="vg-sec vg-safe">
+        <h3>🔒 데이터 안전 약속</h3>
+        <p>계획표는 <b>이 기기에만</b> 저장되고 밖으로 보내지 않습니다.</p>
+        <ul class="vg-list">
+          <li>매주 1번 <b>내 데이터 백업 (.json)</b>을 눌러 백업 파일을 받아 둡니다.</li>
+          <li>기기를 옮길 땐 새 기기에서 <b>백업 불러오기</b>로 그대로 되돌립니다.</li>
+        </ul>
+      </section>
+      <p class="vg-tip">💡 <b>작은 팁</b> — 인터넷이 없을 때 <b>🎥 설명 영상</b> 탭은 “인터넷 연결 시 재생됩니다”만 뜨고, <b>계획표와 이 사용설명서는 인터넷 없이도 100%</b> 그대로 작동해요.</p>
+      <p class="vg-foot">미래인독학재수학원 · 자기주도학습관리 · 상담 010-2506-9391</p>
+    </div>
+  </div>
 </div>
 
 <main>

@@ -2,6 +2,7 @@
    미래인 321 학습법 주간 계획표 — planner.js (v2)
    · 서버 없음: 모든 데이터는 이 브라우저의 localStorage에만 저장
    · 기준: 미래인 이성희 원장 321 모델(1번·완전 자동화·2번·3번 / 공략·숙달·유지)
+   · v3.1: 창 최상단 메인 탭 2개(🎥 설명 영상 · 📖 사용설명서) · 사용설명서 100% 인라인(오프라인) · 버튼 문구 ‘🎥 영상 · 설명서’ · 여유 칸 배지 ‘여유 칸’
    · v3: 교차검증 반영(멀티과목형 보강 T>=85·상위권 유지 점검·일요일 여유·원래 시간 복원·JSON 백업/복원·
          오늘만 보기·요일 이동·원탭 완료·영상 미니 플레이어·2028 국어 영역·무료 안내 정비)
    · v2: 배치 방식 2종(요일별 과목 집중형 / 매일 시간대별 멀티과목형),
@@ -2645,7 +2646,7 @@
     }
     var open = !!openBlocks[b.id];
     var phaseCls = 'pt-' + (b.phase || '버퍼');
-    var badgeTxt = b.phase || '버퍼';
+    var badgeTxt = b.kind === 'buffer' ? '여유 칸' : (b.phase || '버퍼');
     if (b.kind === 'preview') { badgeTxt = '공략 준비'; phaseCls = 'pt-공략'; }
     if (b.kind === 'recap') { badgeTxt = '보충'; phaseCls = 'pt-숙달'; }
     var isPhase = PHASES.indexOf(b.phase) >= 0;
@@ -3405,8 +3406,33 @@
     '2': { id: 'ZZPqKllK0Ts', watch: 'https://www.youtube.com/watch?v=ZZPqKllK0Ts' },
     '1': { id: 'qj_9iBatkfI', watch: 'https://www.youtube.com/watch?v=qj_9iBatkfI' }
   };
-  var videoKey = '0', videoOpen = false;
+  var videoKey = '0', videoOpen = false, videoMain = 'video';
   function videoOnline() { return !(typeof navigator.onLine === 'boolean' && navigator.onLine === false); }
+  /* v3.1 — 창 최상단 메인 탭: 🎥 설명 영상 | 📖 사용설명서(인라인·오프라인) */
+  function showMainTab(name) {
+    if (name !== 'guide') name = 'video';
+    videoMain = name;
+    var tabs = document.querySelectorAll('#videoPlayer .vp-main-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-vmain') === name;
+      tabs[i].classList.toggle('on', on);
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      tabs[i].tabIndex = on ? 0 : -1;
+    }
+    var pv = $('vpPaneVideo'), pg = $('vpPaneGuide'), ext = $('vpExtLink'), ti = $('vpTitle');
+    if (pv) pv.hidden = name !== 'video';
+    if (pg) pg.hidden = name !== 'guide';
+    if (ext) ext.hidden = name !== 'video';
+    if (ti) ti.textContent = name === 'guide' ? '📖 321 사용설명서' : '🎥 321 설명 영상';
+    if (name === 'video') {
+      showVideoTab(videoKey);
+    } else {
+      var fr0 = $('vpIframe'), off0 = $('vpOffline');
+      if (fr0) { fr0.hidden = true; fr0.removeAttribute('src'); }
+      if (off0) { off0.hidden = false; off0.textContent = '인터넷 연결 시 재생됩니다'; }
+      var g = $('vpGuide'); if (g) g.scrollTop = 0;
+    }
+  }
   function showVideoTab(key) {
     if (!VIDEOS[key]) key = '0';
     videoKey = key;
@@ -3434,7 +3460,8 @@
     box.hidden = false; videoOpen = true;
     var openers = document.querySelectorAll('.js-video-open');
     for (var i = 0; i < openers.length; i++) openers[i].setAttribute('aria-expanded', 'true');
-    showVideoTab(key || videoKey);
+    if (videoMain === 'guide') showMainTab('guide');
+    else showVideoTab(key || videoKey);
   }
   function closeVideo() {
     var box = $('videoPlayer'); if (!box) return;
@@ -3453,13 +3480,17 @@
     for (var j = 0; j < tabs.length; j++) (function (t) {
       t.addEventListener('click', function () { showVideoTab(t.getAttribute('data-vid')); });
     })(tabs[j]);
+    var mtabs = document.querySelectorAll('#videoPlayer .vp-main-tab');
+    for (var k = 0; k < mtabs.length; k++) (function (t) {
+      t.addEventListener('click', function () { showMainTab(t.getAttribute('data-vmain')); });
+    })(mtabs[k]);
     var fr = $('vpIframe');
     if (fr) fr.addEventListener('error', function () {
       fr.hidden = true;
       var off = $('vpOffline'); if (off) { off.hidden = false; off.textContent = '인터넷 연결 시 재생됩니다'; }
     });
-    window.addEventListener('offline', function () { if (videoOpen) showVideoTab(videoKey); });
-    window.addEventListener('online', function () { if (videoOpen) showVideoTab(videoKey); });
+    window.addEventListener('offline', function () { if (videoOpen && videoMain === 'video') showVideoTab(videoKey); });
+    window.addEventListener('online', function () { if (videoOpen && videoMain === 'video') showVideoTab(videoKey); });
   }
   function detectInApp() {
     var ua = navigator.userAgent || '';
@@ -3902,10 +3933,10 @@
   }
 
   window.MiraeinPlanner = {
-    version: 'v3.0',
+    version: 'v3.1',
     snapshot: function () { return JSON.parse(JSON.stringify(state)); },
     viewState: function () { return { view: tab2View, focusDay: tab2FocusDay }; },
-    videoState: function () { var fr = $('vpIframe'); return { open: videoOpen, key: videoKey, src: (fr && fr.getAttribute('src')) || '', hidden: !!(fr && fr.hidden) }; },
+    videoState: function () { var fr = $('vpIframe'), pg = $('vpPaneGuide'); return { open: videoOpen, key: videoKey, main: videoMain, src: (fr && fr.getAttribute('src')) || '', hidden: !!(fr && fr.hidden), guideVisible: !!(pg && !pg.hidden) }; },
     backupData: backupData,
     restoreDataText: restoreDataText,
     capacity: function () { return (state.week && state.profile) ? computeCapacity(state.week, state.profile) : []; },

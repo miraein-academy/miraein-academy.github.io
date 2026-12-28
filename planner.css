@@ -915,6 +915,42 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:34px;backgrou
 .vp-iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vp-offline{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;text-align:center;color:#e6ecf8;font-size:.82rem;font-weight:700;line-height:1.5;background:radial-gradient(circle at 50% 30%,#1d3566,#0a1428)}
 .vp-note{margin:0;padding:0 12px 10px;font-size:.68rem;color:#68738b;font-weight:600;line-height:1.5}
+/* v3.1 — 메인 탭 2개(🎥 설명 영상 · 📖 사용설명서) + 인라인 사용설명서(오프라인 100%) */
+.vp-main-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px 10px 0;background:#f7f9fd}
+.vp-main-tab{padding:9px 6px;border:0;border-radius:10px;background:#e9edf5;color:#3d4860;font-size:.8rem;font-weight:800;letter-spacing:-0.02em;line-height:1.25}
+.vp-main-tab.on{background:linear-gradient(135deg,#14244a,#1d3566);color:#fff;box-shadow:0 4px 10px rgba(20,36,74,.2)}
+.vp-main-tab:focus-visible{outline:3px solid #14244a;outline-offset:2px}
+.vp-pane[hidden]{display:none !important}
+.vp-guide{max-height:min(58vh,520px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:10px 12px 10px;background:#fff;font-size:.78rem;line-height:1.55;color:#26324a}
+.vp-guide:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.vp-guide::-webkit-scrollbar{width:6px}
+.vp-guide::-webkit-scrollbar-thumb{background:#c5cddb;border-radius:999px}
+.vg-sec{padding:0 0 10px;margin:0 0 10px;border-bottom:1px dashed #dbe1ec}
+.vg-sec h3{margin:0 0 6px;font-size:.84rem;font-weight:800;color:#14244a;letter-spacing:-0.02em;display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.3}
+.vg-sec h3 small{font-size:.68rem;font-weight:700;color:#68738b}
+.vg-num{flex:none;width:20px;height:20px;border-radius:6px;background:#14244a;color:#e0bb6c;font-size:.7rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.vg-flow{display:flex;align-items:stretch;gap:4px}
+.vg-step{flex:1 1 0;min-width:0;border-radius:10px;padding:6px 5px;text-align:center;background:#f7f9fd;box-shadow:inset 0 0 0 1px #dbe1ec}
+.vg-step b{display:block;font-size:.86rem;font-weight:800;color:#14244a;line-height:1.2}
+.vg-step span{display:block;font-size:.67rem;font-weight:700;color:#3d4860;line-height:1.3}
+.vg-step em{font-style:normal;color:#8a6416;font-weight:800}
+.vg-step small{display:block;margin-top:3px;font-size:.62rem;font-weight:800;color:#68738b}
+.vg-step.vg-3{background:#fdf3f1;box-shadow:inset 0 0 0 1px #f0c7bd}
+.vg-step.vg-2{background:#fff8e6;box-shadow:inset 0 0 0 1px #ead28f}
+.vg-step.vg-1{background:#eef6ef;box-shadow:inset 0 0 0 1px #bfdcc4}
+.vg-arrow{align-self:center;flex:none;color:#b88a28;font-weight:800;font-size:.8rem}
+.vg-list{margin:0;padding-left:1.3em;list-style:decimal}
+.vg-list li{font-size:.76rem;line-height:1.55;margin:0 0 4px}
+.vg-list li:last-child{margin-bottom:0}
+.vg-list li::marker{color:#b88a28;font-weight:800}
+.vg-safe .vg-list{list-style:disc}
+.vg-list b{color:#14244a;font-weight:800}
+.vg-safe{background:#f7f9fd;border-radius:12px;padding:9px 10px;border-bottom:0}
+.vg-safe h3{margin-bottom:4px}
+.vg-safe p{margin:0 0 4px;font-size:.76rem}
+.vg-tip{margin:0 0 8px;padding:8px 10px;border-radius:10px;background:#fff8e6;box-shadow:inset 0 0 0 1px #ead28f;font-size:.72rem;line-height:1.55;color:#4d3c12}
+.vg-tip b{font-weight:800}
+.vg-foot{margin:0;font-size:.66rem;font-weight:700;color:#68738b;text-align:center}
 @media(max-width:680px){
   .hero-video-row{margin-bottom:8px}
   .video-cta{width:100%;justify-content:center;text-align:center;padding:10px 12px;font-size:.86rem}
@@ -922,6 +958,8 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:34px;backgrou
   .video-fab{right:10px;bottom:12px;padding:12px 15px;font-size:.82rem}
   .video-player{left:8px;right:8px;top:calc(var(--topbar-h) + 58px);bottom:auto;width:auto}
   .vp-ext{font-size:.66rem;padding:4px 6px}
+  .vp-guide{max-height:calc(100vh - var(--topbar-h) - 232px);min-height:200px}
+  .vp-main-tab{padding:10px 6px;font-size:.82rem}
 }
 
 /* 누적 5분 — 맨 위 1곳에만 표시 */
