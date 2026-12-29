@@ -2,6 +2,7 @@
    미래인 321 학습법 주간 계획표 — planner.js (v2)
    · 서버 없음: 모든 데이터는 이 브라우저의 localStorage에만 저장
    · 기준: 미래인 이성희 원장 321 모델(1번·완전 자동화·2번·3번 / 공략·숙달·유지)
+   · v5.0: 단순 유지 — 상단 한 줄 요약(🎯 D-day+목표 · 오늘 달성률 · 🔥 연속 기록) · 3·2·1 체계적 복습 모아 보기(3번 다음 날·2번 3일 뒤·1번 일요일) · 일요일 복습 성적표 카드
    · v4.2: 표준 단원에 한국사1·한국사2 추가(6교과·20코스·81단원·436칩) · v4.1: 성적 기준점 1회
    · v4: 계획표 제목(선택) · 접이식 `+ 단원 고르기 (선택)`(2022 개정 표준 단원 칩 · 기본 닫힘) · `+ 테마 직접 적기 (인강용)`
    · v3.1: 창 최상단 메인 탭 2개(🎥 설명 영상 · 📖 사용설명서) · 사용설명서 100% 인라인(오프라인) · 버튼 문구 ‘🎥 영상 · 설명서’ · 여유 칸 배지 ‘여유 칸’
@@ -316,6 +317,9 @@
           /* v4 — 계획표 제목 · 고른 표준 단원/인강 테마 (없으면 빈 값으로 보정) */
           s.profile.title = String(s.profile.title || '').trim().slice(0, 40);
           s.profile.units = unitSanitize(s.profile.units);
+          /* v5.0 — 🎯 D-day 목표일(선택) · 목표 한 줄은 profile.goal 재사용 (예전 저장본에는 없으므로 빈 값으로 보정) */
+          s.profile.examDate = /^\d{4}-\d{2}-\d{2}$/.test(String(s.profile.examDate || '')) ? String(s.profile.examDate) : '';
+          s.profile.goal = String(s.profile.goal || '').trim().slice(0, 60);
           /* v2.2 — 예전 저장본(curriculum 없음·'2027', 계열, 탐구 1·2, 선택 과목)을 여는 즉시 2028 기준으로 변환 */
           var profChanged = migrateProfile2028(s.profile);
           var queueBefore = s.reviewQueue.length;
@@ -1583,50 +1587,308 @@
     showToast('🎓 1번 졸업! ' + rqLabelE(e) + ' — 누적 큐에서 뺐어요.');
     return e;
   }
+  /* 아직 3번/2번 — 그대로 두고 다시 예약 (3번은 다음 날 · 2번은 3일 뒤) */
   function rqAgainByKey(key) {
     var q = state.reviewQueue || [], idx = rqFindIndex(key);
     if (idx < 0) return null;
     var e = q[idx], today = isoDate(new Date());
-    e.state = 2;
-    if (today > String(e.lastDate || '')) e.lastDate = today;   /* 오늘 다시 봤으니 '가장 오래 안 본' 줄에서 뒤로 */
+    var st = e.state === 3 ? 3 : 2;
+    e.state = st;
+    if (today > String(e.lastDate || '')) e.lastDate = today;   /* 오늘 다시 봤으니 다음 복습일이 오늘부터 다시 계산 */
     e.updatedAt = new Date().toISOString();
-    showToast('아직 2번 — ' + rqLabelE(e) + ' 내일 다시 챙겨 드려요.');
+    v5LogReview(e, st, st, 'again');
+    showToast(st === 3 ? ('아직 3번 — ' + rqLabelE(e) + ' 내일 다시 챙겨 드려요.') : ('아직 2번 — ' + rqLabelE(e) + ' 3일 뒤 다시 챙겨 드려요.'));
     return e;
   }
+  /* v5.0 — 복습 항목 1줄: 밀림·오늘·예정 표시 + ✓ 복습 완료(원터치) + 아직 3번/2번 */
   function rqItemHTML(it) {
-    var st = it.state === 3 ? 3 : 2;
-    var dt = it.lastDate ? (mdLabel(it.lastDate) + ' (' + dowKo(it.lastDate) + ')') : '-';
-    return '<li class="rq-item" data-rq-key="' + esc(it.key) + '">' +
+    var s = it.state === 3 ? 3 : 2;
+    var stt = v5RqStatus(it);
+    var dueTxt = mdLabel(stt.due);
+    var rule = s === 3 ? '3번 공략 · 다음 날 복습' : '2번 숙달 · 3일 간격';
+    var when = stt.code === 'late' ? ('밀림 ' + stt.late + '일 · ' + dueTxt + ' 예정')
+      : (stt.code === 'today' ? ('오늘 복습 · ' + dueTxt) : (stt.label + ' 예정 · ' + dueTxt));
+    var goTxt = s === 3 ? '✓ 복습 완료 → 2번' : '✓ 복습 완료 → 1번 졸업';
+    return '<li class="rq-item rq-' + stt.code + '" data-rq-key="' + esc(it.key) + '" data-rq-state="' + s + '" data-rq-due="' + esc(stt.due) + '" data-rq-code="' + stt.code + '">' +
       '<div class="rq-info">' +
+        '<span class="rq-pill rq-pill-' + stt.code + '">' + esc(stt.label) + '</span>' +
         '<span class="rq-subj">' + esc(it.subject || '공통') + (it.area ? ' <em>' + esc(it.area) + '</em>' : '') + '</span>' +
         '<span class="rq-unit">' + esc(it.title || '') + '</span>' +
-        '<span class="rq-meta"><span class="st-dot st-' + st + '">' + st + '</span>' + st + '번 · 최근 ' + esc(dt) + '</span>' +
+        '<span class="rq-meta"><span class="st-dot st-' + s + '">' + s + '</span>' + rule + ' · ' + esc(when) + '</span>' +
       '</div>' +
       '<div class="rq-btns">' +
-        '<button type="button" class="rq-btn rq-grad" data-act="rq-grad" data-key="' + esc(it.key) + '">1번 졸업!</button>' +
-        '<button type="button" class="rq-btn rq-again" data-act="rq-again" data-key="' + esc(it.key) + '">아직 2번</button>' +
+        '<button type="button" class="rq-btn rq-go" data-act="rq-go" data-key="' + esc(it.key) + '">' + goTxt + '</button>' +
+        '<button type="button" class="rq-btn rq-again" data-act="rq-again" data-key="' + esc(it.key) + '">' + (s === 3 ? '아직 3번' : '아직 2번') + '</button>' +
       '</div>' +
     '</li>';
   }
-  /* 매일 첫 학습 블록 전에 딱 1장 — 🔁 누적 5분 카드 */
+  /* v5.0 — 🔁 오늘 복습: 3·2·1 주기로 오늘 복습할 항목을 자동으로 모아 보기 (밀림 → 오늘 → 예정) */
   function rqCardHTML(day) {
-    var top = rqTop(), total = (state.reviewQueue || []).length;
+    var lists = v5RqLists();
+    var total = lists.total, dueN = lists.due.length, soonN = lists.soon.length;
     var body;
-    if (!top.length) {
-      body = '<p class="rq-empty">아직 쌓인 2·3번이 없어요 — 공부 후 2번·3번을 누르면 내일 자동으로 챙겨 드려요!</p>';
+    if (!total) {
+      body = '<p class="rq-empty">아직 쌓인 2·3번이 없어요 — 공부한 뒤 카드에서 <b>2번·3번</b>을 누르면 3번은 다음 날, 2번은 3일 뒤 자동으로 여기 모여요!</p>';
     } else {
-      body = '<ul class="rq-list">' + top.map(rqItemHTML).join('') + '</ul>' +
-        (total > top.length ? '<p class="rq-foot">쌓인 2·3번 ' + total + '개 중 가장 오래 안 본 ' + top.length + '개만 보여요.</p>' : '');
+      var dueTop = lists.due.slice(0, V5.RQ_DUE_MAX);
+      var soonTop = lists.soon.slice(0, V5.RQ_SOON_MAX);
+      body = '';
+      if (dueTop.length) {
+        body += '<ul class="rq-list rq-list-due">' + dueTop.map(function (x) { return rqItemHTML(x.it); }).join('') + '</ul>';
+      } else {
+        body += '<p class="rq-empty rq-empty-today">오늘 할 복습은 없어요 — 아래 예정 항목을 미리 해도 좋아요.</p>';
+      }
+      if (soonTop.length) {
+        body += '<p class="rq-soon-head">예정 <b>' + soonN + '</b>개' + (soonN > soonTop.length ? ' (가까운 ' + soonTop.length + '개)' : '') + '</p>' +
+          '<ul class="rq-list rq-list-soon">' + soonTop.map(function (x) { return rqItemHTML(x.it); }).join('') + '</ul>';
+      }
+      if (dueN > dueTop.length) body += '<p class="rq-foot">오늘·밀림 ' + dueN + '개 중 ' + dueTop.length + '개만 보여요.</p>';
     }
-    return '<li class="rq-card" data-rq-day="' + esc(day.key) + '">' +
+    return '<li class="rq-card" data-rq-day="' + esc(day.key) + '" data-rq-total="' + total + '" data-rq-due-count="' + dueN + '" data-rq-soon-count="' + soonN + '">' +
       '<div class="rq-head">' +
-        '<strong class="rq-title">🔁 누적 5분 — 1번 될 때까지 자동 복습</strong>' +
-        '<span class="rq-time">매일 첫 칸</span>' +
+        '<strong class="rq-title">🔁 오늘 복습 — 3·2·1 자동 모아 보기</strong>' +
+        '<span class="rq-time">오늘·밀림 ' + dueN + ' · 예정 ' + soonN + '</span>' +
       '</div>' +
-      '<p class="rq-guide">노트 없이 머릿속으로 떠올려 보세요! 이제 바로 나오면 <b>1번</b> 탭해서 졸업! <span class="rq-guide-sub">노트 정리는 선택, 머릿속 5분 떠올리기가 기본!</span></p>' +
+      '<p class="rq-guide">3번(공략)은 <b>다음 날</b> · 2번(숙달)은 <b>3일 뒤</b> · 1번(유지)은 <b>일요일 점검</b>. 다 되면 <b>✓ 복습 완료</b> 한 번만 누르세요. <span class="rq-guide-sub">노트 없이 5분 떠올리기 — 정리는 선택!</span></p>' +
       body +
     '</li>';
   }
+
+  /* ══════════════════════════════════════════════════════
+     v5.0 — 단순 유지 · 3·2·1 복습 점검
+     · 🎯 D-day + 목표 한 줄 (목표일 = profile.examDate · 목표 = profile.goal — localStorage 자동 저장)
+     · 오늘 달성률 미니 바 (N/M 완료 · %) + 🔥 연속 기록 (그날 1칸 이상 완료한 날만 이어 셈 · 벌칙 없음)
+     · 🔁 오늘 복습 — 3번(공략)=다음 날 · 2번(숙달)=3일 뒤 · 1번(유지)=일요일 점검 주기로 자동 모아 보기
+       (밀림·오늘·예정 표시 · ✓ 복습 완료 한 번 → 3번은 2번으로 / 2번은 1번 졸업)
+     · 📊 이번 주 321 복습 성적표 (완료율 · 3/2/1 복습 처리 건수 · 연속 기록 · 다음 주 우선 복습 대상)
+     ══════════════════════════════════════════════════════ */
+  var V5 = {
+    K_DAILY: 'miraein-planner-daily-v1',        /* { 'YYYY-MM-DD': { done, total } } — 연속 기록용 날짜별 완료 칸 */
+    K_RLOG: 'miraein-planner-review-log-v1',    /* [{ date, key, subject, area, title, from, to, action }] — 복습 처리 기록 */
+    RQ_GAP: { 3: 1, 2: 3 },                     /* 3번 공략 → 다음 날(1일) · 2번 숙달 → 3일 뒤 · 1번 유지 → 주간(일요일) 점검 */
+    RQ_DUE_MAX: 5,
+    RQ_SOON_MAX: 2,
+    LOG_MAX: 300,
+    DAILY_KEEP_DAYS: 200
+  };
+  var tbGoalOpen = false;
+
+  function v5ReadDaily() {
+    var raw = cloudRead(V5.K_DAILY);
+    if (!raw) return {};
+    try { var o = JSON.parse(raw); return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {}; } catch (e) { return {}; }
+  }
+  function v5WriteDaily(o) { cloudWrite(V5.K_DAILY, JSON.stringify(o)); }
+  function v5ReadLog() {
+    var raw = cloudRead(V5.K_RLOG);
+    if (!raw) return [];
+    try { var a = JSON.parse(raw); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+  }
+  function v5WriteLog(a) { cloudWrite(V5.K_RLOG, JSON.stringify(a.slice(-V5.LOG_MAX))); }
+
+  /* 이번 주 계획표의 날짜별 완료 칸을 연속 기록 저장소에 반영 (오늘·지난 날만) */
+  function v5SyncDaily() {
+    var hist = v5ReadDaily();
+    if (!state.week || !state.week.days) return hist;
+    var today = isoDate(new Date());
+    var changed = false;
+    state.week.days.forEach(function (d) {
+      if (!d.date || d.date > today) return;
+      var st = dayStat(d);
+      if (!st.total) return;
+      var cur = hist[d.date];
+      if (st.done > 0 || d.date === today) {
+        if (!cur || cur.done !== st.done || cur.total !== st.total) { hist[d.date] = { done: st.done, total: st.total }; changed = true; }
+      }
+    });
+    if (changed) {
+      var cut = addDays(today, -V5.DAILY_KEEP_DAYS);
+      Object.keys(hist).forEach(function (k) { if (k < cut) delete hist[k]; });
+      v5WriteDaily(hist);
+    }
+    return hist;
+  }
+  /* 🔥 연속 기록 — 그날 1칸 이상 완료하면 1일. 오늘 아직 덜 했어도 어제까지 이어진 기록은 그대로 보여 준다(끊김 문구 없음) */
+  function v5Streak() {
+    var hist = v5SyncDaily();
+    function ok(d) { var h = hist[d]; return !!(h && Number(h.done) >= 1); }
+    var today = isoDate(new Date());
+    var d = ok(today) ? today : addDays(today, -1);
+    var n = 0;
+    while (ok(d)) { n++; d = addDays(d, -1); }
+    return n;
+  }
+
+  /* 🎯 D-day + 목표 한 줄 */
+  function v5Goal() {
+    var p = state.profile || {};
+    return { date: String(p.examDate || ''), goal: String(p.goal || '') };
+  }
+  function v5DaysLeft(iso) {
+    if (!iso) return null;
+    return Math.round((parseISO(iso) - parseISO(isoDate(new Date()))) / 86400000);
+  }
+  function v5DdayText() {
+    var g = v5Goal();
+    if (!g.date) return '';
+    var d = v5DaysLeft(g.date);
+    if (d > 0) return 'D-' + d;
+    if (d === 0) return 'D-DAY';
+    return 'D+' + Math.abs(d);
+  }
+  function v5SaveGoal(date, goal) {
+    if (!state.profile) return;
+    date = String(date || '').trim();
+    if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) date = '';
+    goal = String(goal || '').trim().slice(0, 60);
+    state.profile.examDate = date;
+    state.profile.goal = goal;
+    var fg = $('f-goal'); if (fg) fg.value = goal;
+    saveState();
+    tbGoalOpen = false;
+    renderTab2();
+    renderTab3();
+    cloudNotify('체크갱신');
+  }
+  /* 탭 2 맨 위 — 상단 한 줄 요약 (D-day·목표 / 오늘 달성률 미니 바 / 연속 기록) */
+  function renderTodayBar() {
+    var bar = $('todayBar');
+    if (!bar) return;
+    var has = !!(state.week && state.profile);
+    bar.hidden = !has;
+    if (!has) return;
+    var g = v5Goal(), dday = v5DdayText();
+    var dd = $('tbDday'), gt = $('tbGoalText'), btn = $('tbGoalBtn'), form = $('tbGoalForm');
+    if (dd) { dd.textContent = dday ? ('🎯 ' + dday) : '🎯 D-day'; dd.classList.toggle('on', !!dday); }
+    if (gt) {
+      gt.textContent = g.goal || (dday ? '목표 한 줄 적기' : '목표일·목표 한 줄 정하기');
+      gt.classList.toggle('empty', !g.goal);
+    }
+    if (btn) {
+      btn.setAttribute('aria-expanded', tbGoalOpen ? 'true' : 'false');
+      btn.title = (g.date ? '목표일 ' + fmtDate(g.date) + (dday ? ' (' + dday + ')' : '') + ' · ' : '') + '눌러서 목표일·목표 한 줄 고치기';
+    }
+    if (form) form.hidden = !tbGoalOpen;
+    var today = isoDate(new Date());
+    var day = null;
+    for (var i = 0; i < state.week.days.length; i++) if (state.week.days[i].date === today) { day = state.week.days[i]; break; }
+    var st, lab;
+    if (day) { st = dayStat(day); lab = '오늘'; }
+    else { st = computeStats(state.week); lab = '이번 주'; }
+    var pc = pct(st.done, st.total);
+    setText('tbTodayLabel', lab);
+    setText('tbTodayCount', st.total ? (st.done + '/' + st.total + ' 완료 · ' + pc + '%') : '학습 칸 없음');
+    var fill = $('tbMiniFill'); if (fill) fill.style.width = pc + '%';
+    var mini = fill && fill.parentNode ? fill.parentNode : null;
+    if (mini) mini.setAttribute('aria-label', lab + ' 달성률 ' + pc + '%');
+    var streak = v5Streak();
+    var ss = $('tbStreak');
+    if (ss) { ss.textContent = '🔥 연속 기록 ' + streak + '일'; ss.classList.toggle('zero', streak === 0); }
+  }
+
+  /* ── 3·2·1 복습 주기 — 오늘 복습할 항목 자동 모아 보기 ── */
+  function v5RqDue(it) {
+    var base = (it && /^\d{4}-\d{2}-\d{2}$/.test(String(it.lastDate || ''))) ? it.lastDate : isoDate(new Date());
+    var gap = V5.RQ_GAP[(it && it.state === 3) ? 3 : 2] || 3;
+    return addDays(base, gap);
+  }
+  function v5RqStatus(it) {
+    var due = v5RqDue(it);
+    var diff = Math.round((parseISO(due) - parseISO(isoDate(new Date()))) / 86400000);
+    if (diff < 0) return { code: 'late', due: due, late: -diff, sort: diff, label: '밀림 ' + (-diff) + '일' };
+    if (diff === 0) return { code: 'today', due: due, late: 0, sort: 0, label: '오늘' };
+    return { code: 'soon', due: due, late: 0, sort: diff, label: diff === 1 ? '내일' : (diff + '일 후') };
+  }
+  function v5RqLists() {
+    var all = (state.reviewQueue || []).map(function (it) { return { it: it, st: v5RqStatus(it) }; });
+    function cmp(a, b) {
+      if (a.st.sort !== b.st.sort) return a.st.sort - b.st.sort;
+      var as = a.it.state === 3 ? 0 : 1, bs = b.it.state === 3 ? 0 : 1;
+      if (as !== bs) return as - bs;
+      return String(a.it.key || '').localeCompare(String(b.it.key || ''));
+    }
+    var due = all.filter(function (x) { return x.st.code !== 'soon'; }).sort(cmp);
+    var soon = all.filter(function (x) { return x.st.code === 'soon'; }).sort(cmp);
+    return { due: due, soon: soon, total: all.length };
+  }
+  function v5LogReview(it, from, to, action) {
+    var log = v5ReadLog();
+    log.push({
+      date: isoDate(new Date()), key: it.key, subject: it.subject || '', area: it.area || '', title: it.title || '',
+      from: from, to: to, action: action, at: new Date().toISOString()
+    });
+    v5WriteLog(log);
+  }
+  /* ✓ 복습 완료 한 번 — 3번은 2번(숙달·3일 뒤)으로, 2번은 1번(유지) 졸업 */
+  function v5RqComplete(key) {
+    var q = state.reviewQueue || [], idx = rqFindIndex(key);
+    if (idx < 0) return null;
+    var e = q[idx], today = isoDate(new Date());
+    if (e.state === 3) {
+      e.state = 2; e.lastDate = today; e.updatedAt = new Date().toISOString();
+      v5LogReview(e, 3, 2, 'done');
+      showToast('✓ 3번 공략 복습 완료 — 2번(숙달)으로 올라갔어요. 3일 뒤 다시 챙길게요.');
+      return e;
+    }
+    var item = Object.assign({}, e);
+    v5LogReview(item, 2, 1, 'done');
+    q.splice(idx, 1);
+    showToast('🎓 2번 숙달 복습 완료 — 1번(유지) 졸업! 일요일에 가볍게 점검해요.');
+    return item;
+  }
+
+  /* 📊 3 · 일요일 점검 맨 위 — 이번 주 321 복습 성적표 (1장 요약) */
+  function renderWeeklyReport() {
+    var card = $('weeklyReportCard');
+    if (!card) return;
+    var has = !!(state.week && state.profile);
+    card.hidden = !has;
+    if (!has) return;
+    var week = state.week, p = state.profile, s = computeStats(week);
+    var pc = pct(s.done, s.total);
+    var ttl = String(p.title || '').trim();
+    setText('reportWeek', week.no + '주차 · ' + shortRange(week.startDate));
+    setText('reportSub', [p.name || '학생', week.label, ttl].filter(Boolean).join(' · '));
+    setText('reportRate', pc + '%');
+    setText('reportRateSub', s.done + '/' + s.total + '칸 완료');
+    var bars = $('reportPhaseBars');
+    if (bars) bars.innerHTML = PHASES.map(function (ph) {
+      var bp = s.byPhase[ph], p2 = pct(bp.d, bp.t);
+      var cls = ph === '공략' ? 'rp-gong' : (ph === '숙달' ? 'rp-suk' : 'rp-yu');
+      return '<div class="rp-bar"><span>' + ph + '</span><i><b class="' + cls + '" style="width:' + p2 + '%"></b></i><em>' + p2 + '%</em></div>';
+    }).join('');
+    var wStart = /^\d{4}-\d{2}-\d{2}$/.test(String(week.startDate || '')) ? week.startDate : '';
+    var wEnd = wStart ? addDays(wStart, 6) : '';
+    var c3 = 0, c2 = 0;
+    v5ReadLog().forEach(function (r) {
+      if (!r || !r.date || !wStart || r.date < wStart || r.date > wEnd) return;
+      if (r.from === 3) c3++; else if (r.from === 2) c2++;
+    });
+    setText('reportRev3', String(c3));
+    setText('reportRev2', String(c2));
+    setText('reportRev1', String(s.states[1]));
+    setText('reportStreak', v5Streak() + '일');
+    var host = $('reportNextList');
+    if (host) {
+      var next = (state.reviewQueue || []).slice().sort(function (a, b) {
+        var as = a.state === 3 ? 0 : 1, bs = b.state === 3 ? 0 : 1;
+        if (as !== bs) return as - bs;
+        return String(a.lastDate || '').localeCompare(String(b.lastDate || '')) || String(a.key || '').localeCompare(String(b.key || ''));
+      }).slice(0, 3);
+      if (!next.length) {
+        host.innerHTML = '<li class="rp-next-empty">다음 주 우선 복습 대상 없음 — 이번 주에 쌓인 2·3번이 없어요.</li>';
+      } else {
+        host.innerHTML = next.map(function (it) {
+          var stt = v5RqStatus(it), stn = it.state === 3 ? 3 : 2;
+          return '<li><span class="st-dot st-' + stn + '">' + stn + '</span>' +
+            '<b>' + esc(it.subject || '공통') + (it.area ? ' ' + esc(it.area) : '') + '</b>' +
+            '<span>' + esc(it.title || '') + '</span>' +
+            '<em>' + (stn === 3 ? '3번 공략' : '2번 숙달') + ' · ' + esc(stt.label) + '</em></li>';
+        }).join('');
+      }
+    }
+  }
+
   function computeCapacity(week, p) {
     var subs = getSubjects(p);
     var alloc = {}, taskMin = {}, totalMin = 0;
@@ -2440,6 +2702,7 @@
       title: planTitleValue(),
       units: unitSanitize(selectedUnits),
       goal: $('f-goal').value.trim(),
+      examDate: (state.profile && state.profile.examDate) || '',   /* v5.0 — 목표일(상단 D-day)은 세부 설정 저장에도 유지 */
       curriculum: '2028',
       hope: $('f-hope').value.trim(), gpa: $('f-gpa').value.trim(),
       special1: $('f-special1').value.trim(), special2: $('f-special2').value.trim(),
@@ -2917,6 +3180,7 @@
     /* v3 — 🔁 누적 5분 카드는 맨 위 1곳에만 */
     var rqHost = $('rqHost');
     if (rqHost) { rqHost.hidden = false; rqHost.innerHTML = rqCardHTML({ key: 'top' }); }
+    renderTodayBar();   /* v5.0 — 상단 한 줄 요약 (🎯 D-day·목표 · 오늘 달성률 미니 바 · 🔥 연속 기록) */
     /* v3 — [오늘만 보기 | 전체 보기] 토글 + 요일 빠른 이동(월~일) */
     var todayKey = dayOfDate(week, isoDate(new Date()));
     var bar = $('weekViewBar'); if (bar) bar.hidden = false;
@@ -3078,6 +3342,9 @@
       return '<div class="mbar-row"><span class="mname">' + ph + '</span><span class="mbar-track"><i class="' + PHASE_CLS[ph] + '" style="width:' + pc + '%"></i></span><b>' + bp.d + '/' + bp.t + ' · ' + pc + '%</b></div>';
     }).join('') +
       '<p class="hint" style="margin:4px 0 0">하루 마무리 10분 <b>' + s.wrapDone + '/' + s.wrapTotal + '일</b> · 일요일 총복습 <b>' + (s.weeklyDone ? '완료' : '미완료') + '</b> · 밀린 공부 여유 칸 <b>' + (s.bufferDone ? '사용' : '여유') + '</b> · 미표시 <b>' + s.none + '</b>' + (s.fixed ? ' · 🔒 고정 일정 <b>' + s.fixed + '칸</b>' : '') + '</p>';
+
+    /* v5.0 — 📊 이번 주 321 복습 성적표 카드 (딥네이비·샴페인골드 1장) */
+    renderWeeklyReport();
 
     /* 평가 입력값 복원 */
     var rv = week.review || (week.review = defaultReview());
@@ -3592,6 +3859,9 @@
     /* v4 — 계획표 제목 · 단원/테마 · 서랍 상태 초기화 */
     cloudWrite(K_PLAN_TITLE, null);
     cloudWrite(K_UNITS_DRAFT, null);
+    /* v5.0 — 연속 기록 · 복습 처리 기록 초기화 */
+    cloudWrite(V5.K_DAILY, null);
+    cloudWrite(V5.K_RLOG, null);
     selectedUnits = [];
     unitView = { subjectId: '', courseId: '' };
     var udr = $('unitDrawer'); if (udr) udr.open = false;
@@ -3705,6 +3975,30 @@
     $('btnIcs').addEventListener('click', downloadIcs);
     $('btnRegen').addEventListener('click', regenCurrentWeek);
 
+    /* v5.0 — 상단 한 줄 요약: 🎯 D-day · 목표 한 줄 (누르면 그 자리에서 고치기) */
+    var tbBtn = $('tbGoalBtn'), tbForm = $('tbGoalForm');
+    if (tbBtn) tbBtn.addEventListener('click', function () {
+      tbGoalOpen = !tbGoalOpen;
+      if (tbGoalOpen) {
+        var g0 = v5Goal();
+        if ($('tbDate')) $('tbDate').value = g0.date;
+        if ($('tbGoal')) $('tbGoal').value = g0.goal;
+      }
+      renderTodayBar();
+      if (tbGoalOpen && $('tbGoal')) { try { $('tbGoal').focus(); } catch (e) {} }
+    });
+    if (tbForm) tbForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      v5SaveGoal($('tbDate') ? $('tbDate').value : '', $('tbGoal') ? $('tbGoal').value : '');
+      var g2 = v5Goal();
+      showToast((g2.date || g2.goal) ? ('🎯 목표를 저장했어요.' + (g2.date ? ' (' + v5DdayText() + ')' : '')) : '🎯 목표를 비웠어요.');
+    });
+    if ($('tbCancel')) $('tbCancel').addEventListener('click', function () { tbGoalOpen = false; renderTodayBar(); });
+    if ($('tbClear')) $('tbClear').addEventListener('click', function () {
+      v5SaveGoal('', '');
+      showToast('🎯 목표일·목표 한 줄을 비웠어요.');
+    });
+
     $('weekList').addEventListener('click', function (e) {
       var el = e.target.closest('[data-act]');
       if (!el) return;
@@ -3720,7 +4014,11 @@
         }
         saveState(); cloudNotify('체크갱신'); renderTab2(); return;
       }
-      /* 🔁 누적 5분 카드 — [1번 졸업!] / [아직 2번] */
+      /* 🔁 오늘 복습 카드 — [✓ 복습 완료] / [아직 3번·2번] (구버전 rq-grad 버튼도 계속 동작) */
+      if (act === 'rq-go') {
+        if (v5RqComplete(el.getAttribute('data-key'))) { saveState(); cloudNotify('체크갱신'); renderTab2(); renderTab3(); }
+        return;
+      }
       if (act === 'rq-grad') {
         if (rqGradByKey(el.getAttribute('data-key'))) { saveState(); cloudNotify('체크갱신'); renderTab2(); }
         return;
@@ -3822,6 +4120,25 @@
       var kid = main.getAttribute('data-id');
       if (openBlocks[kid]) delete openBlocks[kid]; else openBlocks[kid] = true;
       renderTab2();
+    });
+    /* v5.0 — 🔁 오늘 복습 카드 위임 처리 (rqHost는 weekList 밖에 있어 따로 받는다) */
+    var rqHostEl = $('rqHost');
+    if (rqHostEl) rqHostEl.addEventListener('click', function (e) {
+      var rel = e.target.closest('[data-act]');
+      if (!rel) return;
+      var ract = rel.getAttribute('data-act'), rkey = rel.getAttribute('data-key');
+      if (ract === 'rq-go') {
+        if (v5RqComplete(rkey)) { saveState(); cloudNotify('체크갱신'); renderTab2(); renderTab3(); }
+        return;
+      }
+      if (ract === 'rq-grad') {
+        if (rqGradByKey(rkey)) { saveState(); cloudNotify('체크갱신'); renderTab2(); renderTab3(); }
+        return;
+      }
+      if (ract === 'rq-again') {
+        if (rqAgainByKey(rkey)) { saveState(); cloudNotify('체크갱신'); renderTab2(); renderTab3(); }
+        return;
+      }
     });
     /* v3 — [오늘만 보기 | 전체 보기] · 요일 빠른 이동(월~일) */
     var wvb = $('weekViewBar');
@@ -5153,8 +5470,25 @@
   }
 
   window.MiraeinPlanner = {
-    version: 'v4.2',
+    version: 'v5.0',
     title: planTitleValue,
+    v5: {
+      goal: function () { return v5Goal(); },
+      dday: v5DdayText,
+      streak: v5Streak,
+      daily: function () { return v5ReadDaily(); },
+      reviewLog: function () { return v5ReadLog(); },
+      reviewStatus: function (key) {
+        var q = state.reviewQueue || [];
+        for (var i = 0; i < q.length; i++) if (q[i].key === key) { var st = v5RqStatus(q[i]); return { state: q[i].state, due: st.due, code: st.code, late: st.late, label: st.label }; }
+        return null;
+      },
+      reviewLists: function () {
+        var l = v5RqLists();
+        function pack(x) { return { key: x.it.key, state: x.it.state, due: x.st.due, code: x.st.code, late: x.st.late, label: x.st.label }; }
+        return { due: l.due.map(pack), soon: l.soon.map(pack), total: l.total };
+      }
+    },
     units: {
       catalog: function () { return { version: (UNITS_CATALOG && UNITS_CATALOG.version) || '', cnNote: unitCnNote(), counts: unitCatalogCounts() }; },
       selected: function () { return JSON.parse(JSON.stringify(selectedUnits)); },

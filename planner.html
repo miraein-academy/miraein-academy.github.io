@@ -115,16 +115,18 @@
       <section class="vg-sec">
         <h3><span class="vg-num">2</span>2 · 내 계획표<small>매일 사용</small></h3>
         <ol class="vg-list">
-          <li>다시 열면 <b>오늘 요일</b>이 자동으로 열립니다. 위의 <b>오늘만 보기</b> / <b>전체 보기</b>와 <b>월~일</b> 버튼으로 요일을 옮겨 다닙니다.</li>
+          <li>다시 열면 <b>오늘 요일</b>이 자동으로 열립니다. 맨 위 <b>🎯 D-day · 목표 한 줄</b>은 눌러서 고치고, <b>오늘 3/5 완료 · 60%</b> 미니 바와 <b>🔥 연속 기록</b>은 1칸 이상 완료한 날만 이어서 셉니다.</li>
+          <li>위의 <b>오늘만 보기</b> / <b>전체 보기</b>와 <b>월~일</b> 버튼으로 요일을 옮겨 다닙니다.</li>
           <li>접힌 카드 오른쪽 <b>네모(✓)</b>를 한 번 누르면 완료! 카드를 펼치지 않아도 됩니다.</li>
           <li>카드를 눌러 펼친 뒤 <b>1번 · 2번 · 3번</b> 중 솔직하게 체크합니다.</li>
           <li>사정이 바뀌면 <b>✎ 시간·분량 수정</b>, 처음대로 되돌리려면 <b>↩ 원래 시간으로 복원</b>을 누릅니다.</li>
-          <li>매일 첫 칸의 <b>🔁 누적 5분</b>에서 어제의 2번·3번을 노트 없이 떠올립니다.</li>
+          <li><b>🔁 오늘 복습</b> 카드에 3번은 다음 날 · 2번은 3일 뒤 · 1번은 일요일 점검으로 자동으로 모여요(밀림·예정 표시). 할 것 다 되면 <b>✓ 복습 완료</b> 한 번만 누르면 상태가 저절로 바뀝니다 (3번 → 2번 → 1번 졸업).</li>
         </ol>
       </section>
       <section class="vg-sec">
         <h3><span class="vg-num">3</span>3 · 일요일 점검<small>다음 주 조정</small></h3>
         <ol class="vg-list">
+          <li>맨 위 <b>📊 이번 주 321 복습 성적표</b>에서 이번 주 완료율 · 3·2·1 복습 처리 건수 · 연속 기록 · 다음 주 우선 복습 대상을 한 장으로 확인합니다.</li>
           <li><b>일요일 · 최종 해야 할 일</b>을 먼저 끝냅니다. 토요일까지 못 끝낸 것이 여기 모입니다.</li>
           <li><b>필수 2칸</b>(<b>평정심</b> · <b>가장 막힌 단원</b>)만 적어도 <b>다음 주 계획표 자동 생성 →</b>을 누를 수 있습니다.</li>
           <li><b>📤 상담 요약 공유 (카톡·문자)</b>로 보내고, <b>인쇄 (상담용 A4 점검표)</b>로 뽑습니다.</li>
@@ -576,6 +578,32 @@
   </div>
 
   <div id="planBody" hidden>
+    <!-- ══════════════ v5.0 · 상단 한 줄 요약 — 🎯 D-day + 목표 한 줄 · 오늘 달성률 · 🔥 연속 기록 (얇게 2줄) ══════════════ -->
+    <section class="card today-bar" id="todayBar" aria-label="오늘 요약 — D-day, 목표, 오늘 달성률, 연속 기록">
+      <button type="button" class="tb-head" id="tbGoalBtn" aria-expanded="false" aria-controls="tbGoalForm" title="눌러서 목표일 · 목표 한 줄 고치기">
+        <span class="tb-dday" id="tbDday">🎯 D-day</span>
+        <span class="tb-goal empty" id="tbGoalText">목표일·목표 한 줄 정하기</span>
+        <span class="tb-edit" aria-hidden="true">✎</span>
+      </button>
+      <form class="tb-form" id="tbGoalForm" hidden novalidate>
+        <div class="tb-fields">
+          <label class="tb-field"><span>목표일 <em>(선택)</em></span><input class="input" id="tbDate" type="date" aria-label="목표일"></label>
+          <label class="tb-field"><span>목표 한 줄 <em>(선택)</em></span><input class="input" id="tbGoal" type="text" maxlength="60" placeholder="예: 수능 국어 2등급 · 수학 3등급" autocomplete="off" aria-label="목표 한 줄"></label>
+        </div>
+        <div class="tb-form-actions">
+          <button type="submit" class="btn btn-navy btn-sm" id="tbSave">저장</button>
+          <button type="button" class="btn btn-line btn-sm" id="tbCancel">취소</button>
+          <button type="button" class="tb-clear" id="tbClear">비우기</button>
+        </div>
+      </form>
+      <div class="tb-today">
+        <span class="tb-lab" id="tbTodayLabel">오늘</span>
+        <span class="tb-count" id="tbTodayCount">0/0 완료 · 0%</span>
+        <span class="tb-mini" role="img" aria-label="오늘 달성률"><i class="tb-mini-fill" id="tbMiniFill"></i></span>
+        <span class="tb-streak zero" id="tbStreak">🔥 연속 기록 0일</span>
+      </div>
+    </section>
+
     <p class="notice-bar" id="planNotice" hidden></p>
     <div class="rq-wrap" id="rqHost" hidden></div>
     <div class="head-strip" id="headStrip"></div>
@@ -632,7 +660,7 @@
       <span class="lg"><i class="ptag pt-숙달">숙달</i> 2번→1번 반복 복습·1초 떠올리기</span>
       <span class="lg"><i class="ptag pt-유지">유지</i> 1번→1번 가벼운 점검 (상위권도 주 2~3회 ‘실전 오답 점검’ 10분)</span>
       <span class="lg"><b class="extra-lg">➕ 보강</b> 기본 칸 외 추가 보강 — 균형 목표만큼 덧붙임</span>
-      <span class="lg"><b class="rq-lg-b">🔁 누적 5분</b> 매일 첫 칸 · 2번·3번 자동 복습 → 1번이면 졸업</span>
+      <span class="lg"><b class="rq-lg-b">🔁 오늘 복습</b> 3번 다음 날 · 2번 3일 뒤 · 1번 일요일 — 자동 복습 → 1번이면 졸업</span>
       <span class="lg"><i class="ptag pt-고정">🔒 고정</i> 학교·학원 등 고정 일정</span>
       <span class="lg"><i class="ptag pt-carry">↩ 이월</i> 오늘 못 한 것 — 다음 날 자동 이월 · 일요일 ‘최종 해야 할 일’</span>
       <span class="lg"><span class="st-dot st-1">1</span> 1번 = 책 덮고 바로 나옴</span>
@@ -677,6 +705,43 @@
   </div>
 
   <div id="reviewBody" hidden>
+    <!-- ══════════════ v5.0 · 이번 주 321 복습 성적표 — 딥네이비·샴페인골드 1장 요약 ══════════════ -->
+    <section class="report-card" id="weeklyReportCard" aria-labelledby="reportTitle">
+      <div class="rp-head">
+        <div class="rp-head-text">
+          <p class="rp-kicker">MIRAEIN 321 · WEEKLY REVIEW REPORT</p>
+          <h3 class="rp-title" id="reportTitle">📊 이번 주 321 복습 성적표</h3>
+          <p class="rp-sub" id="reportSub"></p>
+        </div>
+        <span class="rp-week" id="reportWeek"></span>
+      </div>
+      <div class="rp-main">
+        <div class="rp-rate">
+          <span class="rp-rate-lab">이번 주 전체 완료율</span>
+          <strong class="rp-rate-num" id="reportRate">0%</strong>
+          <span class="rp-rate-sub" id="reportRateSub">0/0칸 완료</span>
+          <div class="rp-bars" id="reportPhaseBars" aria-label="공략·숙달·유지 완료율"></div>
+        </div>
+        <div class="rp-reviews">
+          <span class="rp-block-lab">3 · 2 · 1 복습 처리</span>
+          <div class="rp-rev-grid" id="reportReviewCounts">
+            <div class="rp-rev"><b id="reportRev3">0</b><small>3번 공략 복습</small></div>
+            <div class="rp-rev"><b id="reportRev2">0</b><small>2번 숙달 복습</small></div>
+            <div class="rp-rev"><b id="reportRev1">0</b><small>1번 유지 점검</small></div>
+          </div>
+          <p class="rp-rev-note">3·2번은 이번 주 ✓ 복습 완료로 처리한 건수 · 1번은 이번 주 1번으로 표시한 칸 수</p>
+        </div>
+      </div>
+      <div class="rp-foot">
+        <div class="rp-streak-box">🔥 연속 기록<strong id="reportStreak">0일</strong></div>
+        <div class="rp-next">
+          <span class="rp-block-lab">다음 주 우선 복습 대상</span>
+          <ul class="rp-next-list" id="reportNextList"></ul>
+        </div>
+      </div>
+      <p class="rp-note">3번(공략)은 <b>다음 날</b> · 2번(숙달)은 <b>3일 뒤</b> · 1번(유지)은 <b>일요일 점검</b> — 오늘 복습은 <b>2 · 내 계획표</b> 맨 위에서 ✓ 한 번이면 끝나요.</p>
+    </section>
+
     <section class="card final-summary-card" id="finalSummaryCard" hidden aria-labelledby="finalSumTitle">
       <h3 class="card-title" id="finalSumTitle">일요일 · 최종 해야 할 일 <span class="fs-tag">토요일까지 못 끝낸 것</span></h3>
       <div id="finalSummaryList"></div>
