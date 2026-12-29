@@ -2,6 +2,7 @@
    미래인 321 학습법 주간 계획표 — planner.js (v2)
    · 서버 없음: 모든 데이터는 이 브라우저의 localStorage에만 저장
    · 기준: 미래인 이성희 원장 321 모델(1번·완전 자동화·2번·3번 / 공략·숙달·유지)
+   · v4.2: 표준 단원에 한국사1·한국사2 추가(6교과·20코스·81단원·436칩) · v4.1: 성적 기준점 1회
    · v4: 계획표 제목(선택) · 접이식 `+ 단원 고르기 (선택)`(2022 개정 표준 단원 칩 · 기본 닫힘) · `+ 테마 직접 적기 (인강용)`
    · v3.1: 창 최상단 메인 탭 2개(🎥 설명 영상 · 📖 사용설명서) · 사용설명서 100% 인라인(오프라인) · 버튼 문구 ‘🎥 영상 · 설명서’ · 여유 칸 배지 ‘여유 칸’
    · v3: 교차검증 반영(멀티과목형 보강 T>=85·상위권 유지 점검·일요일 여유·원래 시간 복원·JSON 백업/복원·
@@ -5152,7 +5153,7 @@
   }
 
   window.MiraeinPlanner = {
-    version: 'v4.1',
+    version: 'v4.2',
     title: planTitleValue,
     units: {
       catalog: function () { return { version: (UNITS_CATALOG && UNITS_CATALOG.version) || '', cnNote: unitCnNote(), counts: unitCatalogCounts() }; },

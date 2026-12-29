@@ -128,6 +128,29 @@ input[type="date"].input,input[type="time"].input{font-weight:800}
 .srow.custom .lvl-group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .btn-add-subj{width:100%;height:44px;margin-top:9px;border:1.5px dashed #b9c4d8;border-radius:13px;background:#fff;color:var(--navy);font-weight:800;font-size:.86rem}
 .btn-add-subj:hover{background:#f3f6fc;border-color:var(--gold)}
+.btn-add-subj[aria-expanded="true"]{border-style:solid;border-color:var(--gold);background:#fffaf0;color:#7a5a12}
+/* ── v4.2 · + 과목 추가 패널 (추천 칩 + 직접 적기 · 기본 접힘) ── */
+.addsubj-panel{margin-top:10px;padding:12px;border-radius:14px;background:#f7f9fd;box-shadow:inset 0 0 0 1px var(--line);min-width:0}
+.addsubj-lead{margin:0 0 10px;font-size:.78rem;color:#5a657c;line-height:1.5}
+.addsubj-lead b{color:var(--navy)}
+.addsubj-group{margin-bottom:10px;min-width:0}
+.addsubj-gname{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:.7rem;font-weight:800;letter-spacing:.02em;color:var(--gold-600)}
+.addsubj-gname::before{content:"";width:5px;height:5px;background:currentColor;transform:rotate(45deg);border-radius:1px;flex:none}
+.addsubj-chips{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+.qsub-chip{display:inline-flex;align-items:center;gap:4px;max-width:100%;min-height:34px;padding:6px 11px;border:0;border-radius:999px;background:#fff;color:var(--navy);font-size:.78rem;font-weight:700;letter-spacing:-.01em;line-height:1.25;box-shadow:inset 0 0 0 1px #cfd8e8;white-space:nowrap}
+.qsub-chip:hover{background:#fffaf0;box-shadow:inset 0 0 0 1.5px var(--gold)}
+.qsub-chip.added{background:#eef2f8;color:#7d879b;box-shadow:inset 0 0 0 1px #dbe3f2;cursor:default}
+.qsub-chip.added::before{content:"✓";font-size:.7rem;font-weight:800;color:var(--ok)}
+.addsubj-direct{display:flex;gap:6px;align-items:stretch;margin-top:2px;min-width:0}
+.addsubj-input{flex:1 1 auto;min-width:0;height:42px;font-size:.84rem}
+.addsubj-go{flex:none;min-width:66px;height:42px;padding:0 12px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-weight:800;font-size:.82rem;white-space:nowrap}
+.addsubj-go:hover{background:var(--navy-700)}
+.addsubj-msg{margin:6px 2px 0;font-size:.72rem;font-weight:700;color:var(--gold-600);line-height:1.45}
+.addsubj-msg:empty{display:none}
+@media(max-width:420px){
+  .addsubj-panel{padding:10px}
+  .qsub-chip{font-size:.75rem;padding:6px 10px}
+}
 
 /* ── CTA ───────────────────────────────── */
 .step-cta{margin:2px 0 0;padding:0 2px}
@@ -491,7 +514,27 @@ select.fix-row-days{padding-right:22px;background-position:right 6px center}
       <legend><span class="step-no">2</span>시험 과목 &amp; 자신도</legend>
       <p class="hint">과목마다 지금의 자신 있는 정도를 <b>한 번만</b> 눌러 주세요. <b>3 모름·불안</b> · <b>2 애매</b> · <b>1 자신</b> — 그대로 두어도 바로 만들 수 있어요.</p>
       <div class="subj-list" id="subjList"></div>
-      <button type="button" class="btn-add-subj" id="btnAddSubj" data-addsubj="1">＋ 과목 추가</button>
+      <button type="button" class="btn-add-subj" id="btnAddSubj" data-addsubj="1" aria-expanded="false" aria-controls="addSubjPanel">＋ 과목 추가</button>
+      <div class="addsubj-panel" id="addSubjPanel" hidden>
+        <p class="addsubj-lead">자주 고르는 과목은 <b>한 번만 누르면 바로 추가</b>돼요. 목록에 없으면 아래에 직접 적어 주세요.</p>
+        <div class="addsubj-group">
+          <p class="addsubj-gname">역사 · 사회</p>
+          <div class="addsubj-chips" data-qgroup="soc" role="group" aria-label="역사 · 사회 추천 과목"></div>
+        </div>
+        <div class="addsubj-group">
+          <p class="addsubj-gname">과학</p>
+          <div class="addsubj-chips" data-qgroup="sci" role="group" aria-label="과학 추천 과목"></div>
+        </div>
+        <div class="addsubj-group">
+          <p class="addsubj-gname">교양 · 예술 · 기타</p>
+          <div class="addsubj-chips" data-qgroup="etc" role="group" aria-label="교양 · 예술 · 기타 추천 과목"></div>
+        </div>
+        <div class="addsubj-direct">
+          <input class="input addsubj-input" id="addSubjInput" type="text" maxlength="12" placeholder="없는 과목 직접 적기 (예: 스페인어, 연극)" aria-label="과목 이름 직접 적기" autocomplete="off">
+          <button type="button" class="addsubj-go" id="btnAddSubjGo" data-addsubj-go="1">＋ 추가</button>
+        </div>
+        <p class="addsubj-msg" id="addSubjMsg" role="status" aria-live="polite"></p>
+      </div>
     </fieldset>
 
     <!-- ── 3단계 · 큰 CTA ───────────────────────────────── -->
@@ -1017,6 +1060,7 @@ select.fix-row-days{padding-right:22px;background-position:right 6px center}
     renderDetailSubjects();
     renderFixedList();
     updateFocusBreakUi();
+    renderQuickSubjChips();
   }
   function renderDetailSubjects() {
     var wrap = $('#detSubjects'); if (!wrap) return;
@@ -1105,14 +1149,63 @@ select.fix-row-days{padding-right:22px;background-position:right 6px center}
     }
     save(); renderTab1();
   }
-  function addSubject() {
-    var n = 1;
-    state.subjects.forEach(function (s) { if (s.custom) n++; });
-    var s = { id: 'c' + (state.seq++), name: '', level: 2, custom: true, examDate: '', memo: '' };
-    state.subjects.push(s);
+  /* ══════════════════════════════════════════════════════
+     v4.2 · ＋ 과목 추가 패널 (2022 개정 추천 칩 + 직접 적기)
+     · 기본은 버튼 한 줄(“＋ 과목 추가”)로 접혀 있고, 누르면 펼쳐진다.
+     · 추천 칩 이름은 2022 개정 교육과정 고등학교 보통교과 공식 명칭 기준.
+     · 이미 추가된 과목은 ✓ 표시 + 비활성화, 추가과목은 ×로 삭제[localStorage 자동 저장].
+     ══════════════════════════════════════════════════════ */
+  var SUBJ_QUICK = [
+    { g: 'soc', items: ['한국사1', '한국사2', '세계사', '동아시아 역사 기행', '세계시민과 지리', '한국지리 탐구', '사회와 문화', '현대사회와 윤리', '윤리와 사상', '인문학과 윤리', '경제', '정치', '법과 사회', '국제 관계의 이해'] },
+    { g: 'sci', items: ['물리학', '화학', '생명과학', '지구과학', '역학과 에너지', '물질과 에너지', '세포와 물질대사', '지구시스템과학'] },
+    { g: 'etc', items: ['정보', '한문', '일본어', '중국어', '스페인어', '기술·가정', '음악', '미술', '체육1', '체육2', '진로와 직업'] }
+  ];
+  var SUBJ_MAX = 20;
+  var addSubjOpen = false;
+  function subjKey(n) { return String(n || '').replace(/\s+/g, ''); }
+  function subjNameExists(name) {
+    var k = subjKey(name);
+    for (var i = 0; i < state.subjects.length; i++) if (subjKey(state.subjects[i].name) === k) return state.subjects[i];
+    return null;
+  }
+  function addSubjMsg(txt) { var el = $('#addSubjMsg'); if (el) el.textContent = txt || ''; }
+  function renderQuickSubjChips() {
+    $$('[data-qgroup]').forEach(function (host) {
+      var g = host.getAttribute('data-qgroup'), items = [];
+      SUBJ_QUICK.forEach(function (x) { if (x.g === g) items = x.items; });
+      host.innerHTML = items.map(function (nm) {
+        var has = !!subjNameExists(nm);
+        return '<button type="button" class="qsub-chip' + (has ? ' added' : '') + '" data-quick-subj="' + esc(nm) + '" aria-pressed="' + (has ? 'true' : 'false') + '"' + (has ? ' disabled' : '') + '>' + esc(nm) + '</button>';
+      }).join('');
+    });
+  }
+  function setAddSubjPanel(open) {
+    addSubjOpen = !!open;
+    var p = $('#addSubjPanel'), b = $('#btnAddSubj');
+    if (p) p.hidden = !addSubjOpen;
+    if (b) {
+      b.setAttribute('aria-expanded', addSubjOpen ? 'true' : 'false');
+      b.textContent = addSubjOpen ? '－ 과목 추가 접기' : '＋ 과목 추가';
+    }
+    if (!addSubjOpen) addSubjMsg('');
+  }
+  function addSubjectNamed(raw) {
+    var name = String(raw || '').replace(/\s+/g, ' ').trim();
+    if (!name) { addSubjMsg('과목 이름을 적어 주세요. 예: 생명과학, 일본어, 정보'); return false; }
+    if (name.length > 12) { addSubjMsg('과목 이름은 12자까지 넣을 수 있어요.'); return false; }
+    var dup = subjNameExists(name);
+    if (dup) { addSubjMsg('이미 목록에 있어요 — ‘' + (dup.name || name) + '’'); return false; }
+    if (state.subjects.length >= SUBJ_MAX) { addSubjMsg('과목은 최대 ' + SUBJ_MAX + '개까지 넣을 수 있어요.'); return false; }
+    state.subjects.push({ id: 'c' + (state.seq++), name: name, level: 2, custom: true, examDate: '', memo: '' });
+    addSubjMsg('');
     save(); renderTab1();
-    var inputs = $$('.sname-in');
-    if (inputs.length) { var last = inputs[inputs.length - 1]; try { last.focus(); } catch (e) { } }
+    toast('‘' + name + '’ 과목을 추가했어요.');
+    return true;
+  }
+  function addSubjectFromInput() {
+    var inp = $('#addSubjInput');
+    if (!inp) return;
+    if (addSubjectNamed(inp.value)) { inp.value = ''; try { inp.focus(); } catch (e) { } }
   }
   function delSubject(id) {
     if (state.subjects.length <= 1) { toast('과목은 최소 1개는 있어야 해요.'); return; }
@@ -1608,7 +1701,7 @@ select.fix-row-days{padding-right:22px;background-position:right 6px center}
   }
 
   document.addEventListener('click', function (ev) {
-    var t = ev.target.closest ? ev.target.closest('[data-tabbtn],[data-week],[data-quick],[data-grade],[data-lvl],[data-addsubj],[data-delsubj],[data-fixadd],[data-fixdel],[data-focus],[data-break],[data-act]') : null;
+    var t = ev.target.closest ? ev.target.closest('[data-tabbtn],[data-week],[data-quick],[data-grade],[data-lvl],[data-addsubj],[data-addsubj-go],[data-quick-subj],[data-delsubj],[data-fixadd],[data-fixdel],[data-focus],[data-break],[data-act]') : null;
     if (!t) return;
 
     if (t.hasAttribute('data-tabbtn')) { switchTab(+t.getAttribute('data-tabbtn')); return; }
@@ -1630,7 +1723,13 @@ select.fix-row-days{padding-right:22px;background-position:right 6px center}
       s.level = +t.getAttribute('data-lvl'); save(); syncLvlRow(s.id);
       return;
     }
-    if (t.hasAttribute('data-addsubj')) { addSubject(); return; }
+    if (t.hasAttribute('data-addsubj')) { setAddSubjPanel(!addSubjOpen); return; }
+    if (t.hasAttribute('data-addsubj-go')) { addSubjectFromInput(); return; }
+    if (t.hasAttribute('data-quick-subj')) {
+      if (t.disabled || t.classList.contains('added')) return;
+      addSubjectNamed(t.getAttribute('data-quick-subj'));
+      return;
+    }
     if (t.hasAttribute('data-delsubj')) { delSubject(t.getAttribute('data-delsubj')); return; }
     if (t.hasAttribute('data-fixadd')) {
       state.fixed.push({ id: 'fx' + (state.seq++), name: '', days: [1, 2, 3, 4, 5], start: '19:00', end: '21:00' });
@@ -1662,6 +1761,7 @@ select.fix-row-days{padding-right:22px;background-position:right 6px center}
     if (!t || !t.id && !t.classList) return;
     if (t.id === 'examDate') { state.examDate = t.value; save(); updateExamUi(); return; }
     if (t.id === 'studentName') { state.studentName = t.value; save(); return; }
+    if (t.id === 'addSubjInput') { addSubjMsg(''); return; }
     if (t.classList.contains('sname-in')) {
       var s = subjById(t.getAttribute('data-sid')); if (!s) return;
       s.name = t.value; save(); updateDetName(s); return;
@@ -1726,6 +1826,8 @@ select.fix-row-days{padding-right:22px;background-position:right 6px center}
     var gen = $('#btnGenerate'); if (gen) gen.addEventListener('click', onGenerate);
     var ics = $('#btnIcs'); if (ics) ics.addEventListener('click', downloadIcs);
     var pr = $('#btnPrint'); if (pr) pr.addEventListener('click', doPrint);
+    var asi = $('#addSubjInput');
+    if (asi) asi.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); addSubjectFromInput(); } });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
