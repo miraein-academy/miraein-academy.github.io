@@ -938,6 +938,10 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:34px;backgrou
 .vg-step.vg-3{background:#fdf3f1;box-shadow:inset 0 0 0 1px #f0c7bd}
 .vg-step.vg-2{background:#fff8e6;box-shadow:inset 0 0 0 1px #ead28f}
 .vg-step.vg-1{background:#eef6ef;box-shadow:inset 0 0 0 1px #bfdcc4}
+.vg-rows{display:flex;flex-direction:column;gap:5px}
+.vg-rows .vg-step{text-align:left;padding:7px 9px}
+.vg-rows .vg-step b{font-size:.78rem}
+.vg-rows .vg-step span{font-size:.74rem;line-height:1.45;margin-top:2px}
 .vg-arrow{align-self:center;flex:none;color:#b88a28;font-weight:800;font-size:.8rem}
 .vg-list{margin:0;padding-left:1.3em;list-style:decimal}
 .vg-list li{font-size:.76rem;line-height:1.55;margin:0 0 4px}
@@ -961,6 +965,10 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:34px;backgrou
   .vp-guide{max-height:calc(100vh - var(--topbar-h) - 232px);min-height:200px}
   .vp-main-tab{padding:10px 6px;font-size:.82rem}
 }
+
+/* 321 공식 문구 반영 · 긴 범례 한 줄만 자동 줄바꿈 (모바일 가로 넘침 방지) */
+.legend .lg.lg-wrap{white-space:normal;max-width:100%}
+.legend .lg .rq-lg-b{white-space:nowrap}
 
 /* 누적 5분 — 맨 위 1곳에만 표시 */
 .rq-wrap{margin:0 0 14px;border-radius:16px;overflow:hidden;box-shadow:0 8px 22px rgba(20,36,74,.05)}

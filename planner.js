@@ -1,7 +1,7 @@
 /* ══════════════════════════════════════════════════════════════
    미래인 321 학습법 주간 계획표 — planner.js (v2)
    · 서버 없음: 모든 데이터는 이 브라우저의 localStorage에만 저장
-   · 기준: 미래인 이성희 원장 321 모델(1번·완전 자동화·2번·3번 / 공략·숙달·유지)
+   · 기준: 미래인 이성희 원장 321 모델(1번·완전 숙달·2번·3번 / 공략·숙달·유지)
    · v5.0: 단순 유지 — 상단 한 줄 요약(🎯 D-day+목표 · 오늘 달성률 · 🔥 연속 기록) · 3·2·1 체계적 복습 모아 보기(3번 다음 날·2번 3일 뒤·1번 일요일) · 일요일 복습 성적표 카드
    · v4.2: 표준 단원에 한국사1·한국사2 추가(6교과·20코스·81단원·436칩) · v4.1: 성적 기준점 1회
    · v4: 계획표 제목(선택) · 접이식 `+ 단원 고르기 (선택)`(2022 개정 표준 단원 칩 · 기본 닫힘) · `+ 테마 직접 적기 (인강용)`
@@ -252,7 +252,7 @@
       no: '④ 시험장 실수·멘탈형',
       shortName: '시험장 실수·멘탈형',
       line: '유형별로 몰아 풀기는 버리고, 유형을 섞은 10문항을 시간 재고 풀며 “2분 넘게 안 보이면 별표 치고 넘어간다”를 한 문장으로 정하세요.',
-      cause: '2번(자동화 부족) + 압박 때 작업기억 소모 + 유형 판별 훈련 부족 + 넘기는 규칙 없음.',
+      cause: '2번(숙달 부족) + 압박 때 작업기억 소모 + 유형 판별 훈련 부족 + 넘기는 규칙 없음.',
       drop: '유형별로 몰아 풀기',
       tonight: '유형 섞은 10문항 시간 재기 + 막힐 때 넘기는 규칙 문장 1개(“2분 넘게 안 보이면 → 별표 치고 바로 넘어간다”)',
       quote: '“아는 것과 시험장에서 맞히는 것은 다릅니다. 2번을 1번으로, 그리고 넘기는 규칙 하나를.”'
@@ -1948,16 +1948,16 @@
       reasonsPlain.push('1·2·3번 표시가 없어 지난주 배분 유지');
     } else if (n3 >= n2 && n3 >= n1) {
       goal = '공략'; next = { '공략': 5, '숙달': 3, '유지': 2 }; label = '공략 강화';
-      reasonsHtml.push('3번(모르는 것)이 <b>' + n3 + '개</b>로 가장 많아 — 예습 5분(공략 준비)과 ‘막힌 3번 다시 뚫기’ 칸을 늘려 <b>공략</b>을 강화했습니다.');
+      reasonsHtml.push('3번(모름)이 <b>' + n3 + '개</b>로 가장 많아 — 예습 5분(공략 준비)과 ‘막힌 3번 다시 뚫기’ 칸을 늘려 <b>공략</b>을 강화했습니다.');
       reasonsPlain.push('3번이 ' + n3 + '개로 가장 많아 공략 강화');
       if (rv.blocked) reasonsHtml.push('가장 막힌 단원 <b>「' + esc(rv.blocked) + '」</b>을(를) 다음 주 첫 공략 칸에 넣었습니다.');
     } else if (n2 >= n1) {
       goal = '숙달'; next = { '공략': 2, '숙달': 6, '유지': 2 }; label = '숙달 강화 · 교차 연습';
-      reasonsHtml.push('2번(겨우 아는 것)이 <b>' + n2 + '개</b>로 가장 많아 — ‘2개 섞기 → 전면 교차 10문항’ <b>교차 연습</b> 칸을 늘려 <b>숙달</b>을 강화했습니다.');
+      reasonsHtml.push('2번(겨우 앎)이 <b>' + n2 + '개</b>로 가장 많아 — ‘2개 섞기 → 전면 교차 10문항’ <b>교차 연습</b> 칸을 늘려 <b>숙달</b>을 강화했습니다.');
       reasonsPlain.push('2번이 ' + n2 + '개로 가장 많아 숙달(교차 연습) 강화');
     } else {
       goal = '유지'; next = { '공략': 2, '숙달': 4, '유지': 4 }; label = '유지 중심';
-      reasonsHtml.push('1번(완전 자동화)이 <b>' + n1 + '개</b>로 가장 많아 — ‘1번 가볍게 점검’ 칸을 늘려 <b>유지</b> 중심으로 조정했습니다. 매일 예습 5분·본수업은 그대로 두고 보강 칸만 유지로 돌렸습니다.');
+      reasonsHtml.push('1번(완전 숙달)이 <b>' + n1 + '개</b>로 가장 많아 — ‘1번 가볍게 점검’ 칸을 늘려 <b>유지</b> 중심으로 조정했습니다. 매일 예습 5분·본수업은 그대로 두고 보강 칸만 유지로 돌렸습니다.');
       reasonsPlain.push('1번이 ' + n1 + '개로 가장 많아 유지 중심');
     }
     ['공략', '숙달', '유지'].forEach(function (k) {
@@ -2977,7 +2977,7 @@
         '<div class="b-actions">' +
           '<button type="button" class="chk" data-act="done" data-id="' + b.id + '" aria-pressed="' + b.done + '"><span class="ck">✓</span>' + (b.done ? '완료됨' : '완료 체크') + '</button>' + seg +
         '</div>' + editRow + warnHtml + editHtml +
-        '<p class="b-tip">' + (b.range ? esc(b.range) + ' · ' : '') + (b.subject ? esc(b.subject + (b.area ? ' · ' + b.area : '')) + ' · ' : '') + '1번 = 책 덮고 바로 나옴 · 2번 = 겨우 아는 것 · 3번 = 모르는 것</p>' +
+        '<p class="b-tip">' + (b.range ? esc(b.range) + ' · ' : '') + (b.subject ? esc(b.subject + (b.area ? ' · ' + b.area : '')) + ' · ' : '') + '1번 = 완전 숙달 · 2번 = 겨우 앎 · 3번 = 모름</p>' +
       '</div>' +
     '</li>';
   }
@@ -3334,9 +3334,9 @@
     }
     $('kpiGrid').innerHTML =
       '<div class="kpi"><small>전체 완료율</small><strong>' + pct(s.done, s.total) + '%</strong><span>' + s.done + '/' + s.total + '칸 완료</span></div>' +
-      '<div class="kpi"><small>1번 · 완전 자동화</small><strong>' + s.states[1] + '</strong><span>책 덮고 바로 나옴</span></div>' +
-      '<div class="kpi"><small>2번 · 겨우 아는 것</small><strong>' + s.states[2] + '</strong><span>위험 구간 — 숙달 대상</span></div>' +
-      '<div class="kpi"><small>3번 · 모르는 것</small><strong>' + s.states[3] + '</strong><span>공략 대상 — 빈칸</span></div>';
+      '<div class="kpi"><small>1번 · 완전 숙달</small><strong>' + s.states[1] + '</strong><span>변형도 실수 없이 빠르게</span></div>' +
+      '<div class="kpi"><small>2번 · 겨우 앎</small><strong>' + s.states[2] + '</strong><span>복습 필수 — 숙달 대상</span></div>' +
+      '<div class="kpi"><small>3번 · 모름</small><strong>' + s.states[3] + '</strong><span>예습 체크 — 공략 대상</span></div>';
     $('miniBars').innerHTML = PHASES.map(function (ph) {
       var bp = s.byPhase[ph], pc = pct(bp.d, bp.t);
       return '<div class="mbar-row"><span class="mname">' + ph + '</span><span class="mbar-track"><i class="' + PHASE_CLS[ph] + '" style="width:' + pc + '%"></i></span><b>' + bp.d + '/' + bp.t + ' · ' + pc + '%</b></div>';

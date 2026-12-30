@@ -459,7 +459,7 @@ select.fix-row-days{padding-right:22px;background-position:right 6px center}
     <h1>딱 3단계로 만드는 <span class="gold">미래인 321 내신 준비 계획표</span></h1>
     <p class="hero-desc">시험일과 과목별 자신도(3·2·1)만 고르면 <b>D-Day 3주 계획표</b>가 바로 나와요. 월~토는 본계획, 일요일은 이월 정리와 주간 복습!</p>
     <div class="hero-pills">
-      <span><b>321 학습법</b> 3(모름) → 2(애매) → 1(자신)</span>
+      <span><b>321 학습법</b> 3(모름) → 2(겨우 앎) → 1(완전 숙달)</span>
       <span><b>공략</b> 3번 → 2번</span>
       <span><b>숙달</b> 2번 → 1번</span>
       <span>내 폰에만 <b>저장</b></span>
@@ -512,7 +512,7 @@ select.fix-row-days{padding-right:22px;background-position:right 6px center}
     <!-- ── 2단계 · 시험 과목 & 자신도 ────────────────────── -->
     <fieldset class="card step-card" id="stepSubjects">
       <legend><span class="step-no">2</span>시험 과목 &amp; 자신도</legend>
-      <p class="hint">과목마다 지금의 자신 있는 정도를 <b>한 번만</b> 눌러 주세요. <b>3 모름·불안</b> · <b>2 애매</b> · <b>1 자신</b> — 그대로 두어도 바로 만들 수 있어요.</p>
+      <p class="hint">과목마다 지금 수준을 <b>한 번만</b> 눌러 주세요. <b>3 모름·공략</b> · <b>2 겨우 앎·숙달</b> · <b>1 완전 숙달·유지</b> — 그대로 두어도 바로 만들 수 있어요.</p>
       <div class="subj-list" id="subjList"></div>
       <button type="button" class="btn-add-subj" id="btnAddSubj" data-addsubj="1" aria-expanded="false" aria-controls="addSubjPanel">＋ 과목 추가</button>
       <div class="addsubj-panel" id="addSubjPanel" hidden>
@@ -658,7 +658,7 @@ select.fix-row-days{padding-right:22px;background-position:right 6px center}
      ══════════════════════════════════════════════════════ */
   var STORAGE_KEY = 'miraein_naesin_v1';
   var DOW = ['일', '월', '화', '수', '목', '금', '토'];
-  var LEVEL_LABEL = { 3: '모름·불안', 2: '애매', 1: '자신' };
+  var LEVEL_LABEL = { 3: '모름', 2: '겨우 앎', 1: '완전 숙달' };
   var GRADE_DEFAULT_FIXED = { '중등': ['09:00', '15:30'], '고1': ['08:30', '16:30'], '고2': ['08:30', '16:30'] };
   var FIXED_DAYSETS = [
     { v: '1-5', label: '월~금', days: [1, 2, 3, 4, 5] },
@@ -703,8 +703,8 @@ select.fix-row-days{padding-right:22px;background-position:right 6px center}
   };
   var FINAL_CHECKS = {
     3: ['3번(모름) 표시한 문제·개념만 다시 풀기', '교과서 핵심 정리 노트 훑어보기', '틀린 문제 답 가리고 다시 풀기'],
-    2: ['2번(애매) 부분만 골라 꺼내 보기', '핵심 공식·정의 10초 안에 말하기', '실전 문제 3개 다시 풀기'],
-    1: ['1번(자신)은 10분만 가볍게 점검', '실수 잦은 부분만 확인하기']
+    2: ['2번(겨우 앎) 부분만 골라 꺼내 보기', '핵심 공식·정의 10초 안에 말하기', '실전 문제 3개 다시 풀기'],
+    1: ['1번(완전 숙달)은 10분만 가볍게 점검', '실수 잦은 부분만 확인하기']
   };
   var SELF_CHECKS = [
     { k: 'sc1', t: '월~토 계획을 대부분 해냈어요' },
@@ -816,9 +816,9 @@ select.fix-row-days{padding-right:22px;background-position:right 6px center}
     return 'review';
   }
   function phaseSub(phase, level, memo) {
-    var base = phase === '공략' ? '3번(모름) → 2번(설명할 수 있게)'
-      : phase === '숙달' ? '2번(애매) → 1번(1초에 떠오르기)'
-        : phase === '유지' ? '1번(자신) 가볍게 점검'
+    var base = phase === '공략' ? '3번(모름) → 2번(책 덮고 정리)'
+      : phase === '숙달' ? '2번(겨우 앎) → 1번(완전 숙달)'
+        : phase === '유지' ? '1번(완전 숙달) 가볍게 점검'
           : phase === '직전' ? '직전 점검 · 틀린 것과 암기만 빠르게'
             : '이번 주 2·3번 표시한 것만 다시 꺼내기';
     if (memo) base += ' · 범위: ' + memo;
@@ -1274,7 +1274,7 @@ select.fix-row-days{padding-right:22px;background-position:right 6px center}
     var html = '';
     html += '<div class="print-only print-head"><b>미래인 321 내신 준비 계획표</b><span>' + esc(state.studentName || '학생') + ' · ' + esc(p.grade) + ' · 시험 ' + fmtDate(p.examDate) + ' · ' + esc(wk.label) + ' (' + fmtShort(wk.startDate) + '~' + fmtShort(wk.endDate) + ')</span></div>';
     html += '<p class="week-range"><b>' + esc(wk.label) + '</b> · ' + fmtDate(wk.startDate) + ' ~ ' + fmtDate(wk.endDate) + '</p>';
-    html += '<p class="legend-line"><span class="lg pt-gong">공략</span> 3번(모름) → 2번 · <span class="lg pt-suk">숙달</span> 2번(애매) → 1번 · <span class="lg pt-yu">유지</span> 1번 가볍게 · <span class="lg">☕ 휴식 ' + p.breakMin + '분</span> · <span class="lg">🔁 누적 5분</span></p>';
+    html += '<p class="legend-line"><span class="lg pt-gong">공략</span> 3번(모름) → 2번 · <span class="lg pt-suk">숙달</span> 2번(겨우 앎) → 1번 · <span class="lg pt-yu">유지</span> 1번(완전 숙달) 가볍게 · <span class="lg">☕ 휴식 ' + p.breakMin + '분</span> · <span class="lg">🔁 누적 5분</span></p>';
 
     var dayDates = [];
     var dt = wk.startDate;
@@ -1357,7 +1357,7 @@ select.fix-row-days{padding-right:22px;background-position:right 6px center}
       html += '<div class="rq-chips">오늘 꺼낼 2·3번: ' + chips + '</div>';
       html += '<p class="rq-sub">책 덮고 5분만 — 1초 안에 떠오르면 1번! 노트 정리는 선택, 머릿속 5분 떠올리기가 기본이에요. 시험 직전까지 매일 반복해요.</p>';
     } else {
-      html += '<p class="rq-sub">아직 2·3번이 없어요 — 오늘 배운 것 중 애매한 부분을 2번으로 표시해 두면 내일부터 챙겨 드려요.</p>';
+      html += '<p class="rq-sub">아직 2·3번이 없어요 — 오늘 배운 것 중 겨우 아는 부분을 2번으로 표시해 두면 내일부터 챙겨 드려요.</p>';
     }
     html += '</div>';
     return html;
@@ -1409,7 +1409,7 @@ select.fix-row-days{padding-right:22px;background-position:right 6px center}
       '<div class="exam-badge">📝 시험 당일 · D-DAY</div>' +
       '<p class="exam-date">' + fmtDate(p.examDate) + ' · ' + esc(p.grade) + '</p>' +
       '<p class="exam-sub">시험 과목: ' + esc(list.join(' · ')) + '</p>' +
-      '<p class="exam-note">전날 최종 체크리스트는 <b>3. 일요일·직전 점검</b> 탭에서 확인하세요. 오늘은 1번(자신)만 가볍게 훑고 일찍 자요!</p>' +
+      '<p class="exam-note">전날 최종 체크리스트는 <b>3. 일요일·직전 점검</b> 탭에서 확인하세요. 오늘은 1번(완전 숙달)만 가볍게 훑고 일찍 자요!</p>' +
       '</article>';
   }
 
@@ -1509,7 +1509,7 @@ select.fix-row-days{padding-right:22px;background-position:right 6px center}
     function cls(n) { return n === cur ? ' on' : ''; }
     var html = '<div class="prog-card" data-sid="' + esc(s.id) + '">';
     html += '<div class="prog-head"><b>' + esc(s.name) + '</b><span class="prog-pct">' + pct + '%</span></div>';
-    html += '<div class="steps"><span class="st st3' + cls(3) + '"><b>3</b> 모름·불안</span><span class="st-arrow">→</span><span class="st st2' + cls(2) + '"><b>2</b> 애매</span><span class="st-arrow">→</span><span class="st st1' + cls(1) + '"><b>1</b> 자신</span></div>';
+    html += '<div class="steps"><span class="st st3' + cls(3) + '"><b>3</b> 모름</span><span class="st-arrow">→</span><span class="st st2' + cls(2) + '"><b>2</b> 겨우 앎</span><span class="st-arrow">→</span><span class="st st1' + cls(1) + '"><b>1</b> 완전 숙달</span></div>';
     html += '<div class="prog-bar"><i style="width:' + pct + '%"></i></div>';
     html += '<div class="prog-meta"><span>공략 ' + g.done + '/' + g.total + '</span><span>숙달 ' + k.done + '/' + k.total + '</span><span>유지·직전 ' + y.done + '/' + y.total + '</span></div>';
     html += '</div>';
@@ -1545,13 +1545,13 @@ select.fix-row-days{padding-right:22px;background-position:right 6px center}
     html += '</div>';
 
     html += '<section class="card" aria-labelledby="progTitle"><h3 class="card-title" id="progTitle">과목별 3 → 2 → 1 진척도</h3>';
-    html += '<p class="hint">완료한 카드가 쌓일수록 3(모름) → 2(애매) → 1(자신)로 올라가요. 50%를 넘으면 한 단계, 85%를 넘으면 맨 위 단계로 표시해요.</p>';
+    html += '<p class="hint">완료한 카드가 쌓일수록 3(모름) → 2(겨우 앎) → 1(완전 숙달)로 올라가요. 50%를 넘으면 한 단계, 85%를 넘으면 맨 위 단계로 표시해요.</p>';
     html += '<div class="prog-list">';
     p.subjects.forEach(function (s) { html += progCardHTML(p, s); });
     html += '</div></section>';
 
     html += '<section class="card" aria-labelledby="fcTitle"><h3 class="card-title" id="fcTitle">시험 전날 최종 암기·약점 체크리스트</h3>';
-    html += '<p class="hint">자신도 <b>3 모름·불안</b> 과목을 맨 위에 두었어요. 시험 전날 이 목록만 순서대로 확인하면 끝!</p>';
+    html += '<p class="hint">자신도 <b>3 모름·공략</b> 과목을 맨 위에 두었어요. 시험 전날 이 목록만 순서대로 확인하면 끝!</p>';
     var order = p.subjects.slice().sort(function (a, b) { return b.level - a.level; });
     html += '<div class="fc-list">';
     order.forEach(function (s) { html += fcCardHTML(s); });

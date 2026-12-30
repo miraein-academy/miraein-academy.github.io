@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>미래인 321 학습법 — 3단계 주간 계획표 | 미래인독학재수학원</title>
-<meta name="description" content="미래인독학재수학원 자기주도학습관리 — 미래인 321 학습법. 학년·배치 방식, 현재·목표 등급, 계획표 만들기까지 딱 3단계(10초)면 주간 계획표가 만들어집니다. 3(모름) → 2(겨우 앎, 공략) → 1(완전 자동화, 숙달·유지). 요일별 집중형 · 매일 멀티과목형, 고정 일정(학교·학원)은 잠그고 빈 시간에만 자동 배치, .ics 캘린더 알림, 일요일 평가로 다음 주 자동 조정.">
+<meta name="description" content="미래인독학재수학원 자기주도학습관리 — 미래인 321 학습법. 학년·배치 방식, 현재·목표 등급, 계획표 만들기까지 딱 3단계(10초)면 주간 계획표가 만들어집니다. 3(모름·공략) → 2(겨우 앎·숙달) → 1(완전 숙달·유지). 요일별 집중형 · 매일 멀티과목형, 고정 일정(학교·학원)은 잠그고 빈 시간에만 자동 배치, .ics 캘린더 알림, 일요일 평가로 다음 주 자동 조정.">
 <meta name="theme-color" content="#14244a">
 <link rel="stylesheet" href="planner.css">
 </head>
@@ -38,7 +38,7 @@
     <h1>딱 3단계로 만드는 <span class="gold">미래인 321 주간 계획표</span></h1>
     <p class="hero-desc">학년과 등급만 알려 주시면 <b>미래인 321 학습법</b> 주간 계획표가 바로 나옵니다. 고정 일정(학교·학원)은 <b>🔒 그대로 두고</b>, 비어 있는 시간에만 학습 카드를 배치합니다.</p>
     <div class="hero-pills">
-      <span><b>321 학습법</b> 3(모름) → 2(겨우 앎) → 1(완전 자동화)</span>
+      <span><b>321 학습법</b> 3(모름) → 2(겨우 앎) → 1(완전 숙달)</span>
       <span><b>공략</b> 3번 → 2번</span>
       <span><b>숙달</b> 2번 → 1번</span>
       <span><b>자동 저장</b> · 백업</span>
@@ -94,12 +94,10 @@
     <div class="vp-guide" id="vpGuide" tabindex="0">
       <section class="vg-sec">
         <h3><span class="vg-num">0</span>321 학습법 한눈에</h3>
-        <div class="vg-flow">
-          <div class="vg-step vg-3"><b>3번</b><span>모르는 것 · <em>공략</em></span><small>3번 → 2번</small></div>
-          <span class="vg-arrow" aria-hidden="true">→</span>
-          <div class="vg-step vg-2"><b>2번</b><span>겨우 아는 것 · <em>숙달</em></span><small>2번 → 1번</small></div>
-          <span class="vg-arrow" aria-hidden="true">→</span>
-          <div class="vg-step vg-1"><b>1번</b><span>완전 자동화 · <em>유지</em></span><small>1번 → 1번</small></div>
+        <div class="vg-rows">
+          <div class="vg-step vg-3"><b>3번 · 모름 (<em>공략</em>)</b><span>예습 때 체크 → 수업 중 집중 공략 → 책 덮고 정리하면 <em>2번</em></span></div>
+          <div class="vg-step vg-2"><b>2번 · 겨우 앎 (<em>숙달</em>)</b><span>반복 복습 필수! 두면 실전 실수·시간 소비·변형 문제에 막혀요</span></div>
+          <div class="vg-step vg-1"><b>1번 · 완전 숙달 (<em>유지</em>)</b><span>다양한 변형 문제도 실수 없이 빠르게!</span></div>
         </div>
       </section>
       <section class="vg-sec">
@@ -628,7 +626,7 @@
       </div>
       <div class="bars">
         <div class="bar-row">
-          <span class="bar-name"><strong>공략</strong><small>3번 → 2번 · 덮고 설명</small></span>
+          <span class="bar-name"><strong>공략</strong><small>3번 → 2번 · 책 덮고 정리</small></span>
           <span class="bar-track"><i class="bar-fill p-gong" id="fill-gong"></i></span>
           <span class="bar-val" id="val-gong">0%</span>
         </div>
@@ -656,16 +654,16 @@
 
     <div class="legend" aria-label="범례">
       <span class="lg"><i class="ptag pt-공략">공략 준비</i> 예습 5분 · 밑줄·한 줄</span>
-      <span class="lg"><i class="ptag pt-공략">공략</i> 3번→2번 수업·덮고 설명</span>
-      <span class="lg"><i class="ptag pt-숙달">숙달</i> 2번→1번 반복 복습·1초 떠올리기</span>
+      <span class="lg"><i class="ptag pt-공략">공략</i> 3번→2번 · 책 덮고 정리</span>
+      <span class="lg"><i class="ptag pt-숙달">숙달</i> 2번→1번 · 반복 복습 필수</span>
       <span class="lg"><i class="ptag pt-유지">유지</i> 1번→1번 가벼운 점검 (상위권도 주 2~3회 ‘실전 오답 점검’ 10분)</span>
       <span class="lg"><b class="extra-lg">➕ 보강</b> 기본 칸 외 추가 보강 — 균형 목표만큼 덧붙임</span>
-      <span class="lg"><b class="rq-lg-b">🔁 오늘 복습</b> 3번 다음 날 · 2번 3일 뒤 · 1번 일요일 — 자동 복습 → 1번이면 졸업</span>
+      <span class="lg lg-wrap"><b class="rq-lg-b">🔁 오늘 복습</b> 3번 다음 날 · 2번 3일 뒤 · 1번 일요일 — 자동 복습 → 1번이면 졸업</span>
       <span class="lg"><i class="ptag pt-고정">🔒 고정</i> 학교·학원 등 고정 일정</span>
       <span class="lg"><i class="ptag pt-carry">↩ 이월</i> 오늘 못 한 것 — 다음 날 자동 이월 · 일요일 ‘최종 해야 할 일’</span>
-      <span class="lg"><span class="st-dot st-1">1</span> 1번 = 책 덮고 바로 나옴</span>
-      <span class="lg"><span class="st-dot st-2">2</span> 2번 = 겨우 아는 것</span>
-      <span class="lg"><span class="st-dot st-3">3</span> 3번 = 모르는 것</span>
+      <span class="lg"><span class="st-dot st-1">1</span> 1번 = 완전 숙달 · 실수 없이 빠르게</span>
+      <span class="lg"><span class="st-dot st-2">2</span> 2번 = 겨우 앎</span>
+      <span class="lg"><span class="st-dot st-3">3</span> 3번 = 모름</span>
     </div>
 
     <div class="carry-banner" id="carryBanner" hidden></div>
