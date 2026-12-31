@@ -1420,3 +1420,137 @@ select.grade-input option{background:#14244a;color:#fff}
   .rp-rate-num{font-size:1.9rem}
   .rp-title{font-size:1.04rem}
 }
+
+/* ══════════════════════════════════════════════════════════════
+   v6.0 — 30초 빠른 시작 · Plan B · 일요일 이월 상한 · 학생 폰 인계
+   ══════════════════════════════════════════════════════════════ */
+.storage-warn{position:relative;z-index:95;padding:10px 16px;background:#fdecea;color:#8c1f14;font-size:.82rem;font-weight:800;line-height:1.5;text-align:center;border-bottom:2px solid #d9534f}
+.storage-warn b{color:#7a170e}
+.inapp-banner[hidden],.storage-warn[hidden]{display:none !important}
+
+/* 30초 빠른 시작 */
+.v6-badge{display:inline-flex;align-items:center;gap:6px;margin:8px 0 0;padding:6px 12px;border-radius:999px;background:var(--navy);color:#f3e2b8;font-size:.76rem;font-weight:800;letter-spacing:-.01em}
+.quick-card{padding:20px 20px 18px;margin-bottom:16px;box-shadow:inset 0 0 0 1.5px rgba(184,138,40,.38),var(--shadow)}
+.q-title{margin:0;font-size:1.18rem;font-weight:800;color:var(--navy);letter-spacing:-.035em;line-height:1.35}
+.q-sub{margin:5px 0 8px;font-size:.86rem;color:var(--muted);font-weight:600;line-height:1.6}
+.q-badge{display:inline-flex;margin:0 0 12px;padding:4px 10px;border-radius:999px;background:#fff6df;color:#7a5a12;font-size:.72rem;font-weight:800;box-shadow:inset 0 0 0 1px rgba(184,138,40,.35)}
+.q-step{padding:12px 0 4px;border-top:1px solid var(--line)}
+.q-q{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 8px;font-size:.92rem;font-weight:800;color:var(--navy);line-height:1.4}
+.q-q small{font-size:.72rem;font-weight:700;color:#7a849a}
+.q-no{flex:none;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:#101c36;font-size:.74rem;font-weight:800}
+.q-opts{display:grid;gap:8px}
+.q-sit,.q-pace{grid-template-columns:repeat(2,minmax(0,1fr))}
+.q-pace .q-opt:last-child{grid-column:1 / -1}
+.q-opt{display:flex;flex-direction:column;gap:2px;padding:11px 12px;border:0;border-radius:13px;background:#f7f9fd;box-shadow:inset 0 0 0 1.5px var(--line);text-align:left;color:var(--ink);transition:box-shadow .15s,background .15s}
+.q-opt b{font-size:.86rem;font-weight:800;color:var(--navy);line-height:1.35}
+.q-opt small{font-size:.72rem;font-weight:600;color:#68738b;line-height:1.4}
+.q-opt.on{background:#fff8e8;box-shadow:inset 0 0 0 2px var(--gold)}
+.q-opt.on b{color:#7a5a12}
+.q-start{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding:9px 11px;border-radius:12px;background:#f2f6ff;box-shadow:inset 0 0 0 1px #d7e2f8}
+.q-start-lab{font-size:.78rem;font-weight:800;color:var(--navy)}
+.q-start-btns{display:flex;gap:6px;flex-wrap:wrap}
+.q-start-btn{padding:7px 12px;border:0;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1.5px #cfdaf0;font-size:.82rem;font-weight:800;color:var(--navy)}
+.q-start-btn.on{background:var(--navy);color:#fff;box-shadow:none}
+.q-subj{display:flex;flex-wrap:wrap;gap:8px;grid-template-columns:none}
+.q-chip{padding:10px 14px;border:0;border-radius:999px;background:#f7f9fd;box-shadow:inset 0 0 0 1.5px var(--line);font-size:.86rem;font-weight:800;color:var(--navy)}
+.q-chip.on{background:var(--gold);color:#101c36;box-shadow:none}
+.q-help{margin:8px 0 0;font-size:.74rem;font-weight:600;color:#68738b;line-height:1.55}
+.q-more{margin:10px 0 0;font-size:.76rem;font-weight:600;color:#68738b;line-height:1.55;text-align:center}
+.v6-manual{margin-top:6px}
+.v6-manual > summary{font-size:.86rem}
+.v6-manual-body{padding-top:4px}
+.v6-manual .step-card{margin-top:14px}
+
+/* 빠른 시작이 켜진 첫 화면에서는 panel-head를 살짝 줄여 한 화면에 들어오게 */
+#panel1 .panel-head .v6-badge{display:none}
+@media(max-width:680px){
+  .quick-card{padding:16px 14px 14px}
+  .q-sit,.q-pace{grid-template-columns:minmax(0,1fr)}
+  .q-pace .q-opt:last-child{grid-column:auto}
+  .q-title{font-size:1.04rem}
+}
+
+/* Plan B 토글 · 표시 */
+.tb-planb-row{display:flex;justify-content:flex-end;margin-top:8px;padding-top:8px;border-top:1px dashed #e8dcc0}
+.planb-btn{width:100%;padding:9px 12px;border:0;border-radius:11px;background:#eef3fb;box-shadow:inset 0 0 0 1.5px #cfdaf0;font-size:.78rem;font-weight:800;color:var(--navy);line-height:1.4}
+.planb-btn:hover{background:#e3ecfa}
+.planb-btn.on{background:#1b2c54;color:#fff;box-shadow:none}
+.planb-note{margin:10px 16px 2px;padding:9px 12px;border-radius:11px;background:#eef3fb;box-shadow:inset 0 0 0 1.5px #b9c8e6;color:#1c3260;font-size:.78rem;font-weight:700;line-height:1.55}
+.planb-tag{display:inline-flex;flex:none;padding:2px 7px;border-radius:999px;font-size:.62rem;font-weight:800;white-space:nowrap;line-height:1.5}
+.planb-tag.core{background:#14244a;color:#f3e2b8}
+.planb-tag.skip{background:#eef1f6;color:#68738b}
+.block.planb-core{box-shadow:inset 3px 0 0 var(--navy)}
+.block.planb-skip{opacity:.62}
+.block.planb-skip .b-title{text-decoration:line-through;text-decoration-color:#a8b1c4}
+@media(max-width:680px){.planb-tag{display:none}}
+
+/* 세부 설정 — 식사 시간 */
+.break-edit{margin:10px 0 8px;padding:10px 12px;border-radius:12px;background:#f7f9fd;box-shadow:inset 0 0 0 1px var(--line)}
+.break-edit-lab{display:block;font-size:.78rem;font-weight:800;color:var(--navy);margin-bottom:6px}
+.break-row{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:.78rem;font-weight:700;color:#3d4860;flex-wrap:wrap}
+.break-row > span:first-child{width:34px;flex:none}
+.break-row .input{width:104px;flex:none;height:36px;font-size:.8rem}
+.after22-hint{margin:4px 0 0;color:#8a5a12;font-weight:700}
+
+/* 2번 → 1번 승급 기준 */
+.b-promo{margin:8px 0 0;padding:7px 10px;border-radius:9px;background:#fff6df;box-shadow:inset 0 0 0 1px rgba(184,138,40,.32);font-size:.72rem;font-weight:700;color:#6f5212;line-height:1.5}
+.b-promo b{color:#7a5a12;font-weight:800}
+
+/* 일요일 이월 상한 초과 */
+.final-overflow{margin:9px 0 2px;padding:9px 11px;border-radius:10px;background:#fdecea;box-shadow:inset 0 0 0 1.5px #e2b1aa;color:#7a2b20;font-size:.76rem;font-weight:700;line-height:1.55}
+.final-overflow b{color:#7a1e14}
+.clear-overflow-btn{margin-left:6px;padding:5px 10px;border:0;border-radius:9px;background:#b5483a;color:#fff;font-size:.72rem;font-weight:800;white-space:nowrap}
+.clear-overflow-btn:hover{background:#9a3a2e}
+
+/* 2줄 이상 긴 과목 태그 보정 */
+.grow .gtag{font-size:.56rem;padding:1px 4px;max-width:96px;overflow:hidden;text-overflow:ellipsis}
+.subj-card .gname{flex-wrap:wrap;row-gap:2px}
+.subj-card .gtag{font-size:.56rem;padding:1px 4px}
+
+/* 학생 폰 인계 모달 */
+.handover-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,20,40,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.handover-modal[hidden]{display:none !important}
+.handover-sheet{width:min(560px,100%);max-height:min(86vh,760px);overflow:auto;background:#fff;border-radius:20px;padding:18px 18px 16px;box-shadow:0 24px 60px rgba(10,20,40,.35)}
+.ho-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.ho-head h3{margin:0;font-size:1.04rem;font-weight:800;color:var(--navy);letter-spacing:-.03em}
+.ho-close{width:34px;height:34px;border:0;border-radius:50%;background:#eef1f6;color:#3d4860;font-size:1.1rem;font-weight:800}
+.ho-guide{margin:0 0 10px;font-size:.78rem;font-weight:600;color:#3d4860;line-height:1.6}
+.ho-guide b{color:var(--navy)}
+.ho-lab{display:block;margin:10px 0 4px;font-size:.74rem;font-weight:800;color:var(--navy)}
+.ho-area{width:100%;min-height:64px;padding:9px 10px;font-size:.72rem;line-height:1.45;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f7f9fd;border-radius:10px;resize:vertical;word-break:break-all}
+.ho-btns{margin-top:6px;display:flex;gap:8px;flex-wrap:wrap}
+.ho-paste-row{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+.ho-paste-row .btn{margin-top:6px}
+
+/* 인쇄 — v6 일루미 3축 주간 학습 처방표 (A4 1장) */
+@media print{
+  @page{size:A4 portrait;margin:8mm}
+  .print-sheet{font-size:8.6pt;line-height:1.42}
+  .print-sheet .ps-v6{display:block}
+  .print-sheet .ps-v6 h1{font-size:14pt;margin:0 0 3pt}
+  .print-sheet .ps-v6 h2{font-size:10pt;margin:8pt 0 3pt;padding-bottom:1.5pt}
+  .print-sheet .ps-v6 h2 small{font-size:7.5pt;font-weight:700;color:#555;margin-left:4pt}
+  .print-sheet table.ps-v6-head th,.print-sheet table.ps-v6-head td{padding:2.5pt 4pt;font-size:8pt}
+  .print-sheet table.ps-v6-head th{width:auto;white-space:nowrap;background:#eef2fa;text-align:center}
+  .print-sheet table.ps-v6-grid{width:100%;table-layout:fixed}
+  .print-sheet table.ps-v6-grid th{font-size:7.8pt;padding:2.5pt 3pt;text-align:center}
+  .print-sheet table.ps-v6-grid th.subj{width:15%;font-size:8.6pt;line-height:1.25}
+  .print-sheet table.ps-v6-grid td{padding:3pt 4pt;font-size:8pt;vertical-align:middle}
+  .print-sheet table.ps-v6-grid td.ps-v6-min{width:14%;text-align:center;font-weight:800;white-space:nowrap}
+  .print-sheet .ps-stack{display:block;height:9pt;border-radius:2pt;overflow:hidden;background:#e8edf6;margin-bottom:2pt;white-space:nowrap}
+  .print-sheet .ps-stack i{display:inline-block;height:100%;vertical-align:top}
+  .print-sheet .ps-stack i.g{background:#b88a28}
+  .print-sheet .ps-stack i.s{background:#3f6fc0}
+  .print-sheet .ps-stack i.y{background:#2b8f76}
+  .print-sheet .ps-stack-txt{font-size:7.2pt;font-weight:700;color:#444}
+  .print-sheet table.ps-axes{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:3pt 0;margin:2pt -3pt 0}
+  .print-sheet table.ps-axes td.ps-axis{width:33.3%;vertical-align:top;border:0.8pt solid #9aa6ba;border-radius:3pt;padding:6pt 7pt;background:#fbfcfe}
+  .print-sheet table.ps-axes h3{margin:0;font-size:9.2pt;font-weight:800;color:#14244a}
+  .print-sheet table.ps-axes small{display:block;font-size:7pt;font-weight:700;color:#7a5a12;margin:1pt 0 4pt}
+  .print-sheet table.ps-axes p{margin:0 0 4pt;font-size:7.6pt;line-height:1.45;font-weight:600;color:#172033}
+  .print-sheet table.ps-axes p b{color:#14244a;font-weight:800}
+  .print-sheet table.ps-axes p.chk{font-weight:700}
+  .print-sheet table.ps-axes p.memo{color:#3d4860}
+  .print-sheet .ps-line{display:inline-block;width:100%;height:11pt;border-bottom:0.6pt dotted #6b7790;vertical-align:bottom}
+  .print-sheet .ps-fixed-note{margin:8pt 0 0;padding-top:4pt;border-top:0.8pt solid #9aa6ba;font-size:7.4pt;font-weight:700;color:#3d4860;line-height:1.5}
+}
